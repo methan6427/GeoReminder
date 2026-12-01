@@ -16,6 +16,7 @@
 - [Trip Mode says "Location unavailable"](#trip-mode-says-location-unavailable)
 - [The map is blank or grey](#the-map-is-blank-or-grey)
 - [Address search finds nothing](#address-search-finds-nothing)
+- [A trip file won't import](#a-trip-file-wont-import)
 - [Android won't install the APK](#android-wont-install-the-apk)
 - [Reporting a problem](#reporting-a-problem)
 
@@ -215,6 +216,18 @@ what was done, and you can edit it. Ask the owner for a new code to share again.
 A shared trip is read-only, so everyone's copy stays the same. The owner can **Stop
 sharing** on the code screen to edit it again.
 
+## A trip file won't import
+
+- **"Couldn't import this file"**: the file is not a GeoReminder trip file, or it was
+  changed or cut short on the way. Ask for the file again, sent as a file, not pasted as
+  text. Android shows every file in the picker because it does not know `.georeminder`.
+- **It asks to update the app**: the file comes from a newer version. Install the
+  [latest release](https://github.com/methan6427/GeoReminder/releases/latest) and import again.
+- **Import is greyed out**: no trip is ticked. A trip already on the phone starts unticked;
+  ticking it adds a copy.
+- **An imported trip is not shared**: that is on purpose. Share it again from this phone,
+  or join the original with its code.
+
 ## Android won't install the APK
 
 - **"Install blocked" / "For your security…":** allow installs for the browser or file
@@ -229,7 +242,7 @@ sharing** on the code screen to edit it again.
 [Open an issue](https://github.com/methan6427/GeoReminder/issues/new/choose) and include:
 
 - phone model and Android version
-- app version (the release you downloaded, for example v0.9.0)
+- app version (the release you downloaded, for example v0.10.0)
 - what you did, what you expected and what happened
 - for reminders: the task's radius, **Arrive/Leave/Both**, and whether battery was set to
   Unrestricted

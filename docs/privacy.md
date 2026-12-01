@@ -19,6 +19,8 @@
   included, and no history of it is kept.
 - Otherwise the app goes on the internet for two things only: map pictures and address
   searches, both from OpenStreetMap.
+- A trip you export is saved where you choose with the phone's Save picker. The app
+  uploads nothing and asks for no storage permission.
 - There are no ads, no analytics and no crash reporting.
 
 ## What is stored, and where
@@ -47,6 +49,10 @@ while it is on screen, to draw the blue dot and its cone; neither is saved.
 | You press search in the place picker | `nominatim.openstreetmap.org` | The text you searched for, and a box of about 100 km across, centred on the pin, so nearby results come first. Nothing is sent while you type. |
 | You tap **Navigate** | your phone's maps app | The task's position is handed to that app. What it does with it is up to that app. |
 | You share or join a trip | the GeoReminder sharing server (Supabase) | See [Sharing a trip](#sharing-a-trip). |
+
+A trip file you export goes where you save it, and only that. If you send it to someone,
+it holds the trip's title, tasks, places, notes, when each task was done and, for a trip
+that was shared, the nicknames of who did each task.
 
 Nothing else leaves the phone. Trips you have not shared, frequent places and your position
 are never sent anywhere. Reminders, Trip Mode, the suggested order and the spoken prompts all
@@ -79,6 +85,8 @@ app keeps working.
 - **One trip:** open it, **More options > Delete**. For a trip you share, stop sharing first:
   that removes it from the sharing server.
 - **One frequent place:** **Settings > Frequent places**, then delete it.
+- **A trip file:** files you exported are yours; delete them in the **Files** app or
+  wherever you saved or sent them. Uninstalling the app does not remove them.
 - **Everything:** uninstall the app (see [Install](install.md#removing-the-app)). This also
   stops all reminders.
 - If Android's own backup to your Google account is on, Android may keep a copy of the

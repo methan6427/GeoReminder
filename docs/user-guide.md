@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.9.0.
+[Back to the README](../README.md) · This guide describes version 0.10.0.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The main screens](#the-main-screens)
@@ -18,7 +18,8 @@
 14. [Connecting to your car](#connecting-to-your-car)
 15. [Sharing a trip](#sharing-a-trip)
 16. [Finishing a trip and History](#finishing-a-trip-and-history)
-17. [What is not in the app yet](#what-is-not-in-the-app-yet)
+17. [Moving a trip with a file](#moving-a-trip-with-a-file)
+18. [What is not in the app yet](#what-is-not-in-the-app-yet)
 
 ---
 
@@ -54,7 +55,7 @@ The bar at the bottom has four tabs:
 | **Trips** | Your trips, in three tabs: Active, Upcoming and History. The button at the top joins a shared trip. |
 | **Map** | Every active trip's tasks as pins on a map, each trip in its own colour. |
 | **Calendar** | A month with your trips on their days, repeats included. |
-| **Settings** | Frequent places, Reminders setup, Trip Mode voice, Appearance and Language. |
+| **Settings** | Frequent places, Reminders setup, Trip Mode voice, Appearance, Language, and Import a trip. |
 
 **Light or dark.** The app follows your phone's light or dark theme. To keep it in one look,
 open **Settings > Appearance** and pick **Light** or **Dark**; **System** goes back to the
@@ -105,7 +106,7 @@ again; it finishes like any other trip.
 |---|---|
 | **Active** | Trips dated today or earlier that are not finished, and any trip you have started, whatever its date. A paused trip shows a **Paused** chip. |
 | **Upcoming** | Trips planned for a later day. |
-| **History** | Finished trips. They are read-only and show the day they were finished. |
+| **History** | Finished trips, newest first, with the day each was finished. Search and filters are at the top (see [History](#finishing-a-trip-and-history)). |
 
 Each trip card shows how many tasks are done, for example "2 of 5 done". Active and
 Upcoming cards have a dot in the trip's colour, the same colour as its pins on the map. A
@@ -127,7 +128,7 @@ Opening Trip Mode starts a planned trip, or resumes a paused one.
 ### Edit or delete a trip
 
 Open the trip and tap the **More options** menu (top right): **Suggest order**, **Pause
-trip** or **Resume trip**, **Edit** and **Delete**. Deleting asks first ("Delete this trip?") and can't be
+trip** or **Resume trip**, **Edit**, **Export and import** and **Delete**. Deleting asks first ("Delete this trip?") and can't be
 undone.
 
 ## Tasks
@@ -476,7 +477,7 @@ On the code screen, **Stop sharing** at the bottom asks first and names who will
 - If stopping fails (offline, server waking up), the trip stays shared and you can try again.
 - Only the person who shared the trip can stop sharing it.
 
-### What sharing does not do yet (v0.9.0)
+### What sharing does not do yet (v0.10.0)
 
 - Changes arrive live only while the app is open. A closed phone catches up when it opens.
 - A task completed offline doesn't say it is still waiting to be sent; it just shows as done.
@@ -491,12 +492,52 @@ When every task is done, **Finish trip** appears on the trip's screen. Tapping i
 finished. Find it in History". A finished trip is read-only: it can't be edited, its tasks
 can't change, and its reminders stop.
 
+### Finding a finished trip
+
+- **Search finished trips** at the top of History looks in trip titles, task titles and
+  place names: "library" finds the trip with a task at the library. In Arabic, diacritics
+  and tatweel are ignored. The **x** clears it.
+- The filters under it: **All**, **All done**, **Not all done** (finished with tasks left)
+  and **Shared**. They work together with the search.
+- When nothing matches, History says **No trips match**; **Clear filters** shows them all
+  again.
+
+### A finished trip
+
+Each done task is struck through and says when it was done, for example "Done Sat, 7 Nov,
+9:30 AM" (24 hour if the phone uses it). On a shared trip it also says who did it. The
+**More options** menu has only **Export and import** and **Delete**.
+
+## Moving a trip with a file
+
+A trip can be saved as a file, kept as a copy or sent to someone, and imported on any
+phone with GeoReminder. Open the trip and tap **More options > Export and import**.
+
+**Save as file** opens the phone's own Save picker with the trip's title as the name, for
+example `Saturday errands.georeminder`. Pick a folder and save: "Trip saved as a file."
+Send the file the way you send any file.
+
+**Import a trip** is on the same screen and in **Settings**.
+
+1. Tap **Choose file** and pick the `.georeminder` file.
+2. The trips in it are listed with their task counts. Tick the ones to add.
+3. Tap **Import**: "Saturday errands is now in your trips." **View trip** opens it.
+
+- A trip that is already on this phone says **Already on this phone. Importing adds a
+  copy.** and starts unticked. Ticking it adds a second copy; the first is not changed.
+- An imported trip is a trip of this phone. If it was shared, it is not shared here; the
+  names of who did each task are kept.
+- A file that is not a trip file, or is damaged, says **Couldn't import this file**, with
+  **Choose another file**. A file from a newer version asks you to update the app. Nothing
+  is added.
+- No storage permission is asked for, and nothing is uploaded: the phone's pickers give
+  the app only the file you choose.
+
 ## What is not in the app yet
 
 These are being built now; see the [roadmap](roadmap.md):
 
 - Leaving a shared trip.
-- History details, and moving trips to another phone with a file.
 - Road distance in the suggested order.
 - Settings for terms, privacy, deleting all data, and an about page.
 - The iPhone download.

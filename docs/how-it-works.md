@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.9.0**.
+is in a private repository; this page describes it as of **v0.10.0**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -31,6 +31,7 @@ is in a private repository; this page describes it as of **v0.9.0**.
 | Reminders | the operating system's geofencing through `native_geofence`, notifications through `flutter_local_notifications`, time zones through `timezone` |
 | Trip Mode | `geolocator` for position, `flutter_tts` for the phone's own text-to-speech |
 | Your position on the map | `geolocator` for position, `flutter_rotation_sensor` for the compass |
+| Trip files | `file_picker` for the phone's own Save and Open pickers (Android's Storage Access Framework, the iOS document picker) |
 | Sharing | Supabase (`supabase` package): Postgres functions, anonymous sign-in, row-level security, Realtime |
 
 ## Architecture
@@ -252,9 +253,20 @@ never interleave.
 **Unknown fields are kept.** The JSON reader keeps fields it does not know, so a file written
 by a newer version is not stripped by an older one.
 
-**Export format.** A versioned trip file format (`georeminder.tripfile`) is in the code
-and tested, so older files can still be imported later. The export and import screens come
-in a later version.
+**Trip files.** Export writes a `.georeminder` file: JSON with the format id
+`georeminder.tripfile`, a version number, the export time and a list of trips, each in the
+same form as in `trips.json`. The app writes one trip per file and reads files with several.
+
+- The phone's own pickers hand the app only the file the user chose, so no storage
+  permission is needed and nothing is uploaded.
+- Import reads the whole file first and checks it, waiting rules included. A file that is
+  not a trip file, is damaged, or has a higher version than the app knows is refused, and
+  nothing is added. Each format version has an upgrade step to the next, so files from
+  older versions keep importing.
+- A trip whose id is already on the phone is imported as a copy with a new id; the trip
+  that was there is not touched.
+- An imported trip belongs to the phone that imports it: its sharing link is dropped, and
+  the nicknames of who did what are kept.
 
 ## Map and search
 
@@ -313,7 +325,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (1075 tests at v0.9.0).
+   the full test suite (1127 tests at v0.10.0).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
 3. A scheduled job in this repository copies each new release here, with the same notes,

@@ -12,6 +12,14 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.10.0: History and trip files
+
+- **History search and filters.** Search finished trips by trip, task or place, filter by
+  All done, Not all done or Shared, newest first.
+- **History details.** When each task was done, and on a shared trip who did it.
+- **Export and import.** Save a trip as a file and import it on another phone. A trip that
+  is already there is added as a copy. Nothing is uploaded.
+
 ### v0.9.0: calendar and repeating trips
 
 - **Repeating trips.** A time of day, and repeat daily, weekly on chosen days or monthly,
@@ -153,7 +161,6 @@ Plans can change. Each item lists the version it is planned for.
 
 | Version | What |
 |---|---|
-| **v0.10** | **History and backups.** A fuller History. Export trips to a file and import them again. |
 | **v0.11** | **Road distance.** The suggested order and Trip Mode use distance along roads, falling back to straight-line distance offline. Still distance only, never time. |
 | **v0.12** | **Settings and your data.** More settings, terms and privacy screens, **Delete all my data** (on the phone and on the sharing server), and an About screen. |
 | **v1.0** | **First full release.** Welcome screens on first run, an accessibility pass, a release signing key. |
