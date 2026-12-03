@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.10.2**.
+is in a private repository; this page describes it as of **v0.10.3**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -29,7 +29,7 @@ is in a private repository; this page describes it as of **v0.10.2**.
 | Languages | English and Arabic, with `flutter_localizations` from the Flutter SDK for the right-to-left layout and Material's own texts |
 | Map | OpenStreetMap through `flutter_map` |
 | Reminders | the operating system's geofencing through `native_geofence`, notifications through `flutter_local_notifications`, time zones through `timezone` |
-| Trip Mode | `geolocator` for position, `flutter_tts` for the phone's own text-to-speech |
+| Trip Mode | `geolocator` for position, `flutter_tts` for the phone's own text-to-speech; the app's own small `audio_route` plugin (Android `AudioManager`) to tell whether sound goes to car or Bluetooth audio |
 | Your position on the map | `geolocator` for position, `flutter_rotation_sensor` for the compass |
 | Trip files | `file_picker` for the phone's own Save and Open pickers (Android's Storage Access Framework, the iOS document picker) |
 | Sharing | Supabase (`supabase` package): Postgres functions, anonymous sign-in, row-level security, Realtime |
@@ -231,8 +231,18 @@ Trip Mode reads the phone's position with `geolocator` while it is open and show
 **next stop**: the first task that can be done now in the suggested order, with its
 straight-line distance. Spoken prompts use the phone's own text-to-speech engine; no voice
 data is bundled or sent anywhere. Prompts are spoken in the app's language with the voice
-picked for it in Settings, or the engine's default for that language. Only installed
-voices that need no network are offered.
+picked for it in Settings, or the engine's default for that language. Two voices per
+language are offered: the first two installed voices that need no network, in a fixed order,
+so "English 1" stays the same voice between visits. A saved voice that is no longer offered
+falls back to the default.
+
+**Spoken arrivals.** With **Speak reminders in the car** on, the geofence handler (which
+runs with the app closed too) asks Android's `AudioManager` whether a Bluetooth audio
+output (A2DP, SCO, or on Android 12+ a BLE headset or speaker) is connected. If so, each
+arrival it has just shown is also spoken, once per visit, in the app's language with the
+picked voice. The check needs no permission and never connects to or looks for devices. On
+the phone speaker, on leaving, or on iOS (which does not tell an app where its sound goes),
+nothing is spoken.
 
 The car is noticed through Bluetooth connection events: a connected device whose class is
 car audio or hands-free counts as the car. The app never scans for devices. When the car
@@ -332,7 +342,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (1283 tests at v0.10.2).
+   the full test suite (1315 tests at v0.10.3).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
 3. A scheduled job in this repository copies each new release here, with the same notes,

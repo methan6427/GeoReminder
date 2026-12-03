@@ -65,7 +65,7 @@ Full steps, including how to allow the install and how to update: **[docs/instal
 
 ## Status
 
-GeoReminder is under active development. The current version (**v0.10.2**) works fully on one
+GeoReminder is under active development. The current version (**v0.10.3**) works fully on one
 phone (trips, tasks, map, reminders, Trip Mode) and shares a trip with other phones by a join
 code. On a shared trip, completions show on every phone live, and a task completed with no
 connection is sent when the phone is back online. Each done task shows who completed it.
@@ -76,7 +76,8 @@ Arabic too, with a choice of voices. Trips can repeat daily, weekly or monthly, 
 Calendar tab shows them on their days, and the phone reminds you on a trip's day.
 History can be searched and filtered, and a trip can be saved as a file and imported on
 another phone. A trip planned for a later day can be started early, completing a task away
-from its place asks first, and each trip says whether its reminders can come.
+from its place asks first, and each trip says whether its reminders can come. On Android, arrival reminders can also
+be said out loud while the phone plays through the car or other Bluetooth audio.
 Next comes road distance. See the [roadmap](docs/roadmap.md).
 
 Found a problem? [Open an issue](https://github.com/methan6427/GeoReminder/issues/new/choose)

@@ -12,6 +12,14 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.10.3: calendar room, arrivals said in the car, two voices
+
+- **Calendar.** The day's trips fill the space under the month; the day and New trip stay
+  at the top while the list scrolls.
+- **Arrivals said in the car.** With the new Settings switch on, an arrival reminder is said
+  out loud while the phone plays through car or Bluetooth audio (Android).
+- **Voices.** Two voices per language, in a fixed order.
+
 ### v0.10.2: start early, complete away, and ready reminders
 
 - **Start early.** A trip planned for a later day is started on purpose: "Start this trip

@@ -80,6 +80,11 @@ app keeps working.
 | Foreground service (location) and keep awake | Not asked | Used briefly by the geofencing when a reminder arrives, so it can be handled before Android stops the app. |
 | Bluetooth (Android 11 and older) | Not asked | The older name of "Nearby devices" on those versions. |
 
+**Speak reminders in the car** needs no permission. To decide whether to speak, the app
+only asks Android where its sound is going (car or Bluetooth audio, or the phone speaker).
+It does not connect to, list or look for devices, and the spoken text is made on the phone
+by its own text-to-speech; nothing is sent anywhere.
+
 ## Removing your data
 
 - **One trip:** open it, **More options > Delete**. For a trip you share, stop sharing first:

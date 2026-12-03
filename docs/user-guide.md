@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.10.2.
+[Back to the README](../README.md) · This guide describes version 0.10.3.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The main screens](#the-main-screens)
@@ -249,7 +249,10 @@ The Calendar tab shows one month. Each day with a trip has a dot in the trip's c
 repeating trips show on every day they repeat. Today has a ring; the day you pick is filled.
 A day with more than three trips shows three dots and "+N" for the rest.
 
-- Below the month are the picked day's trips, with their time and how they repeat. Tap one
+- Under the month are the picked day's trips, with their time and how they repeat. The
+  month and the list scroll together, so a busy day fills the screen; the picked day and
+  **New trip** stay at the top while you scroll, so New trip never covers a trip. On a
+  narrow phone with large text they take two lines. Tap a trip
   to open it.
 - The arrows move a month back or forward. **Today** jumps back to today.
 - **New trip** on the Calendar plans the new trip on the picked day.
@@ -352,6 +355,15 @@ updates.
 
 Reminders work offline: geofencing uses the phone's own location and needs no internet.
 
+**Said out loud in the car** (Android). **Settings > Speak reminders in the car** is off at
+first. When it is on and the phone plays through a car stereo or other Bluetooth audio, an
+arrival reminder is also said: "You arrived at Pharmacy. Saturday errands." A locked task
+says what to complete first. It works with the app closed, is said once per visit, in the
+app's language with the voice picked in **Settings > Trip Mode voice**. On the phone's own
+speaker nothing is said, and leaving is never said; the notification shows either way. A
+car connected only by USB is not counted as Bluetooth audio. iPhones don't tell an app
+where its sound goes, so the switch is not shown there.
+
 ## Trip-day reminders
 
 On the day of a trip, a notification shows the trip's title and **"Planned for today at
@@ -405,8 +417,9 @@ planned trip, or resumes a paused one.
 With the app in Arabic, Trip Mode says all of these in Arabic ("المحطة التالية: البنك، 400
 متر."), with Western digits. Names you type are read as typed.
 
-**Choosing the voice.** **Settings > Trip Mode voice** lists the phone's voices for English
-and for Arabic, numbered ("English 1", "English 2", "Arabic 1" ...). The phone's default
+**Choosing the voice.** **Settings > Trip Mode voice** offers two voices for English and
+two for Arabic ("English 1", "English 2", "Arabic 1", "Arabic 2"): the first two installed
+voices of each language, in a fixed order, so the numbers stay the same. The phone's default
 comes first and is used until you pick one. **▶** plays a sample without picking; the row
 playing says "Playing…" and its button stops it. Tap the row to pick. Only voices installed on the phone that work offline are listed. If there is
 no Arabic voice, the screen says to add one in the phone's text-to-speech settings.
@@ -521,7 +534,7 @@ On the code screen, **Stop sharing** at the bottom asks first and names who will
 - If stopping fails (offline, server waking up), the trip stays shared and you can try again.
 - Only the person who shared the trip can stop sharing it.
 
-### What sharing does not do yet (v0.10.2)
+### What sharing does not do yet (v0.10.3)
 
 - Changes arrive live only while the app is open. A closed phone catches up when it opens.
 - A task completed offline doesn't say it is still waiting to be sent; it just shows as done.
