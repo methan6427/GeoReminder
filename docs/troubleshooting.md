@@ -108,7 +108,13 @@ dated tomorrow shows under **Upcoming** and says nothing yet. A **paused** trip 
   task's card says which one: "Complete *task* first".
 - **Finished trip:** a trip in **History** can't change. **Complete** on an old reminder of a
   finished trip does nothing, by design.
-- **Completing is final.** A done task can't be marked not done again.
+- **Planned for a later day:** the trip must be started first. **Start early** (on the trip,
+  or in its menu) asks "Start this trip early?"; **Start now** moves it to Active.
+- **"Complete *task* here?"** means the phone seems to be away from the place, or doesn't
+  know where it is. **Complete anyway** completes it. Indoors a poor position fix can ask
+  even when you are there.
+- **Undo** only lasts 5 seconds and only on a trip that is only yours. After that, or on a
+  shared trip, a done task stays done.
 
 ## My car is not noticed
 
@@ -242,7 +248,7 @@ sharing** on the code screen to edit it again.
 [Open an issue](https://github.com/methan6427/GeoReminder/issues/new/choose) and include:
 
 - phone model and Android version
-- app version (the release you downloaded, for example v0.10.1)
+- app version (the release you downloaded, for example v0.10.2)
 - what you did, what you expected and what happened
 - for reminders: the task's radius, **Arrive/Leave/Both**, and whether battery was set to
   Unrestricted

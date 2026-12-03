@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.10.1.
+[Back to the README](../README.md) · This guide describes version 0.10.2.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The main screens](#the-main-screens)
@@ -132,6 +132,14 @@ A trip is always in one of four states:
 
 Opening Trip Mode starts a planned trip, or resumes a paused one.
 
+**Starting a trip early.** A trip planned for a later day says so above its tasks:
+"Planned for Sat, 14 Nov. Start it to complete its tasks.", with a **Start early** button.
+The **More options** menu has **Start trip early** too. Completing a task, Finish, Trip
+Mode, the map and the reminder alert on such a trip first ask **"Start this trip early?"**.
+**Cancel** changes nothing; **Start now** moves the trip to Active and turns on its
+reminders. A repeating trip started early counts for that day: finishing it plans the next
+day after it.
+
 Under a trip's title, a line says its state and when it is, for example "Planned · Mon,
 9 Nov · Does not repeat". It changes as soon as the trip is started, paused, resumed or
 finished.
@@ -168,7 +176,15 @@ task. Tap a task in the trip to open its sheet. **Complete** is the large button
 ### Completing a task
 
 Use **Complete** in the task's sheet, on a reminder, in Trip Mode or on the Map tab.
-**Completing a task is final**; it can't be undone.
+
+- **Away from the place.** If the phone seems to be outside the task's radius, the app asks
+  **"Complete *task* here?"** and says how far away you seem to be. With no position it
+  says it can't tell that you are there. **Complete anyway** completes it; **Cancel** does
+  not. Inside the radius nothing is asked.
+- **Undo.** On a trip that is only yours, "*Task* completed" shows with **Undo** for 5
+  seconds; Undo puts the task back to do. A shared trip has no Undo, since the others
+  already see it, and **Finish** on a shared trip asks first.
+- A quick double tap completes once.
 
 ## Tasks that wait for other tasks
 
@@ -208,7 +224,12 @@ The place picker opens from the task form.
   there and fills in the address.
 - Your **frequent places** appear as chips under the search field. Tap one to use it.
 - **Save as frequent place** saves the place you are on for next time.
-- A new place starts at the trip's first task, or at Birzeit University.
+- A new place starts where the phone is (its last known position, then the first fresh
+  one, unless you already moved the pin). Without a position it starts at the trip's place,
+  or at Birzeit University. Changing a saved place keeps it under the pin.
+- **Locate me** (the button at the top right of the map) moves the pin to where you are. Before the
+  first fix it says "Finding your location…"; with location off or not allowed it says so
+  and points to **Settings > Reminders**. It works offline too.
 - Without internet the map may stay blank and search won't work, but you can still move the
   pin and save the place. A "You're offline" banner says so.
 
@@ -290,6 +311,13 @@ A permission you already gave is skipped. **Not now** moves to the next step. If
 permission for good, the button opens the phone's settings instead, and the screen checks
 again when you come back. Why each permission is needed: [Permissions and privacy](privacy.md).
 
+**Is this trip ready?** Above a trip's tasks, one line says what would stop its reminders,
+the first that applies: location is off, location is not allowed all the time,
+notifications are off, or "2 tasks are not watched yet" (for example past the phone's limit
+of watched places). With nothing in the way it says **"Reminders are on for this trip."**
+Tapping the line opens these setup steps, and it checks again when you come back. It never
+promises when a reminder will come.
+
 ## Reminders
 
 - Arriving at a task's place shows **"You arrived at Pharmacy"** with the trip's name.
@@ -298,7 +326,8 @@ again when you come back. Why each permission is needed: [Permissions and privac
 - A task set to remind on leaving says **"You left Pharmacy"** when you leave.
 - **Each visit reminds once.** Staying at the place does not repeat it; leaving and coming
   back reminds again.
-- **Complete** completes the task from the notification. **Later** just closes it.
+- **Complete** completes the task from the notification. If the phone seems to be away from
+  the place, it opens the alert to ask first. **Later** just closes it.
 - Tapping the reminder opens a **full-screen alert** with the task, the trip, **Complete** and
   **Later**. On Android it also opens over the lock screen; only the alert shows there, the
   rest of the app still needs the phone unlocked.
@@ -492,7 +521,7 @@ On the code screen, **Stop sharing** at the bottom asks first and names who will
 - If stopping fails (offline, server waking up), the trip stays shared and you can try again.
 - Only the person who shared the trip can stop sharing it.
 
-### What sharing does not do yet (v0.10.1)
+### What sharing does not do yet (v0.10.2)
 
 - Changes arrive live only while the app is open. A closed phone catches up when it opens.
 - A task completed offline doesn't say it is still waiting to be sent; it just shows as done.

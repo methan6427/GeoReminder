@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.10.1**.
+is in a private repository; this page describes it as of **v0.10.2**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -112,7 +112,14 @@ stateDiagram-v2
 
 - **Finished is final.** A finished trip can't change. The app refuses to complete a task
   of a finished trip from anywhere, including an old notification.
-- **Completing a task is final** too. A done task never goes back to not done.
+- **Completing a task** is kept, with one exception: on a trip that is only yours, a 5-second
+  **Undo** right after completing puts the task back to do. A shared trip has no Undo,
+  since the others already see the completion.
+- **Started early.** A trip planned for a later day can't have tasks completed until it is
+  started. Every way to complete or finish it first asks "Start this trip early?", and the
+  app refuses it otherwise. A repeating trip started early counts for that day.
+- **Away from the place.** Completing a task while the last position fix is outside its
+  radius, or with no position, asks first. Inside the radius nothing is asked.
 - The home screen groups trips by status and date: **Active** (started, or planned for today
   or earlier), **Upcoming** (planned for a later day) and **History** (finished).
 
@@ -325,7 +332,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (1188 tests at v0.10.1).
+   the full test suite (1283 tests at v0.10.2).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
 3. A scheduled job in this repository copies each new release here, with the same notes,

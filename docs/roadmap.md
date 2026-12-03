@@ -12,6 +12,15 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.10.2: start early, complete away, and ready reminders
+
+- **Start early.** A trip planned for a later day is started on purpose: "Start this trip
+  early?" before completing, finishing or opening Trip Mode.
+- **Completing away from the place** asks first; trips that are only yours get a 5-second
+  Undo.
+- **Choosing a place** starts where you are; **Locate me** moves the pin to you.
+- **Trip details** say whether the trip's reminders can come, and tapping fixes it.
+
 ### v0.10.1: quality review fixes
 
 - **Clearer lists.** Active, Upcoming and History stay whole on a narrow phone; each list
