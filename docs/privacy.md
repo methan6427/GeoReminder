@@ -51,6 +51,7 @@ while it is on screen, to draw the blue dot and its cone; neither is saved.
 | You press search in the place picker | `nominatim.openstreetmap.org` | The text you searched for, and a box of about 100 km across, centred on the pin, so nearby results come first. Nothing is sent while you type. |
 | You tap **Navigate** | your phone's maps app | The task's position is handed to that app. What it does with it is up to that app. |
 | You share or join a trip | the GeoReminder sharing server (Supabase) | See [Sharing a trip](#sharing-a-trip). |
+| The sharing server can't be found | your phone's DNS server | A lookup of the name `supabase.co`, to tell whether the phone is offline or the sharing server is asleep. Nothing about you or your trips is sent. |
 | The app opens (Android, unless **Check for updates when the app opens** is off), or you tap **Check again** in **Settings > App updates** | `api.github.com` | A request for the latest release of this public repository. No account, token or anything about you or your trips is sent; like any website, GitHub sees your IP address. |
 | You tap **Download and install** | `github.com` (GitHub's download servers) | A request for the release's APK file, the same download as from the Releases page. |
 
@@ -93,7 +94,8 @@ by its own text-to-speech; nothing is sent anywhere.
 
 ## Removing your data
 
-- **One trip:** open it, **More options > Delete**. For a trip you share, stop sharing first:
+- **One trip:** open it, **More options > Delete**. Several trips: on **My trips**, press
+  and hold a trip, tick the others, then **Delete selected**. For a trip you share, stop sharing first:
   that removes it from the sharing server.
 - **One frequent place:** **Settings > Frequent places**, then delete it.
 - **A trip file:** files you exported are yours; delete them in the **Files** app or

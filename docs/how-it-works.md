@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.10.7**.
+is in a private repository; this page describes it as of **v0.10.8**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -284,8 +284,10 @@ same form as in `trips.json`. The app writes one trip per file and reads files w
   not a trip file, is damaged, or has a higher version than the app knows is refused, and
   nothing is added. Each format version has an upgrade step to the next, so files from
   older versions keep importing.
-- A trip whose id is already on the phone is imported as a copy with a new id; the trip
-  that was there is not touched.
+- Every imported trip and its tasks get new ids, made the same way as for a trip created on
+  the phone, and what each task waits for is moved to the new ids. So importing a file twice
+  gives two trips, the trip that was there is not touched, and the sharing server, which
+  needs ids in its own format, accepts an imported trip (v0.10.8 and newer).
 - An imported trip belongs to the phone that imports it: its sharing link is dropped, and
   the nicknames of who did what are kept.
 
@@ -317,7 +319,13 @@ migrations with automated SQL tests in the backend repository.
   a new code or stop sharing.
 - **Row-level security:** a user who is not on a trip can't read or change it.
 - **Errors:** each server error code maps to its own message in the app (wrong or expired
-  code, full trip, offline, server waking up, sharing stopped elsewhere).
+  code, full trip, offline, server asleep, server waking up, sharing stopped elsewhere).
+- **Asleep or offline:** a free Supabase project is paused after a week without use, and its
+  address then stops resolving, which looks like having no internet. When the server's name
+  does not resolve, the app looks up `supabase.co` (a name lookup only, nothing else is
+  sent): if that resolves, the phone is online and the app says the sharing server is asleep
+  instead of "You're offline". To keep the project awake, a scheduled job in the backend
+  repository reads one row from it every 3 days.
 - **Editing:** a shared trip is read-only on every phone, so the copies can't drift apart.
   Stopping sharing deletes the trip on the server; the owner's phone keeps it as a normal trip.
 - **Completing:** a completion on a shared trip is saved on the phone first, then sent with
@@ -346,7 +354,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (1409 tests at v0.10.7).
+   the full test suite (1456 tests at v0.10.8).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
 3. A scheduled job in this repository copies each new release here, with the same notes,

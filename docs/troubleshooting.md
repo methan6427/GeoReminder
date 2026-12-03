@@ -189,6 +189,14 @@ Sharing, joining and stopping sharing need an internet connection; nothing chang
 phone or the server until they work. Check mobile data or Wi-Fi and tap **Try again**. The
 rest of the app works offline.
 
+## Sharing says the sharing server is asleep
+
+Your phone is online, but the sharing server's address does not answer. The server is on a
+free plan that is paused after a week without use, and a scheduled job reads from it every
+few days to keep it awake. If you see "The sharing server is asleep", your trips are safe on
+the phone; try again later. If it lasts more than a day, [open an issue](https://github.com/methan6427/GeoReminder/issues/new/choose).
+Before v0.10.8 the app said "You're offline" in this case.
+
 ## Sharing says the server is waking up
 
 The sharing server is on a free plan that goes to sleep after about a week without use. The
@@ -238,6 +246,8 @@ sharing** on the code screen to edit it again.
   ticking it adds a copy.
 - **An imported trip is not shared**: that is on purpose. Share it again from this phone,
   or join the original with its code.
+- **An imported trip can't be shared**: it was imported with a version older than v0.10.8,
+  which kept the file's ids. Delete it and import the file again.
 
 ## Android won't install the APK
 

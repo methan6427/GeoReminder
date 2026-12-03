@@ -12,6 +12,16 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.10.8: share imported trips, delete several trips, a sleeping server named
+
+- **Imported trips can be shared.** An imported trip and its tasks get new ids, so the
+  sharing server accepts them. Importing the same file twice gives two trips.
+- **Delete several trips at once.** On My trips, press and hold a trip or tap Select trips,
+  tick trips or Select all, then Delete selected.
+- **"The sharing server is asleep"** instead of "You're offline" when the phone is online
+  but the server isn't answering. The backend now reads from the server every 3 days to
+  keep it awake.
+
 ### v0.10.7: updates you can follow, a battery step for any phone
 
 - **App updates you can follow** (Android). The download shows its progress, goes on when

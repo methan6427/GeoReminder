@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.10.7.
+[Back to the README](../README.md) · This guide describes version 0.10.8.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The main screens](#the-main-screens)
@@ -157,6 +157,15 @@ finished.
 Open the trip and tap the **More options** menu (top right): **Suggest order**, **Pause
 trip** or **Resume trip**, **Edit**, **Export and import** and **Delete**. Deleting asks first ("Delete this trip?") and can't be
 undone.
+
+### Delete several trips at once
+
+On **My trips**, press and hold a trip, or tap **Select trips** at the top, to start
+selecting. Tap trips to tick or untick them; the top bar shows how many are selected.
+**Select all** ticks every trip in the section you are looking at, and **Deselect all**
+clears them. The **Delete selected** button asks once ("Delete 3 trips?") and removes them all together; if
+saving fails, nothing is deleted. The close button or **Back** stops selecting. Changing
+section clears the selection, and a trip hidden by a search is left out (v0.10.8 and newer).
 
 ## Tasks
 
@@ -506,6 +515,7 @@ What can go wrong, and what the app says:
 | "That code is wrong or has expired." | Check the code, or ask for a new one. Codes work for 10 minutes. |
 | "This trip is full. A shared trip has room for 10 people." | A shared trip holds at most 10 people. |
 | You're offline | Connect and try again. Nothing changed. |
+| "The sharing server is asleep" | Your phone is online, but the server isn't answering. Try again later (see [Troubleshooting](troubleshooting.md#sharing-says-the-sharing-server-is-asleep)). |
 | "The server is waking up" | Try again in a minute (see [Troubleshooting](troubleshooting.md#sharing-says-the-server-is-waking-up)). |
 
 ### Doing a shared trip together
@@ -544,7 +554,7 @@ On the code screen, **Stop sharing** at the bottom asks first and names who will
 - If stopping fails (offline, server waking up), the trip stays shared and you can try again.
 - Only the person who shared the trip can stop sharing it.
 
-### What sharing does not do yet (v0.10.7)
+### What sharing does not do yet (v0.10.8)
 
 - Changes arrive live only while the app is open. A closed phone catches up when it opens.
 - A task completed offline doesn't say it is still waiting to be sent; it just shows as done.
@@ -597,7 +607,9 @@ Send the file the way you send any file.
 - A trip that is already on this phone says **Already on this phone. Importing adds a
   copy.** and starts unticked. Ticking it adds a second copy; the first is not changed.
 - An imported trip is a trip of this phone. If it was shared, it is not shared here; the
-  names of who did each task are kept.
+  names of who did each task are kept. It gets new ids, like a trip made on this phone, so
+  it can be shared from here (v0.10.8 and newer; a trip imported with an older version
+  can't be shared: delete it and import the file again).
 - A trip that is in two of the chosen files is ticked only once; the second copy says
   **Also in another chosen file** and can still be ticked.
 - Among several files, the ones that are not trip files or are damaged are named in a box
