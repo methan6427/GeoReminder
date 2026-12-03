@@ -12,6 +12,17 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.10.1: quality review fixes
+
+- **Clearer lists.** Active, Upcoming and History stay whole on a narrow phone; each list
+  has its own empty message; New trip from Upcoming starts tomorrow.
+- **Calendar.** "+N" on days with more than three trips.
+- **Tasks and forms.** A task card shows its place; the task form names its trip; closing a
+  changed form asks "Discard changes?".
+- **Join a trip.** Paste code, and Arabic digits are accepted.
+- **Voice sample and trip details.** The sample playing is marked and can be stopped; trip
+  details say the trip's state and schedule.
+
 ### v0.10.0: History and trip files
 
 - **History search and filters.** Search finished trips by trip, task or place, filter by

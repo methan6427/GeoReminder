@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.10.0.
+[Back to the README](../README.md) · This guide describes version 0.10.1.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The main screens](#the-main-screens)
@@ -78,6 +78,10 @@ Names you type (trips, tasks, places) are shown as you typed them.
    add a time, or make the trip repeat (see [Repeating trips](#repeating-trips)).
 4. Add **Notes** if you like, then tap **Save**.
 
+Closing the trip form or the task form with something changed (✕, the back button or the
+back gesture) asks **Discard changes?** with **Keep editing** and **Discard**. With nothing
+changed it closes at once.
+
 ### Repeating trips
 
 **Date and repeat** on the trip form opens a sheet with:
@@ -112,6 +116,9 @@ Each trip card shows how many tasks are done, for example "2 of 5 done". Active 
 Upcoming cards have a dot in the trip's colour, the same colour as its pins on the map. A
 new trip gets the colour the fewest active trips use; with more than eight, colours repeat.
 
+An empty list says so: "No active trips", "No upcoming trips". **New trip** on Upcoming
+starts the trip tomorrow, so it is listed where you made it; on Active it starts today.
+
 ### A trip's status
 
 A trip is always in one of four states:
@@ -125,6 +132,10 @@ A trip is always in one of four states:
 
 Opening Trip Mode starts a planned trip, or resumes a paused one.
 
+Under a trip's title, a line says its state and when it is, for example "Planned · Mon,
+9 Nov · Does not repeat". It changes as soon as the trip is started, paused, resumed or
+finished.
+
 ### Edit or delete a trip
 
 Open the trip and tap the **More options** menu (top right): **Suggest order**, **Pause
@@ -135,7 +146,8 @@ undone.
 
 ### Add a task
 
-1. Open a trip and tap **Add task**.
+1. Open a trip and tap **Add task**. The form names the trip ("Add task to Saturday
+   errands") and its page is tinted, so it is not mistaken for the trip form.
 2. Enter the **Task** title, for example "Buy medicine".
 3. Pick the **place** on the map (see [Picking a place](#picking-a-place)).
 4. Set the **Reminder radius**: how close you must be for the reminder, from 50 to 500 m, in
@@ -148,7 +160,8 @@ undone.
 6. Optional: choose what it **Depends on** (see the next section), and add **Notes**.
 7. Tap **Save task**.
 
-Tap a task in the trip to open its sheet. **Complete** is the large button at the top;
+Each task card shows its place under the title, unless the place has the same name as the
+task. Tap a task in the trip to open its sheet. **Complete** is the large button at the top;
 **Edit task** and **Delete task** are under it. A task that waits for another shows a grey
 **Complete (locked)** button with a lock instead.
 
@@ -213,6 +226,7 @@ The place picker opens from the task form.
 
 The Calendar tab shows one month. Each day with a trip has a dot in the trip's colour, and
 repeating trips show on every day they repeat. Today has a ring; the day you pick is filled.
+A day with more than three trips shows three dots and "+N" for the rest.
 
 - Below the month are the picked day's trips, with their time and how they repeat. Tap one
   to open it.
@@ -364,8 +378,8 @@ With the app in Arabic, Trip Mode says all of these in Arabic ("المحطة ا�
 
 **Choosing the voice.** **Settings > Trip Mode voice** lists the phone's voices for English
 and for Arabic, numbered ("English 1", "English 2", "Arabic 1" ...). The phone's default
-comes first and is used until you pick one. **▶** plays a sample without picking; tap the
-row to pick. Only voices installed on the phone that work offline are listed. If there is
+comes first and is used until you pick one. **▶** plays a sample without picking; the row
+playing says "Playing…" and its button stops it. Tap the row to pick. Only voices installed on the phone that work offline are listed. If there is
 no Arabic voice, the screen says to add one in the phone's text-to-speech settings.
 
 The switch at the top turns the voice off until you leave Trip Mode. When the phone is
@@ -429,7 +443,8 @@ again. Tap the share button again at any time to see the code and the participan
 
 1. Ask the person who shared it for the code.
 2. On **My trips**, tap the **Join a trip** button at the top.
-3. Type the code into the six boxes.
+3. Type the code into the six boxes, or tap **Paste code**: it finds the code in a copied
+   message such as "Join my trip: 08CB43". Arabic digits are read as 0 to 9.
 4. The trip is saved on your phone, marked **Shared**.
 
 What can go wrong, and what the app says:
@@ -477,7 +492,7 @@ On the code screen, **Stop sharing** at the bottom asks first and names who will
 - If stopping fails (offline, server waking up), the trip stays shared and you can try again.
 - Only the person who shared the trip can stop sharing it.
 
-### What sharing does not do yet (v0.10.0)
+### What sharing does not do yet (v0.10.1)
 
 - Changes arrive live only while the app is open. A closed phone catches up when it opens.
 - A task completed offline doesn't say it is still waiting to be sent; it just shows as done.
