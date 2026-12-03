@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.10.3**.
+is in a private repository; this page describes it as of **v0.10.4**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -232,9 +232,13 @@ Trip Mode reads the phone's position with `geolocator` while it is open and show
 straight-line distance. Spoken prompts use the phone's own text-to-speech engine; no voice
 data is bundled or sent anywhere. Prompts are spoken in the app's language with the voice
 picked for it in Settings, or the engine's default for that language. Two voices per
-language are offered: the first two installed voices that need no network, in a fixed order,
-so "English 1" stays the same voice between visits. A saved voice that is no longer offered
-falls back to the default.
+language are offered, out of the installed voices that need no network: a male one and a
+female one. Android does not report a voice's gender, so the app keeps a short list of
+Google's voice codes for each gender, best first; they were sorted by recording each voice and
+measuring its pitch (about 130 to 140 Hz for the male voices, 200 to 230 Hz for the female
+ones). The best installed voice of each gender is offered. Another engine's voices have no
+known gender, so the first two by name are offered there. A saved voice that is no longer
+offered falls back to the default.
 
 **Spoken arrivals.** With **Speak reminders in the car** on, the geofence handler (which
 runs with the app closed too) asks Android's `AudioManager` whether a Bluetooth audio
@@ -342,7 +346,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (1315 tests at v0.10.3).
+   the full test suite (1324 tests at v0.10.4).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
 3. A scheduled job in this repository copies each new release here, with the same notes,

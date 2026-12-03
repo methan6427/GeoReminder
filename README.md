@@ -65,14 +65,14 @@ Full steps, including how to allow the install and how to update: **[docs/instal
 
 ## Status
 
-GeoReminder is under active development. The current version (**v0.10.3**) works fully on one
+GeoReminder is under active development. The current version (**v0.10.4**) works fully on one
 phone (trips, tasks, map, reminders, Trip Mode) and shares a trip with other phones by a join
 code. On a shared trip, completions show on every phone live, and a task completed with no
 connection is sent when the phone is back online. Each done task shows who completed it.
 The app offers its permission setup on the first launch and has a light and a dark mode.
 The map shows where you are, with the direction you are facing, and every active trip at
 once, each in its own colour. The whole app is available in Arabic, right to left, and Trip Mode speaks
-Arabic too, with a choice of voices. Trips can repeat daily, weekly or monthly, the
+Arabic too, with a male and a female voice in each language. Trips can repeat daily, weekly or monthly, the
 Calendar tab shows them on their days, and the phone reminds you on a trip's day.
 History can be searched and filtered, and a trip can be saved as a file and imported on
 another phone. A trip planned for a later day can be started early, completing a task away

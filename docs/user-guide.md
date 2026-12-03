@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.10.3.
+[Back to the README](../README.md) · This guide describes version 0.10.4.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The main screens](#the-main-screens)
@@ -418,8 +418,10 @@ With the app in Arabic, Trip Mode says all of these in Arabic ("المحطة ا�
 متر."), with Western digits. Names you type are read as typed.
 
 **Choosing the voice.** **Settings > Trip Mode voice** offers two voices for English and
-two for Arabic ("English 1", "English 2", "Arabic 1", "Arabic 2"): the first two installed
-voices of each language, in a fixed order, so the numbers stay the same. The phone's default
+two for Arabic: a male voice and a female voice, "English 1 (male)", "English 2 (female)",
+"Arabic 1 (male)" and "Arabic 2 (female)". If only one of them is installed, only that one
+is listed. With a speech engine other than Google's, the first two voices are listed as
+"English 1" and "English 2" without a gender. The phone's default
 comes first and is used until you pick one. **▶** plays a sample without picking; the row
 playing says "Playing…" and its button stops it. Tap the row to pick. Only voices installed on the phone that work offline are listed. If there is
 no Arabic voice, the screen says to add one in the phone's text-to-speech settings.
@@ -534,7 +536,7 @@ On the code screen, **Stop sharing** at the bottom asks first and names who will
 - If stopping fails (offline, server waking up), the trip stays shared and you can try again.
 - Only the person who shared the trip can stop sharing it.
 
-### What sharing does not do yet (v0.10.3)
+### What sharing does not do yet (v0.10.4)
 
 - Changes arrive live only while the app is open. A closed phone catches up when it opens.
 - A task completed offline doesn't say it is still waiting to be sent; it just shows as done.

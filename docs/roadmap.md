@@ -12,6 +12,12 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.10.4: a male and a female voice
+
+- **Voices.** Settings > Trip Mode voice offers English 1 (male), English 2 (female),
+  Arabic 1 (male) and Arabic 2 (female) with Google's voices. Other speech engines keep
+  two numbered voices.
+
 ### v0.10.3: calendar room, arrivals said in the car, two voices
 
 - **Calendar.** The day's trips fill the space under the month; the day and New trip stay
