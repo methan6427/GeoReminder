@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.10.5**.
+is in a private repository; this page describes it as of **v0.10.6**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -346,7 +346,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (1357 tests at v0.10.5).
+   the full test suite (1387 tests at v0.10.6).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
 3. A scheduled job in this repository copies each new release here, with the same notes,

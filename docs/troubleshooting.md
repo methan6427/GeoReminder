@@ -23,7 +23,7 @@
 
 ## I get no reminders at all
 
-Open **Settings > Reminders** and check every line of the checklist. Reminders need all of
+Open **Settings > Reminder setup** and check every line of the checklist. Reminders need all of
 these:
 
 1. **Location: Allow all the time.** "Only while using the app" is not enough. In the
@@ -121,7 +121,7 @@ dated tomorrow shows under **Upcoming** and says nothing yet. A **paused** trip 
 
 Trip Mode offers itself when the phone connects to the car by Bluetooth. If it does not:
 
-1. **The permission.** The car step in **Settings > Reminders** must have **Nearby devices**
+1. **The permission.** The car step in **Settings > Reminder setup** must have **Nearby devices**
    allowed (Android 12 and later). Check **Apps > GeoReminder > Permissions > Nearby
    devices**.
 2. **The app must be running**, open or in the background. A closed app (swiped away, or
@@ -140,7 +140,7 @@ Trip Mode offers itself when the phone connects to the car by Bluetooth. If it d
 
 - The button at the bottom right shows a crossed-out icon when location is off or not
   allowed. Turn on location for the phone and allow it for GeoReminder
-  (Settings > Reminders).
+  (Settings > Reminder setup).
 - With Google Location Accuracy off, Android asks to turn it on when the Map tab opens.
   After **No thanks** the map has no dot; pressing the button asks again.
 - Indoors the first position can take a while; the button says it is still looking.

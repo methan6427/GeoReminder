@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.10.5.
+[Back to the README](../README.md) · This guide describes version 0.10.6.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The main screens](#the-main-screens)
@@ -55,7 +55,7 @@ The bar at the bottom has four tabs:
 | **Trips** | Your trips, in three tabs: Active, Upcoming and History. The button at the top joins a shared trip. |
 | **Map** | Every active trip's tasks as pins on a map, each trip in its own colour. |
 | **Calendar** | A month with your trips on their days, repeats included. |
-| **Settings** | Frequent places, Reminders setup, Trip Mode voice, Appearance, Language, Import a trip, and App updates (Android). |
+| **Settings** | Four cards: Trips (Frequent places, Import a trip), Reminders and voice (Reminder setup, Speak reminders in the car, Trip Mode voice), Display (Theme, Language) and About (App updates, Android). |
 
 **App updates** (Android). When the app opens it asks once whether a newer version exists
 and, if so, says so at the bottom of the screen with an **Update** button. **Settings > App
@@ -65,12 +65,12 @@ and settings are kept. Turn off **Check for updates when the app opens** to chec
 hand. Full steps: [Install > Updating](install.md#updating).
 
 **Light or dark.** The app follows your phone's light or dark theme. To keep it in one look,
-open **Settings > Appearance** and pick **Light** or **Dark**; **System** goes back to the
-phone's setting. The choice is kept after closing the app.
+open **Settings > Theme** and pick **Light** or **Dark**; **Auto** goes back to the
+phone's setting. The chosen one is filled and ticked. The choice is kept after closing the app.
 
 **Arabic or English.** The app follows your phone's language: Arabic on an Arabic phone,
 otherwise English. To choose yourself, open **Settings > Language** and pick **English** or
-**العربية**; **System** goes back to the phone's language. The app switches at once and keeps
+**العربية**; **Auto** goes back to the phone's language. The app switches at once and keeps
 the choice. In Arabic every screen, reminder and message is in Arabic and the app is laid
 out right to left. Numbers, distances and dates keep Western digits ("150 م", "1.2 كم").
 Names you type (trips, tasks, places) are shown as you typed them.
@@ -236,7 +236,7 @@ The place picker opens from the task form.
   or at Birzeit University. Changing a saved place keeps it under the pin.
 - **Locate me** (the button at the top right of the map) moves the pin to where you are. Before the
   first fix it says "Finding your location…"; with location off or not allowed it says so
-  and points to **Settings > Reminders**. It works offline too.
+  and points to **Settings > Reminder setup**. It works offline too.
 - Without internet the map may stay blank and search won't work, but you can still move the
   pin and save the place. A "You're offline" banner says so.
 
@@ -295,7 +295,7 @@ its pins are filled with it. The icon on a pin says the task's state:
   shows the dot without a cone.
 - The button at the bottom right moves the map to the dot. Before the first position it
   says it is still looking; with location off or not allowed it shows a crossed-out icon
-  and points to Settings > Reminders.
+  and points to Settings > Reminder setup.
 - With no active trip the map moves to you once, when it first knows your position. With a
   trip it stays framed on the pins until you press the button. The map stays north-up.
 - Location and the compass run only while the Map tab is on screen.
@@ -307,7 +307,7 @@ page.
 
 Reminders need a few permissions. The first time you open the app, it walks you through them
 straight away, one step at a time. Every step can be skipped, and the app works either way.
-This happens once; later, **Settings > Reminders** has the same steps:
+This happens once; later, **Settings > Reminder setup** has the same steps:
 
 1. **Location, all the time.** The phone first asks for "While using the app", then for "Allow
    all the time". Android and iOS only allow that order. "All the time" is what lets reminders
@@ -441,7 +441,7 @@ voice, can do the work.
 
 ## Connecting to your car
 
-Android only. In **Settings > Reminders**, the optional step **Connect to your car** asks for
+Android only. In **Settings > Reminder setup**, the optional step **Connect to your car** asks for
 Android's "Nearby devices" permission. GeoReminder uses it only to notice that your car
 connected, never to look for other devices. **Skip** keeps everything else working.
 
@@ -543,7 +543,7 @@ On the code screen, **Stop sharing** at the bottom asks first and names who will
 - If stopping fails (offline, server waking up), the trip stays shared and you can try again.
 - Only the person who shared the trip can stop sharing it.
 
-### What sharing does not do yet (v0.10.5)
+### What sharing does not do yet (v0.10.6)
 
 - Changes arrive live only while the app is open. A closed phone catches up when it opens.
 - A task completed offline doesn't say it is still waiting to be sent; it just shows as done.
@@ -585,19 +585,29 @@ Send the file the way you send any file.
 
 **Import a trip** is on the same screen and in **Settings**.
 
-1. Tap **Choose file** and pick the `.georeminder` file.
-2. The trips in it are listed with their task counts. Tick the ones to add.
+1. Tap **Choose files** and pick one or more `.georeminder` files. On Android you can tap
+   **Choose folder** instead: the app reads every `.georeminder` file in that folder and in
+   the folders under it (four levels down, up to 500 files).
+2. The trips are listed with their task counts. With more than one file the list is headed
+   "Trips in N files" and each trip shows its file. **Add files** and **Add folder** add
+   more to the same list. Tick the ones to add.
 3. Tap **Import**: "Saturday errands is now in your trips." **View trip** opens it.
 
 - A trip that is already on this phone says **Already on this phone. Importing adds a
   copy.** and starts unticked. Ticking it adds a second copy; the first is not changed.
 - An imported trip is a trip of this phone. If it was shared, it is not shared here; the
   names of who did each task are kept.
-- A file that is not a trip file, or is damaged, says **Couldn't import this file**, with
+- A trip that is in two of the chosen files is ticked only once; the second copy says
+  **Also in another chosen file** and can still be ticked.
+- Among several files, the ones that are not trip files or are damaged are named in a box
+  at the top and left out; the others still import. A folder with no trip files says so.
+- Android's folder picker does not allow the Download folder itself; choose a folder
+  inside it.
+- A single file that is not a trip file, or is damaged, says **Couldn't import this file**, with
   **Choose another file**. A file from a newer version asks you to update the app. Nothing
   is added.
 - No storage permission is asked for, and nothing is uploaded: the phone's pickers give
-  the app only the file you choose.
+  the app only the files or folder you choose.
 
 ## What is not in the app yet
 

@@ -12,6 +12,14 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.10.6: Settings in cards and many trip files at once
+
+- **Settings in cards.** Settings is grouped into Trips, Reminders and voice, Display and
+  About. Clearer names: Reminder setup, Theme, and Auto instead of System. The chosen theme
+  and language are filled and ticked, and with very large text the choices stack.
+- **Import many trip files.** Import a trip picks several files at once, or (Android) a
+  folder with the folders under it. Bad files are named and left out; the rest import.
+
 ### v0.10.5: one release key and updates from the app
 
 - **Updates keep your data.** Every release is now signed with one GeoReminder release key,
