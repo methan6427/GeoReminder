@@ -12,6 +12,14 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.10.7: updates you can follow, a battery step for any phone
+
+- **App updates you can follow** (Android). The download shows its progress, goes on when
+  you leave or close the app, and is picked up again instead of starting over.
+  Notifications say when it is ready to install and when the update is done, and the app
+  says when Android waits for you and while it installs.
+- **Battery step for any phone.** Reminder setup's battery step names no phone brand.
+
 ### v0.10.6: Settings in cards and many trip files at once
 
 - **Settings in cards.** Settings is grouped into Trips, Reminders and voice, Display and
@@ -184,7 +192,7 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
   **Later** on the notification and a full-screen alert.
 - Arriving at a locked task says what to complete first.
 - A guided **Reminders** setup in Settings: location all the time, notifications, battery
-  and Samsung sleeping apps.
+  and sleeping apps.
 - Up to 100 places watched on Android (20 on iPhone), picked by priority. They are watched
   again after a reboot or an update.
 

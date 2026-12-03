@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.10.6**.
+is in a private repository; this page describes it as of **v0.10.7**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -346,7 +346,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (1387 tests at v0.10.6).
+   the full test suite (1409 tests at v0.10.7).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
 3. A scheduled job in this repository copies each new release here, with the same notes,
@@ -359,9 +359,16 @@ certificate is the recorded one before it publishes.
 **Updates from the app (Android).** The app asks
 `api.github.com/repos/methan6427/GeoReminder/releases/latest` for the newest release (no
 token; nothing about the user is sent) and compares its version with the installed one. To
-update, it downloads the release's `georeminder-v<version>.apk` into its own files folder
-(not the cache, which Android may empty when space is low), checks that the size matches,
-and hands it to Android's `PackageInstaller`. Android asks the user to confirm and checks
-that the new APK is signed with the same key. The download is deleted afterwards, and any
-leftover is deleted the next time the app opens. A build for Google Play will leave this out,
+update, it has Android's `DownloadManager` download the release's
+`georeminder-v<version>.apk` into the app's own external files folder. The download runs in
+Android's download service, so it goes on, and resumes after a dropped connection, while the
+app is in the background or closed. The app keeps the download's id and, when it opens
+again, follows the same download instead of starting a new one. Android's own download
+notification is turned off; when the download ends with the app away, a small receiver posts
+the app's own "downloaded, tap to install" notification. Once the size matches, the app hands
+the APK to Android's `PackageInstaller`, only while the app is on screen, because Android
+does not let an app in the background open the confirm screen. Android asks the user to
+confirm and checks that the new APK is signed with the same key. When the new version
+starts, a receiver for `MY_PACKAGE_REPLACED` posts "updated to version …" and deletes the
+download; any leftover is deleted the next time the app opens. A build for Google Play will leave this out,
 because Play updates the app itself.

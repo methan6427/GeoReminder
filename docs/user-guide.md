@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.10.6.
+[Back to the README](../README.md) · This guide describes version 0.10.7.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The main screens](#the-main-screens)
@@ -60,8 +60,9 @@ The bar at the bottom has four tabs:
 **App updates** (Android). When the app opens it asks once whether a newer version exists
 and, if so, says so at the bottom of the screen with an **Update** button. **Settings > App
 updates** shows the installed version, checks again, shows what is new, and downloads and
-installs the update with **Download and install**; Android asks you to confirm. Your trips
-and settings are kept. Turn off **Check for updates when the app opens** to check only by
+installs the update with **Download and install**; Android asks you to confirm. The download
+shows its progress and goes on if you leave or close the app, and notifications say when it
+is ready to install and when the update is done. Your trips and settings are kept. Turn off **Check for updates when the app opens** to check only by
 hand. Full steps: [Install > Updating](install.md#updating).
 
 **Light or dark.** The app follows your phone's light or dark theme. To keep it in one look,
@@ -313,8 +314,8 @@ This happens once; later, **Settings > Reminder setup** has the same steps:
    all the time". Android and iOS only allow that order. "All the time" is what lets reminders
    work while the app is closed.
 2. **Notifications**, with a preview of what a reminder looks like.
-3. **Battery checklist**: set the app's battery use to **Unrestricted** and, on Samsung, keep
-   GeoReminder out of "Sleeping apps". **Open phone settings** goes straight to the right page.
+3. **Battery checklist**: set the app's battery use to **Unrestricted** and, if your phone puts
+   unused apps to sleep, keep GeoReminder off that list in its battery settings. **Open phone settings** goes straight to the right page.
 4. **Connect to your car** (optional): see [Connecting to your car](#connecting-to-your-car).
 
 A permission you already gave is skipped. **Not now** moves to the next step. If you refused a
@@ -543,7 +544,7 @@ On the code screen, **Stop sharing** at the bottom asks first and names who will
 - If stopping fails (offline, server waking up), the trip stays shared and you can try again.
 - Only the person who shared the trip can stop sharing it.
 
-### What sharing does not do yet (v0.10.6)
+### What sharing does not do yet (v0.10.7)
 
 - Changes arrive live only while the app is open. A closed phone catches up when it opens.
 - A task completed offline doesn't say it is still waiting to be sent; it just shows as done.

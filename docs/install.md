@@ -15,7 +15,7 @@ with the Play Store has it). The phone's geofencing, which the reminders rely on
 Google Play services.
 
 1. On your phone, open the [latest release](https://github.com/methan6427/GeoReminder/releases/latest).
-2. Under **Assets**, tap `georeminder-v<version>.apk` (for example `georeminder-v0.10.6.apk`).
+2. Under **Assets**, tap `georeminder-v<version>.apk` (for example `georeminder-v0.10.7.apk`).
 3. Open the downloaded file, from the browser's download message or from the **Files** app.
 4. Android asks whether to allow installs from this source the first time. Tap **Settings**,
    turn on **Allow from this source** for your browser or file manager, then go back.
@@ -54,10 +54,16 @@ After that, updates need no uninstall.
 3. The first time, Android asks you to allow GeoReminder to install apps. The app explains
    this and opens the switch: turn on **Allow from this source**, go back, and tap
    **Download and install** again.
-4. The app downloads the APK and hands it to Android, which asks **Do you want to update this
-   app?** Tap **Update**. If Google Play Protect asks to scan the app first, let it scan.
-5. The app closes while Android installs the update. Open it again. Your trips, tasks,
-   places and settings are kept, and reminders are set up again by themselves.
+4. The app downloads the APK and shows how far it is. You can leave or close the app: the
+   download goes on, and opening the app again picks it up instead of starting over (v0.10.7
+   and newer). If the download ends while you are away, a notification says
+   **GeoReminder … downloaded**; tap it.
+5. The app hands the APK to Android, which asks **Do you want to update this app?** Tap
+   **Update**. If Google Play Protect asks to scan the app first, let it scan. The app says
+   when Android is waiting for you and while it installs.
+6. The app closes while Android installs the update. A notification then says **GeoReminder
+   updated to version …**; tap it to open the app. Your trips, tasks, places and settings are
+   kept, and reminders are set up again by themselves.
 
 To stop the check when the app opens, turn off **Check for updates when the app opens** on
 the App updates screen. You can still check by hand there.
@@ -88,7 +94,7 @@ An iPhone download will be added here when it is ready. See the [roadmap](roadma
 Each release lists the file's SHA-256 checksum at the bottom of its notes. To check it on a
 computer:
 
-- Windows (PowerShell): `Get-FileHash georeminder-v0.10.6.apk -Algorithm SHA256`
-- macOS or Linux: `shasum -a 256 georeminder-v0.10.6.apk`
+- Windows (PowerShell): `Get-FileHash georeminder-v0.10.7.apk -Algorithm SHA256`
+- macOS or Linux: `shasum -a 256 georeminder-v0.10.7.apk`
 
 The result must match the checksum in the release notes.

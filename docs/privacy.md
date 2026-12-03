@@ -81,6 +81,7 @@ app keeps working.
 | **Full-screen alerts** | Not asked; some Android 14+ phones list it under special app access | To open the arrival alert over the lock screen. Without it, the reminder shows as a normal notification and tapping it opens the alert. |
 | **Install unknown apps** | Asked the first time you install an update from **Settings > App updates**; Android opens the switch | So the app can hand a downloaded update to Android's installer. Android still asks you to confirm every update. Without it, update by downloading the APK yourself. |
 | Internet | Not asked | Map pictures, address search, sharing and the update check (see above). |
+| Download without notification | Not asked | So an update downloads through Android's download service without Android's own download notification, which could stay stuck on a percentage. The app shows the progress itself and posts its own notification when the download is ready. |
 | Run at start-up | Not asked | To watch the reminder places again, and keep the trip-day reminders, after the phone restarts or the app is updated, without opening the app. |
 | Foreground service (location) and keep awake | Not asked | Used briefly by the geofencing when a reminder arrives, so it can be handled before Android stops the app. |
 | Bluetooth (Android 11 and older) | Not asked | The older name of "Nearby devices" on those versions. |

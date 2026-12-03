@@ -54,11 +54,12 @@ The phone checks your position less often to save battery. A few things make it 
 
 Some phones put apps to sleep after a few days without use, and then drop their reminders.
 
-- **Samsung:** **Settings > Battery > Background usage limits**. Make sure GeoReminder is
-  not in **Sleeping apps** or **Deep sleeping apps**, and add it to **Never sleeping apps**.
-- **Xiaomi, Oppo, Vivo, OnePlus, Huawei:** look for **Autostart** and allow it, and set
-  battery to **No restrictions**. <https://dontkillmyapp.com> has steps for each brand.
 - All Android phones: **Apps > GeoReminder > Battery > Unrestricted**.
+- If your phone's battery settings have a list of sleeping apps (often under **Background
+  usage limits**), make sure GeoReminder is not on it, and add it to the apps that never
+  sleep if there is such a list.
+- If your phone has an **Autostart** setting, allow it for GeoReminder, and set its battery
+  use to **No restrictions**. <https://dontkillmyapp.com> has steps for many phones.
 
 The reminder setup's checklist has an **Open phone settings** button that goes to the right
 place on most phones.
@@ -269,10 +270,15 @@ These are the messages in **Settings > App updates** (Android, v0.10.5 and newer
   again.
 - **"Could not reach the update server…":** no connection, or GitHub took too long. GitHub
   also allows only 60 checks an hour from one network address; try again later.
-- **"The download did not finish.":** the connection dropped. Tap **Download and install**
-  again; the download starts over.
+- **"Waiting for a connection…":** the phone lost its connection. The download goes on by
+  itself when the connection is back; nothing to do.
+- **"The download did not finish.":** Android gave up on the download, for example after a
+  long time with no connection. Tap **Download and install** again.
+- **"Downloaded. Tap Install to install it.":** the download finished while the app was
+  away. Tap **Install**, or tap the **GeoReminder … downloaded** notification.
 - **The app closed and nothing changed:** Android closes the app while it installs the
-  update. Open it again; **Settings > App updates** shows the installed version.
+  update. Tap the **GeoReminder updated** notification, or open the app again;
+  **Settings > App updates** shows the installed version.
 
 If nothing helps, download the APK from
 [Releases](https://github.com/methan6427/GeoReminder/releases/latest) and install it by hand.
