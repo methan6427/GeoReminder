@@ -18,6 +18,7 @@
 - [Address search finds nothing](#address-search-finds-nothing)
 - [A trip file won't import](#a-trip-file-wont-import)
 - [Android won't install the APK](#android-wont-install-the-apk)
+- [An update from the app doesn't install](#an-update-from-the-app-doesnt-install)
 - [Reporting a problem](#reporting-a-problem)
 
 ## I get no reminders at all
@@ -245,13 +246,43 @@ sharing** on the code screen to edit it again.
 - **"App not installed" when updating:** you are installing an older version over a newer
   one, or the file did not download fully. Download the latest release again.
 - **"There was a problem parsing the package":** your Android is older than 7.0.
+- **"App not installed" or "conflicts with an existing package" going to v0.10.5:** the
+  installed copy (v0.10.4 or older) was signed with a different key. Save your trips as
+  files, uninstall, install, then import them. See
+  [The release key](install.md#the-release-key). Needed once only.
+
+## An update from the app doesn't install
+
+These are the messages in **Settings > App updates** (Android, v0.10.5 and newer).
+
+- **"To install updates, allow GeoReminder to install apps…":** tap the button, turn on
+  **Allow from this source**, come back and tap **Download and install** again.
+- **"The update was not installed.":** you left Android's screen with **Cancel**, or chose
+  **Don't install** when Google Play Protect asked to scan the app. Tap **Download and
+  install** again and let Play Protect scan; it may ask for each update while the app is
+  not on the Play Store.
+- **"This copy of the app was signed differently…":** your copy is v0.10.4 or older. See
+  [The release key](install.md#the-release-key).
+- **"There is not enough space on the phone for the update.":** the APK is about 60 MB,
+  and Android wants several times that free while it installs, on top of the space it
+  keeps in reserve. Free some space (for example delete videos or unused apps) and try
+  again.
+- **"Could not reach the update server…":** no connection, or GitHub took too long. GitHub
+  also allows only 60 checks an hour from one network address; try again later.
+- **"The download did not finish.":** the connection dropped. Tap **Download and install**
+  again; the download starts over.
+- **The app closed and nothing changed:** Android closes the app while it installs the
+  update. Open it again; **Settings > App updates** shows the installed version.
+
+If nothing helps, download the APK from
+[Releases](https://github.com/methan6427/GeoReminder/releases/latest) and install it by hand.
 
 ## Reporting a problem
 
 [Open an issue](https://github.com/methan6427/GeoReminder/issues/new/choose) and include:
 
 - phone model and Android version
-- app version (the release you downloaded, for example v0.10.4)
+- app version (the release you downloaded, for example v0.10.5)
 - what you did, what you expected and what happened
 - for reminders: the task's radius, **Arrive/Leave/Both**, and whether battery was set to
   Unrestricted

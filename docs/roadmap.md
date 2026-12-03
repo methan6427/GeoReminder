@@ -12,6 +12,14 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.10.5: one release key and updates from the app
+
+- **Updates keep your data.** Every release is now signed with one GeoReminder release key,
+  so a new version installs over the old one. Moving from v0.10.4 or older needs one
+  uninstall; see [The release key](install.md#the-release-key).
+- **Updates from inside the app** (Android). The app checks for a newer version when it
+  opens, and **Settings > App updates** downloads it and hands it to Android to install.
+
 ### v0.10.4: a male and a female voice
 
 - **Voices.** Settings > Trip Mode voice offers English 1 (male), English 2 (female),
@@ -197,11 +205,12 @@ Plans can change. Each item lists the version it is planned for.
 |---|---|
 | **v0.11** | **Road distance.** The suggested order and Trip Mode use distance along roads, falling back to straight-line distance offline. Still distance only, never time. |
 | **v0.12** | **Settings and your data.** More settings, terms and privacy screens, **Delete all my data** (on the phone and on the sharing server), and an About screen. |
-| **v1.0** | **First full release.** Welcome screens on first run, an accessibility pass, a release signing key. |
+| **v1.0** | **First full release.** Welcome screens on first run and an accessibility pass. |
 | **v1.1** | **iPhone.** The iPhone version already builds and is being tested on a real iPhone. |
 
-When the app moves to a release signing key (v1.0), Android will need the old version removed
-once before the new one installs. See [Install](install.md#why-the-apk-is-signed-with-a-debug-key).
+The release key arrived in v0.10.5: from then on every version installs over the last one.
+Moving from v0.10.4 or older needs one uninstall; see
+[The release key](install.md#the-release-key).
 
 ## Not planned
 

@@ -17,8 +17,9 @@
   people on it.
 - Your location is used on the phone only. It is never uploaded or shared, shared trips
   included, and no history of it is kept.
-- Otherwise the app goes on the internet for two things only: map pictures and address
-  searches, both from OpenStreetMap.
+- Otherwise the app goes on the internet for three things only: map pictures and address
+  searches, both from OpenStreetMap, and on Android the update check, which asks GitHub for
+  the latest version number.
 - A trip you export is saved where you choose with the phone's Save picker. The app
   uploads nothing and asks for no storage permission.
 - There are no ads, no analytics and no crash reporting.
@@ -34,7 +35,8 @@ Everything is kept in the app's private storage on the phone. Other apps can't r
 | The places the phone is currently watching, and the one position where the phone last reported arriving or leaving | `regions.json`, so the places can be watched again after a restart and the nearest tasks are picked first |
 | Which reminders were already shown for the current visit, so a stay does not repeat them | `reminder_log.json` |
 | Your nickname and the anonymous sign-in, once you share or join a trip | the app's private settings |
-| Your light/dark choice, your language choice, the Trip Mode voices you picked, and whether the first-launch setup was already offered | `settings.json` |
+| Your light/dark choice, your language choice, the Trip Mode voices you picked, whether the app checks for updates when it opens, and whether the first-launch setup was already offered | `settings.json` |
+| A downloaded update (Android), only until Android has installed it | the app's `updates` folder; deleted after the install, and the next time the app opens |
 
 Only that one last position is kept, and it is replaced each time. There is no history of
 where you have been. Trip Mode reads your position while it is open to show the distance to
@@ -49,6 +51,8 @@ while it is on screen, to draw the blue dot and its cone; neither is saved.
 | You press search in the place picker | `nominatim.openstreetmap.org` | The text you searched for, and a box of about 100 km across, centred on the pin, so nearby results come first. Nothing is sent while you type. |
 | You tap **Navigate** | your phone's maps app | The task's position is handed to that app. What it does with it is up to that app. |
 | You share or join a trip | the GeoReminder sharing server (Supabase) | See [Sharing a trip](#sharing-a-trip). |
+| The app opens (Android, unless **Check for updates when the app opens** is off), or you tap **Check again** in **Settings > App updates** | `api.github.com` | A request for the latest release of this public repository. No account, token or anything about you or your trips is sent; like any website, GitHub sees your IP address. |
+| You tap **Download and install** | `github.com` (GitHub's download servers) | A request for the release's APK file, the same download as from the Releases page. |
 
 A trip file you export goes where you save it, and only that. If you send it to someone,
 it holds the trip's title, tasks, places, notes, when each task was done and, for a trip
@@ -75,7 +79,8 @@ app keeps working.
 | **Ignore battery optimisation** | The setup opens the phone's battery settings | So Android does not hold reminders back for long to save battery. Optional. |
 | **Nearby devices** (Bluetooth connect) | Asked in the optional **Connect to your car** step (Android 12 and later) | Only to notice that the phone connected to your car, so the app can offer Trip Mode. It never searches for, finds or connects to devices. Android's own text for this permission mentions finding devices; the app does not do that. |
 | **Full-screen alerts** | Not asked; some Android 14+ phones list it under special app access | To open the arrival alert over the lock screen. Without it, the reminder shows as a normal notification and tapping it opens the alert. |
-| Internet | Not asked | Map pictures, address search and sharing (see above). |
+| **Install unknown apps** | Asked the first time you install an update from **Settings > App updates**; Android opens the switch | So the app can hand a downloaded update to Android's installer. Android still asks you to confirm every update. Without it, update by downloading the APK yourself. |
+| Internet | Not asked | Map pictures, address search, sharing and the update check (see above). |
 | Run at start-up | Not asked | To watch the reminder places again, and keep the trip-day reminders, after the phone restarts or the app is updated, without opening the app. |
 | Foreground service (location) and keep awake | Not asked | Used briefly by the geofencing when a reminder arrives, so it can be handled before Android stops the app. |
 | Bluetooth (Android 11 and older) | Not asked | The older name of "Nearby devices" on those versions. |

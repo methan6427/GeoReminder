@@ -51,6 +51,7 @@ duration.
 | **iPhone** | Not available for download yet. See [Install on iPhone](docs/install.md#iphone). |
 
 Full steps, including how to allow the install and how to update: **[docs/install.md](docs/install.md)**.
+From v0.10.5 on, the app can also update itself from **Settings > App updates**.
 
 ## Documentation
 
@@ -65,7 +66,7 @@ Full steps, including how to allow the install and how to update: **[docs/instal
 
 ## Status
 
-GeoReminder is under active development. The current version (**v0.10.4**) works fully on one
+GeoReminder is under active development. The current version (**v0.10.5**) works fully on one
 phone (trips, tasks, map, reminders, Trip Mode) and shares a trip with other phones by a join
 code. On a shared trip, completions show on every phone live, and a task completed with no
 connection is sent when the phone is back online. Each done task shows who completed it.
@@ -78,6 +79,9 @@ History can be searched and filtered, and a trip can be saved as a file and impo
 another phone. A trip planned for a later day can be started early, completing a task away
 from its place asks first, and each trip says whether its reminders can come. On Android, arrival reminders can also
 be said out loud while the phone plays through the car or other Bluetooth audio.
+On Android the app finds new versions itself and installs them from Settings > App updates,
+keeping your trips (from v0.10.5; coming from an older version needs one uninstall, see
+[Install](docs/install.md#the-release-key)).
 Next comes road distance. See the [roadmap](docs/roadmap.md).
 
 Found a problem? [Open an issue](https://github.com/methan6427/GeoReminder/issues/new/choose)

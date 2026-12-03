@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.10.4.
+[Back to the README](../README.md) · This guide describes version 0.10.5.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The main screens](#the-main-screens)
@@ -55,7 +55,14 @@ The bar at the bottom has four tabs:
 | **Trips** | Your trips, in three tabs: Active, Upcoming and History. The button at the top joins a shared trip. |
 | **Map** | Every active trip's tasks as pins on a map, each trip in its own colour. |
 | **Calendar** | A month with your trips on their days, repeats included. |
-| **Settings** | Frequent places, Reminders setup, Trip Mode voice, Appearance, Language, and Import a trip. |
+| **Settings** | Frequent places, Reminders setup, Trip Mode voice, Appearance, Language, Import a trip, and App updates (Android). |
+
+**App updates** (Android). When the app opens it asks once whether a newer version exists
+and, if so, says so at the bottom of the screen with an **Update** button. **Settings > App
+updates** shows the installed version, checks again, shows what is new, and downloads and
+installs the update with **Download and install**; Android asks you to confirm. Your trips
+and settings are kept. Turn off **Check for updates when the app opens** to check only by
+hand. Full steps: [Install > Updating](install.md#updating).
 
 **Light or dark.** The app follows your phone's light or dark theme. To keep it in one look,
 open **Settings > Appearance** and pick **Light** or **Dark**; **System** goes back to the
@@ -536,7 +543,7 @@ On the code screen, **Stop sharing** at the bottom asks first and names who will
 - If stopping fails (offline, server waking up), the trip stays shared and you can try again.
 - Only the person who shared the trip can stop sharing it.
 
-### What sharing does not do yet (v0.10.4)
+### What sharing does not do yet (v0.10.5)
 
 - Changes arrive live only while the app is open. A closed phone catches up when it opens.
 - A task completed offline doesn't say it is still waiting to be sent; it just shows as done.

@@ -15,7 +15,7 @@ with the Play Store has it). The phone's geofencing, which the reminders rely on
 Google Play services.
 
 1. On your phone, open the [latest release](https://github.com/methan6427/GeoReminder/releases/latest).
-2. Under **Assets**, tap `georeminder-v<version>.apk` (for example `georeminder-v0.10.4.apk`).
+2. Under **Assets**, tap `georeminder-v<version>.apk` (for example `georeminder-v0.10.5.apk`).
 3. Open the downloaded file, from the browser's download message or from the **Files** app.
 4. Android asks whether to allow installs from this source the first time. Tap **Settings**,
    turn on **Allow from this source** for your browser or file manager, then go back.
@@ -26,19 +26,45 @@ Google Play services.
 
 After installing you can turn **Allow from this source** off again.
 
-### Why the APK is "signed with a debug key"
+### The release key
 
-The release notes say the APK is signed with the debug key. That only means it is not signed
-for the Play Store yet. It is the same app, built automatically from the source for every
-release. When the app moves to a store key in a later version, you will need to remove the old
-version once before installing the new one (your trips stay only if you export them first;
-export comes in a later version).
+From v0.10.5 on, every APK is signed with the same GeoReminder release key, so each new
+version installs over the old one and keeps your trips. Up to v0.10.4 each release was
+signed with a different debug key.
+
+**Coming from v0.10.4 or older:** Android refuses to install v0.10.5 over it ("App not
+installed" or "conflicts with an existing package"), because the keys differ. Do this once:
+
+1. In the old app, open **Trips**, open each trip you want to keep and save it as a file
+   (see [Moving a trip with a file](user-guide.md#moving-a-trip-with-a-file)).
+2. Uninstall the old app (this deletes its trips).
+3. Install v0.10.5 as above.
+4. Import the trip files in **Settings > Import a trip**.
+
+After that, updates need no uninstall.
 
 ## Updating
 
-1. Download the new APK from [Releases](https://github.com/methan6427/GeoReminder/releases/latest).
-2. Open it and tap **Update**. Your trips, tasks and places are kept.
-3. Reminders are set up again by themselves after the update. You don't need to open the app.
+**From inside the app (v0.10.5 and newer).**
+
+1. When the app opens and a newer version exists, it says so at the bottom of the screen.
+   Tap **Update**, or open **Settings > App updates** at any time.
+2. The screen shows the installed version, the new one and its "What's new" notes. Tap
+   **Download and install**.
+3. The first time, Android asks you to allow GeoReminder to install apps. The app explains
+   this and opens the switch: turn on **Allow from this source**, go back, and tap
+   **Download and install** again.
+4. The app downloads the APK and hands it to Android, which asks **Do you want to update this
+   app?** Tap **Update**. If Google Play Protect asks to scan the app first, let it scan.
+5. The app closes while Android installs the update. Open it again. Your trips, tasks,
+   places and settings are kept, and reminders are set up again by themselves.
+
+To stop the check when the app opens, turn off **Check for updates when the app opens** on
+the App updates screen. You can still check by hand there.
+
+**By hand.** Download the new APK from
+[Releases](https://github.com/methan6427/GeoReminder/releases/latest), open it and tap
+**Update**. This works the same way.
 
 Installing an **older** version over a newer one is refused by Android. Remove the app first
 if you really need an older version (this deletes your trips).
@@ -62,7 +88,7 @@ An iPhone download will be added here when it is ready. See the [roadmap](roadma
 Each release lists the file's SHA-256 checksum at the bottom of its notes. To check it on a
 computer:
 
-- Windows (PowerShell): `Get-FileHash georeminder-v0.10.4.apk -Algorithm SHA256`
-- macOS or Linux: `shasum -a 256 georeminder-v0.10.4.apk`
+- Windows (PowerShell): `Get-FileHash georeminder-v0.10.5.apk -Algorithm SHA256`
+- macOS or Linux: `shasum -a 256 georeminder-v0.10.5.apk`
 
 The result must match the checksum in the release notes.

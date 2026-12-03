@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.10.4**.
+is in a private repository; this page describes it as of **v0.10.5**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -346,8 +346,22 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (1324 tests at v0.10.4).
+   the full test suite (1357 tests at v0.10.5).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
 3. A scheduled job in this repository copies each new release here, with the same notes,
    the APK and its SHA-256 checksum.
+
+Since v0.10.5 every APK is signed with one release key, kept as a secret of the build
+pipeline. The pipeline stops if the key is missing, and checks that the built APK's
+certificate is the recorded one before it publishes.
+
+**Updates from the app (Android).** The app asks
+`api.github.com/repos/methan6427/GeoReminder/releases/latest` for the newest release (no
+token; nothing about the user is sent) and compares its version with the installed one. To
+update, it downloads the release's `georeminder-v<version>.apk` into its own files folder
+(not the cache, which Android may empty when space is low), checks that the size matches,
+and hands it to Android's `PackageInstaller`. Android asks the user to confirm and checks
+that the new APK is signed with the same key. The download is deleted afterwards, and any
+leftover is deleted the next time the app opens. A build for Google Play will leave this out,
+because Play updates the app itself.
