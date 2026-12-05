@@ -1,0 +1,112 @@
+name: Road pack
+
+# Builds the app's offline road pack: every road of the West Bank and Gaza from
+# OpenStreetMap, so routes there need no download, at any distance. Runs on the 3rd of
+# every month and can be started by hand from the Actions tab.
+#
+# It is published as the prerelease "road-pack" (road-pack.bin and its manifest
+# road-pack.json). App updates read the latest full release, so they never pick it.
+#
+# Road data (c) OpenStreetMap contributors, under the Open Database License (ODbL).
+on:
+  schedule:
+    - cron: '23 3 3 * *'
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Branch of the app repository whose pack builder to use
+        default: main
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: road-pack
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: "3.44.1"
+  # Geofabrik's daily extract of Israel and Palestine.
+  SOURCE_URL: https://download.geofabrik.de/asia/israel-and-palestine-latest.osm.pbf
+  # west,south,east,north: the same areas as packAreas in the app.
+  WEST_BANK: 34.85,31.30,35.62,32.60
+  GAZA: 34.21,31.21,34.58,31.60
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Install osmium
+        run: sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
+
+      - name: Download OpenStreetMap data
+        run: curl -fsSL --retry 3 -o region.osm.pbf "$SOURCE_URL"
+
+      - name: Keep the roads of the two areas
+        run: |
+          osmium tags-filter region.osm.pbf w/highway -o highways.osm.pbf
+          osmium extract --strategy complete_ways -b "$WEST_BANK" highways.osm.pbf -o west-bank.osm.pbf
+          osmium extract --strategy complete_ways -b "$GAZA" highways.osm.pbf -o gaza.osm.pbf
+          osmium merge west-bank.osm.pbf gaza.osm.pbf -o roads.osm.pbf
+          osmium cat roads.osm.pbf -f opl,add_metadata=false -o roads.opl
+          ls -l ./*.pbf roads.opl
+
+      - name: Check out the pack builder
+        uses: actions/checkout@v4
+        with:
+          repository: methan6427/GeoReminder-flutter
+          ref: ${{ inputs.source_ref || 'main' }}
+          token: ${{ secrets.SOURCE_RELEASES_TOKEN }}
+          path: app
+          persist-credentials: false
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Build the pack
+        working-directory: app
+        run: |
+          flutter pub get
+          dart run tool/build_road_pack.dart ../roads.opl ../out
+          ls -l ../out
+          cat ../out/road-pack.json
+
+      - name: Publish the prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          built="$(jq -r .built out/road-pack.json)"
+          cat > notes.md <<EOF
+          The offline road pack the GeoReminder app downloads for routes in the West Bank and
+          Gaza. It is not an app release: install the app from the latest release.
+
+          Built $built from the OpenStreetMap extract of Geofabrik.
+
+          Road data © OpenStreetMap contributors, available under the Open Database License
+          (ODbL): https://www.openstreetmap.org/copyright
+          EOF
+          if gh release view road-pack -R "$REPO" > /dev/null 2>&1; then
+            # The pack first, then the manifest that announces it.
+            gh release upload road-pack out/road-pack.bin -R "$REPO" --clobber
+            gh release upload road-pack out/road-pack.json -R "$REPO" --clobber
+            gh release edit road-pack -R "$REPO" --notes-file notes.md --prerelease --latest=false
+          else
+            gh release create road-pack out/road-pack.bin out/road-pack.json -R "$REPO" \
+              --title "Road pack" --notes-file notes.md --target main \
+              --prerelease --latest=false
+          fi
+
+      # GitHub turns scheduled workflows off after 60 days without activity in a public
+      # repository. Enabling the workflow again on each run keeps the schedule alive.
+      - name: Keep the schedule enabled
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/road-pack.yml/enable"
