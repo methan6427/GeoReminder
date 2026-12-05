@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.10.8.
+[Back to the README](../README.md) · This guide describes version 0.11.1.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The main screens](#the-main-screens)
@@ -11,15 +11,16 @@
 7. [Picking a place](#picking-a-place)
 8. [Frequent places](#frequent-places)
 9. [The Map tab](#the-map-tab)
-10. [Setting up reminders](#setting-up-reminders)
-11. [Reminders](#reminders)
-12. [Pausing a trip](#pausing-a-trip)
-13. [Trip Mode](#trip-mode)
-14. [Connecting to your car](#connecting-to-your-car)
-15. [Sharing a trip](#sharing-a-trip)
-16. [Finishing a trip and History](#finishing-a-trip-and-history)
-17. [Moving a trip with a file](#moving-a-trip-with-a-file)
-18. [What is not in the app yet](#what-is-not-in-the-app-yet)
+10. [Road routes and directions](#road-routes-and-directions)
+11. [Setting up reminders](#setting-up-reminders)
+12. [Reminders](#reminders)
+13. [Pausing a trip](#pausing-a-trip)
+14. [Trip Mode](#trip-mode)
+15. [Connecting to your car](#connecting-to-your-car)
+16. [Sharing a trip](#sharing-a-trip)
+17. [Finishing a trip and History](#finishing-a-trip-and-history)
+18. [Moving a trip with a file](#moving-a-trip-with-a-file)
+19. [What is not in the app yet](#what-is-not-in-the-app-yet)
 
 ---
 
@@ -55,7 +56,7 @@ The bar at the bottom has four tabs:
 | **Trips** | Your trips, in three tabs: Active, Upcoming and History. The button at the top joins a shared trip. |
 | **Map** | Every active trip's tasks as pins on a map, each trip in its own colour. |
 | **Calendar** | A month with your trips on their days, repeats included. |
-| **Settings** | Four cards: Trips (Frequent places, Import a trip), Reminders and voice (Reminder setup, Speak reminders in the car, Trip Mode voice), Display (Theme, Language) and About (App updates, Android). |
+| **Settings** | Four cards: Trips (Frequent places, Import a trip, Travel), Reminders and voice (Reminder setup, Speak reminders in the car, Trip Mode voice), Display (Theme, Language) and About (App updates, Android). |
 
 **App updates** (Android). When the app opens it asks once whether a newer version exists
 and, if so, says so at the bottom of the screen with an **Update** button. **Settings > App
@@ -222,14 +223,19 @@ must be done first.
 When a trip that isn't finished has at least two tasks left, tap **Suggest order** (at the
 bottom of the trip, or in its **More options** menu).
 
-- The app suggests a short visiting order by **straight-line distance** between the places.
-  A task always comes after the tasks it waits for.
+- The app suggests a short visiting order by **road distance** between the places, by car
+  or on foot as chosen in **Settings > Travel**. A task always comes after the tasks it
+  waits for.
+- The note under the list says how the distances were measured: "Distances are by road.",
+  by road and straight-line where there is no road data, or straight-line with the reason
+  (offline with no roads saved for the trip, an area too large for road data, or roads
+  that couldn't be downloaded). See [Road routes and directions](#road-routes-and-directions).
 - Each row shows its number, what it waits for, and the distance to the next stop. The last
   row says "Last stop".
 - **Use this order** saves it (done tasks stay at the top). **Keep my order** changes nothing.
 
 The order is about distance only. GeoReminder never shows a time, an arrival time or a trip
-duration. Road distance (instead of a straight line) comes in a later version.
+duration.
 
 ## Picking a place
 
@@ -296,7 +302,11 @@ its pins are filled with it. The icon on a pin says the task's state:
   are left, until you tap a pin.
 - Tap a pin to see the task below the map, with its trip's name, **Complete** and
   **Navigate**. Navigate opens
-  the place in your phone's maps app (GeoReminder itself does no turn-by-turn navigation).
+  the place in your phone's maps app.
+- **Route to a task.** Tap the pin of a task you can do now. With your position known, the
+  map draws the road route from you to it, with its length ("2.2 km by road"). Tap the note
+  for the turn-by-turn steps. See
+  [Road routes and directions](#road-routes-and-directions).
   Complete on a locked task says what to complete first, and **Go to** moves the map there.
 - With no active trip, the map still shows, with "No active trip" and **Go to trips**.
 - **Your position.** A blue dot shows where the phone is, with a light circle as wide as the
@@ -312,6 +322,44 @@ its pins are filled with it. The icon on a pin says the task's state:
 
 The map is OpenStreetMap. "© OpenStreetMap contributors" in the corner opens its copyright
 page.
+
+## Road routes and directions
+
+GeoReminder finds the shortest way by road itself, on the phone. It uses it in three places:
+the suggested order, the route line on the Map tab, and Trip Mode.
+
+**Roads on the phone.** The first time a trip needs roads, the app downloads the roads
+around the trip's places (and around you) from OpenStreetMap. The note says "Downloading
+roads and finding the route…" meanwhile. The public road servers are sometimes busy, so the
+first route in a new area can take a while; the app waits and asks again by itself. After
+that the roads are kept on the phone and work offline. Roads older than 30 days are
+downloaded again when the phone is online.
+
+**The route line.** A solid line along the roads, with its length: "2.2 km by road". When
+there are no roads to use, the line is straight and dashed, and the note says why:
+
+| Note | What it means |
+|---|---|
+| Offline, and no roads saved here | No connection and nothing saved for this area. Tap to try again. |
+| Couldn't download the roads | The road servers did not answer. Tap to try again. |
+| Too far apart for road data | The places are more than about 22 km apart. |
+| No road data here | The map has no roads in this spot. |
+| No road route found | The roads there do not join the two points. |
+
+Each of these still shows the straight-line distance.
+
+**Directions.** Tap the note under the route to see the steps, each with its distance:
+"Start on Main Street", "Turn left onto Station Road", "Reach Pharmacy". Street names are
+shown in the app's language where the map has them.
+
+**New route.** If you leave the route by more than 50 m, the app finds a new one from where
+you are.
+
+**By car or on foot.** **Settings > Travel** picks **By car** (the default) or **On foot**.
+By car, one-way streets are followed; on foot they are not, and footpaths count. The route,
+the directions and the suggested order follow the choice.
+
+Distance only: there is no travel time or arrival time anywhere.
 
 ## Setting up reminders
 
@@ -414,7 +462,10 @@ Trip Mode is one large screen made to be read at a glance, for example while som
 planned trip, or resumes a paused one.
 
 - **Next stop** shows the next task you can do now, in the suggested order, with the
-  straight-line distance from where you are ("1.2 km").
+  distance from where you are ("1.2 km").
+- **Route.** Under it, a map shows the road route to the stop with its length ("1.4 km by
+  road") and the next turn ("Turn left onto Main Street · 120 m"). Tap the note for all the
+  steps. See [Road routes and directions](#road-routes-and-directions).
   - While the phone looks for your position it says "Finding your location". Without location
     it says "Location unavailable" and still works.
   - A locked stop says what it waits for.
@@ -425,6 +476,8 @@ planned trip, or resumes a paused one.
 **Spoken prompts.** Trip Mode speaks through the phone's own voice:
 
 - a new next stop with its distance: "Next stop: Pharmacy, 300 metres."
+- the next turn, once, when it is about 150 m ahead: "In 120 metres, turn left onto Main
+  Street."
 - reaching a stop, once: "You are at Pharmacy."
 - a locked stop, and what it waits for
 - the end of the trip: "All stops done."
@@ -627,6 +680,5 @@ Send the file the way you send any file.
 These are being built now; see the [roadmap](roadmap.md):
 
 - Leaving a shared trip.
-- Road distance in the suggested order.
 - Settings for terms, privacy, deleting all data, and an about page.
 - The iPhone download.

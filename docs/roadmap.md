@@ -12,6 +12,27 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.11.1: road routes and directions
+
+v0.11.0 was not released on its own; everything in it is here, with the road download fixed
+for busy servers.
+
+- **Roads on the phone.** The roads around a trip are downloaded from OpenStreetMap
+  (Overpass), kept on the phone and used again offline. Only the corners of the area are
+  sent.
+- **Shortest way by road.** The app's own Dijkstra and A* search, with no routing service.
+  One-way streets count by car, not on foot.
+- **Suggested order by road.** The note says whether the distances are by road, partly by
+  road or straight-line, and why.
+- **Route on the map and in Trip Mode** to a task, with its length ("2.2 km by
+  road"). Without roads the line is straight and dashed, and the note offers to try again.
+- **Turn-by-turn directions.** A list of steps, and Trip Mode speaks the next turn in
+  English or Arabic. Leaving the route by more than 50 m finds a new one.
+- **Settings > Travel:** By car or On foot.
+- **Busy road servers.** A second operator's server is asked when the main one is full, the
+  app waits and asks again when all are busy, and up to 2 by 2 squares of roads come in one
+  request.
+
 ### v0.10.8: share imported trips, delete several trips, a sleeping server named
 
 - **Imported trips can be shared.** An imported trip and its tasks get new ids, so the
@@ -229,7 +250,6 @@ Plans can change. Each item lists the version it is planned for.
 
 | Version | What |
 |---|---|
-| **v0.11** | **Road distance.** The suggested order and Trip Mode use distance along roads, falling back to straight-line distance offline. Still distance only, never time. |
 | **v0.12** | **Settings and your data.** More settings, terms and privacy screens, **Delete all my data** (on the phone and on the sharing server), and an About screen. |
 | **v1.0** | **First full release.** Welcome screens on first run and an accessibility pass. |
 | **v1.1** | **iPhone.** The iPhone version already builds and is being tested on a real iPhone. |
@@ -242,6 +262,7 @@ Moving from v0.10.4 or older needs one uninstall; see
 
 - **Times, arrival estimates or trip durations.** GeoReminder shows distances only, by
   design.
-- **Turn-by-turn navigation.** **Navigate** hands the place to your maps app.
+- **A full navigation app.** GeoReminder shows the road route, its steps and the next turn,
+  but no lanes, traffic or speed. **Navigate** still hands the place to your maps app.
 - **Uploading your location**, including for shared trips.
 - **Ads or tracking.**

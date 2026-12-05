@@ -58,15 +58,15 @@ From v0.10.5 on, the app can also update itself from **Settings > App updates**.
 | Page | What it covers |
 |---|---|
 | [Install](docs/install.md) | Download, install, update and remove the app. |
-| [User guide](docs/user-guide.md) | Every screen: trips, repeating trips, the calendar, History, trip files, tasks, waiting tasks, suggested order, map, reminders, pause, Trip Mode, sharing, settings. |
+| [User guide](docs/user-guide.md) | Every screen: trips, repeating trips, the calendar, History, trip files, tasks, waiting tasks, suggested order, map, road routes and directions, reminders, pause, Trip Mode, sharing, settings. |
 | [Permissions and privacy](docs/privacy.md) | Each permission the app asks for and why, what is stored and what goes over the internet. |
 | [Troubleshooting](docs/troubleshooting.md) | Late or missing reminders, battery settings, the car not being noticed, sharing problems, and other common questions. |
-| [How it works](docs/how-it-works.md) | Technical overview: architecture, trip states, the waiting rule, the order algorithm, geofencing and storage. |
+| [How it works](docs/how-it-works.md) | Technical overview: architecture, trip states, the waiting rule, the order algorithm, road routing (Dijkstra and A*), geofencing and storage. |
 | [Versions and roadmap](docs/roadmap.md) | What each version added and what is coming next. |
 
 ## Status
 
-GeoReminder is under active development. The current version (**v0.10.8**) works fully on one
+GeoReminder is under active development. The current version (**v0.11.1**) works fully on one
 phone (trips, tasks, map, reminders, Trip Mode) and shares a trip with other phones by a join
 code. On a shared trip, completions show on every phone live, and a task completed with no
 connection is sent when the phone is back online. Each done task shows who completed it.
@@ -82,7 +82,11 @@ be said out loud while the phone plays through the car or other Bluetooth audio.
 On Android the app finds new versions itself and installs them from Settings > App updates,
 keeping your trips (from v0.10.5; coming from an older version needs one uninstall, see
 [Install](docs/install.md#the-release-key)).
-Next comes road distance. See the [roadmap](docs/roadmap.md).
+The suggested order, the map and Trip Mode use distance by road, with the route drawn on the
+map and turn-by-turn directions, spoken in Trip Mode. The roads come from OpenStreetMap and
+are kept on the phone; the shortest way is found by the app's own Dijkstra and A* search.
+Distance only, never a time.
+Next come settings for your data and the terms. See the [roadmap](docs/roadmap.md).
 
 Found a problem? [Open an issue](https://github.com/methan6427/GeoReminder/issues/new/choose)
 with your phone model, Android version and app version (shown on the Releases page you

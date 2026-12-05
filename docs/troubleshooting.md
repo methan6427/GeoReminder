@@ -16,6 +16,9 @@
 - [Trip Mode says "Location unavailable"](#trip-mode-says-location-unavailable)
 - [The map is blank or grey](#the-map-is-blank-or-grey)
 - [Address search finds nothing](#address-search-finds-nothing)
+- [The route is a straight dashed line](#the-route-is-a-straight-dashed-line)
+- [The first route takes a while](#the-first-route-takes-a-while)
+- [The route or a turn looks wrong](#the-route-or-a-turn-looks-wrong)
 - [A trip file won't import](#a-trip-file-wont-import)
 - [Android won't install the APK](#android-wont-install-the-apk)
 - [An update from the app doesn't install](#an-update-from-the-app-doesnt-install)
@@ -182,6 +185,40 @@ the pin and save a place in the place picker, and reminders still come.
   Ramallah").
 - Results near the pin come first. Move the pin closer to the area, then search again.
 - Search needs the internet. Without it, drag the map to the place instead.
+
+## The route is a straight dashed line
+
+The app had no roads to use, and the note under the line says why. The distance shown is
+then the straight line.
+
+- **"Offline, and no roads saved here"**: connect to the internet and tap the note to try
+  again. Once the roads are downloaded they work offline.
+- **"Couldn't download the roads"**: the public road servers were busy or did not answer,
+  even after the app waited and asked again. Tap the note to try again a bit later. Roads
+  already downloaded are kept, so the next try asks for less.
+- **"Too far apart for road data"**: the places are more than about 22 km apart. The app
+  only downloads roads for smaller areas.
+- **"No road data here"** or **"No road route found"**: OpenStreetMap has no road near the
+  place, or its roads there do not join up. Moving the task's pin onto or next to a road
+  usually helps. On foot, footpaths count too (**Settings > Travel**).
+
+The suggested order says the same in its note ("Distances are straight-line: …").
+
+## The first route takes a while
+
+The first route in a new area downloads its roads from public OpenStreetMap servers. They
+are free and shared by many apps, and are sometimes slow or full; the note says "Downloading
+roads and finding the route…" meanwhile, and the app waits and asks again by itself. Later
+routes in the same area use the roads saved on the phone and need no download.
+
+## The route or a turn looks wrong
+
+- Routes follow the roads on OpenStreetMap, which may be missing a road or have an old
+  one-way. Anyone can correct OpenStreetMap at <https://www.openstreetmap.org>; the app
+  picks up changes when its saved roads are more than 30 days old.
+- By car, one-way streets are followed; check **Settings > Travel** if you are walking.
+- A short "Turn left" or "Turn right" without a street name is often a path or a lane with
+  no name on the map.
 
 ## Sharing says I'm offline
 

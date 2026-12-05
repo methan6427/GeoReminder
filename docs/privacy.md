@@ -16,10 +16,12 @@
 - Sharing uploads only the trip you share: its title, its tasks and the nicknames of the
   people on it.
 - Your location is used on the phone only. It is never uploaded or shared, shared trips
-  included, and no history of it is kept.
-- Otherwise the app goes on the internet for three things only: map pictures and address
-  searches, both from OpenStreetMap, and on Android the update check, which asks GitHub for
-  the latest version number.
+  included, and no history of it is kept. The road download for a route asks for the
+  roads in squares of about 5 km around you and the task, so the road server learns
+  roughly which area that is, not where you are in it.
+- Otherwise the app goes on the internet for four things only: map pictures, address
+  searches and the roads for routes, all from OpenStreetMap, and on Android the update
+  check, which asks GitHub for the latest version number.
 - A trip you export is saved where you choose with the phone's Save picker. The app
   uploads nothing and asks for no storage permission.
 - There are no ads, no analytics and no crash reporting.
@@ -35,7 +37,8 @@ Everything is kept in the app's private storage on the phone. Other apps can't r
 | The places the phone is currently watching, and the one position where the phone last reported arriving or leaving | `regions.json`, so the places can be watched again after a restart and the nearest tasks are picked first |
 | Which reminders were already shown for the current visit, so a stay does not repeat them | `reminder_log.json` |
 | Your nickname and the anonymous sign-in, once you share or join a trip | the app's private settings |
-| Your light/dark choice, your language choice, the Trip Mode voices you picked, whether the app checks for updates when it opens, and whether the first-launch setup was already offered | `settings.json` |
+| Your light/dark choice, your language choice, the Trip Mode voices you picked, by car or on foot, whether the app checks for updates when it opens, and whether the first-launch setup was already offered | `settings.json` |
+| Roads from OpenStreetMap around your trips, for routes and the suggested order. They hold only public map data, nothing about you or your trips | the app's `roads` folder, compressed, under 50 MB; older roads are removed first |
 | A downloaded update (Android), only until Android has installed it | the app's `updates` folder; deleted after the install, and the next time the app opens |
 
 Only that one last position is kept, and it is replaced each time. There is no history of
@@ -49,6 +52,7 @@ while it is on screen, to draw the blue dot and its cone; neither is saved.
 |---|---|---|
 | A map is on screen | `tile.openstreetmap.org` | Requests for the map squares in view (which part of the map, at which zoom). Like any website, the server sees your IP address. |
 | You press search in the place picker | `nominatim.openstreetmap.org` | The text you searched for, and a box of about 100 km across, centred on the pin, so nearby results come first. Nothing is sent while you type. |
+| A trip, the Map tab or Trip Mode needs roads that are not on the phone yet, or are older than 30 days | an Overpass server of OpenStreetMap data: `overpass-api.de`, then `maps.mail.ru` (VK Maps) or `overpass.private.coffee` if the first is busy | The corners of a box made of whole squares of 0.05° (about 5 km) that cover the area (the trip's places, or you and the task, plus 2 km), and a request for the roads in it. Squares already on the phone are not asked for again. Nothing else about you or your trips. Like any website, the server sees your IP address. |
 | You tap **Navigate** | your phone's maps app | The task's position is handed to that app. What it does with it is up to that app. |
 | You share or join a trip | the GeoReminder sharing server (Supabase) | See [Sharing a trip](#sharing-a-trip). |
 | The sharing server can't be found | your phone's DNS server | A lookup of the name `supabase.co`, to tell whether the phone is offline or the sharing server is asleep. Nothing about you or your trips is sent. |
@@ -60,8 +64,9 @@ it holds the trip's title, tasks, places, notes, when each task was done and, fo
 that was shared, the nicknames of who did each task.
 
 Nothing else leaves the phone. Trips you have not shared, frequent places and your position
-are never sent anywhere. Reminders, Trip Mode, the suggested order and the spoken prompts all
-work with no connection.
+are never sent anywhere, other than the box of the road download above. Reminders, Trip
+Mode, the suggested order and the spoken prompts all work with no connection; routes and
+road distances need the roads to be on the phone already, and are straight-line otherwise.
 
 OpenStreetMap's own privacy policy covers the map and search servers:
 <https://osmfoundation.org/wiki/Privacy_Policy>.

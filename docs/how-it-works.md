@@ -3,13 +3,14 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.10.8**.
+is in a private repository; this page describes it as of **v0.11.1**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
 - [Trips, tasks and their states](#trips-tasks-and-their-states)
 - [The waiting rule](#the-waiting-rule)
 - [The suggested order](#the-suggested-order)
+- [Road routing](#road-routing)
 - [Reminders and geofencing](#reminders-and-geofencing)
 - [Trip Mode](#trip-mode)
 - [Storage](#storage)
@@ -64,13 +65,15 @@ flowchart TB
     D2[PlaceRepository: places.json]
     D3[Address search: Nominatim]
     D4[Task completion service]
+    D5[Road tiles: Overpass and gzip store]
   end
   subgraph DOMAIN["Domain: pure Dart, no Flutter"]
     M1[Trip, Task, Place]
     M2[TripStatus]
     M3[DependencyGraph]
     M4[Suggested order]
-    M5[RouteProvider: straight line]
+    M5[RouteProvider: road or straight line]
+    M6[Road graph, Dijkstra, A*, directions]
   end
   UI --> APP
   UI --> FEAT
@@ -83,7 +86,7 @@ flowchart TB
 
 - **Domain** holds the rules: the models, trip states, the dependency graph and the order
   algorithm. It has no Flutter or platform code, so it is tested with plain unit tests.
-- **Data** reads and writes files and talks to the search server.
+- **Data** reads and writes files and talks to the search and road servers.
 - **Platform services** wrap geofencing, notifications, position, text-to-speech and
   Bluetooth behind small interfaces. The tests replace them with fakes, so no test touches
   real hardware or the network.
@@ -168,12 +171,81 @@ by the waiting rule:
 4. Without a starting position, keep the candidate with the **shortest total distance**.
    Ties keep the trip's own order.
 
-Distance is the **straight-line (Haversine) distance**, through a `RouteProvider` interface
-so a road-distance provider can replace it later without touching the algorithm. The app
-shows **distances only**; it never estimates a time, an arrival time or a trip duration.
+Distances come through a `RouteProvider` interface. Since v0.11 it is the **road distance**
+matrix described in [Road routing](#road-routing); pairs with no road distance, and trips
+with no road data, fall back to the **straight-line (Haversine) distance**. The note under
+the order says which. The app shows **distances only**; it never estimates a time, an
+arrival time or a trip duration.
 
 The user sees the order with each step's distance and chooses **Use this order** or
 **Keep my order**. The app never reorders a trip by itself.
+
+## Road routing
+
+The app does its own routing on the phone, with no routing service or package. Roads come
+from OpenStreetMap; the search is the app's own Dijkstra and A*.
+
+**Road tiles.** The world is cut into tiles of 0.05° by 0.05° (about 5 km). The tiles for an
+area are those covering its points (a trip's stops, the user's position) plus a 2 km
+margin, so a route can leave the straight line between them. An area needing more than 16
+tiles (points more than about 22 km apart) counts as too large, and its distances stay
+straight-line.
+
+**Download.** Missing tiles are fetched from the public Overpass API with a query for the
+`highway` ways in a box. Only the corners of the box are sent.
+
+- Up to 2 by 2 tiles go in one request, since each request waits in the server's queue
+  however small it is. The answer is split back into tiles; a way crossing tiles is kept
+  whole in each.
+- Three servers are tried in turn: `overpass-api.de`, `maps.mail.ru` and
+  `overpass.private.coffee`. The one that answered last is asked first next time.
+- A server counts as busy when it answers with an error status, or with an error page or
+  remark instead of road data. When every server is busy, the app waits 5 s, then 15 s, and tries again,
+  longer if a server sends `Retry-After` (up to 30 s). Requests are at least 2 s apart and
+  carry an identifying User-Agent. Offline, it does not wait.
+- If a request fails, the tiles already fetched are kept and the rest of the area is not
+  asked for in that attempt; the user can try again.
+- The JSON answer (several megabytes for a city) is parsed in a background isolate, so the
+  screen does not stutter.
+
+**Tile store.** Each tile is saved as gzip-compressed JSON in the app's support folder
+(`roads/`), written to a `.tmp` file and then moved into place. A city tile of about 1.2 MB
+from Overpass takes roughly 150 KB. Tiles older than 30 days are fetched again when online;
+if that fails, the old tile is still used. The store is kept under 50 MB by removing the
+oldest tiles first, never those of the area being routed. A damaged file is deleted and
+treated as missing.
+
+**Graph.** The tiles become one graph: road nodes, and arcs weighted by their length in
+metres (Haversine). Each arc has flags for car and foot. Motorways are car only; footways,
+paths, steps, pedestrian streets and cycleways are foot only. One-way streets are one-way
+by car and two-way on foot.
+
+**Snapping.** A place or the user's position is joined to the nearest point on a road the
+travel mode may use, within 250 m, adding a node where it meets the road between two
+nodes. A road distance includes the short legs from the point to its road and back, so it
+is never shorter than the straight line.
+
+**Searches.**
+
+- **Distance matrix (suggested order).** One Dijkstra search with a binary heap from each
+  stop, stopping once every other stop is settled: n searches for n points. One-way streets
+  make the matrix asymmetric. The greedy order above runs on it unchanged.
+- **Route to one task (map and Trip Mode).** A*, with the straight-line distance as the
+  heuristic, which never overestimates a road distance, so the route found is the shortest.
+  Tests check A* against Dijkstra on random graphs and on one-way streets.
+
+**Directions.** The route's nodes are grouped by street. At each change of street the turn
+angle gives "Turn left", "Turn right" or "Continue"; the last step is "Reach" the task.
+Street names use `name:ar` or `name:en` in the app's language when the map has them.
+Trip Mode speaks each turn once, when it is within 150 m.
+
+**Following the user.** While the user is on the route, the line starts at their nearest
+point on it and its length only goes down. More than 50 m off the route, a new route is
+searched from where they are.
+
+**Status.** Every result says whether it is by road, or why not: offline with no saved
+roads, area too large, download failed, no road data, or no route between the points. The
+UI shows the straight-line distance in those cases, as a dashed line on the map.
 
 ## Reminders and geofencing
 
@@ -229,7 +301,8 @@ sequenceDiagram
 
 Trip Mode reads the phone's position with `geolocator` while it is open and shows the
 **next stop**: the first task that can be done now in the suggested order, with its
-straight-line distance. Spoken prompts use the phone's own text-to-speech engine; no voice
+straight-line distance. Under it, a small map shows the road route to the stop, its length
+and the next turn (see [Road routing](#road-routing)). Spoken prompts use the phone's own text-to-speech engine; no voice
 data is bundled or sent anywhere. Prompts are spoken in the app's language with the voice
 picked for it in Settings, or the engine's default for that language. Two voices per
 language are offered, out of the installed voices that need no network: a male one and a
@@ -263,7 +336,7 @@ Everything is stored as JSON in the app's private documents folder.
 | `places.json` | frequent places | `georeminder.places`, version 1 |
 | `regions.json` | regions registered with the system, last reported position | |
 | `reminder_log.json` | reminders already shown for the current visit | |
-| `settings.json` | light/dark choice, language, Trip Mode voices, first-launch setup offered | `georeminder-settings`, version 1 |
+| `settings.json` | light/dark choice, language, Trip Mode voices, by car or on foot, first-launch setup offered | `georeminder-settings`, version 1 |
 
 **Safe saves.** A save writes `trips.json.tmp`, moves the current file to `trips.json.bak`,
 then moves the new file into place. A crash at any step leaves either the old or the new
@@ -298,6 +371,8 @@ same form as in `trips.json`. The app writes one trip per file and reads files w
 - Address search uses Nominatim, following its usage policy: it runs only when the user
   presses search, at most one request per second, with an identifying User-Agent, and
   repeated searches are answered from memory.
+- Roads for routing come from the Overpass API, separately from the map squares; see
+  [Road routing](#road-routing).
 - **Navigate** hands the place to the phone's maps app. GeoReminder does no routing itself.
 
 ## Sharing a trip
@@ -354,7 +429,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (1456 tests at v0.10.8).
+   the full test suite (1622 tests at v0.11.1).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
 3. A scheduled job in this repository copies each new release here, with the same notes,
