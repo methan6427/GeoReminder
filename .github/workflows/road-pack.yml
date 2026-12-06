@@ -1,11 +1,13 @@
 name: Road pack
 
-# Builds the app's offline road pack: every road of the West Bank and Gaza from
-# OpenStreetMap, so routes there need no download, at any distance. Runs on the 3rd of
-# every month and can be started by hand from the Actions tab.
+# Builds the app's offline road packs from OpenStreetMap, so routes there need no
+# download, at any distance: every road of the West Bank and Gaza, and of Jordan (which
+# the app downloads only when a route is there). Runs on the 3rd of every month and can
+# be started by hand from the Actions tab.
 #
-# It is published as the prerelease "road-pack" (road-pack.bin and its manifest
-# road-pack.json). App updates read the latest full release, so they never pick it.
+# Both are published as the prerelease "road-pack": road-pack.bin and its manifest
+# road-pack.json, and road-pack-jordan.bin and road-pack-jordan.json. App updates read
+# the latest full release, so they never pick it.
 #
 # Road data (c) OpenStreetMap contributors, under the Open Database License (ODbL).
 on:
@@ -27,8 +29,9 @@ concurrency:
 
 env:
   FLUTTER_VERSION: "3.44.1"
-  # Geofabrik's daily extract of Israel and Palestine.
+  # Geofabrik's daily extracts of Israel and Palestine, and of Jordan.
   SOURCE_URL: https://download.geofabrik.de/asia/israel-and-palestine-latest.osm.pbf
+  JORDAN_URL: https://download.geofabrik.de/asia/jordan-latest.osm.pbf
   # west,south,east,north: the same areas as packAreas in the app.
   WEST_BANK: 34.85,31.30,35.62,32.60
   GAZA: 34.21,31.21,34.58,31.60
@@ -42,16 +45,23 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
 
       - name: Download OpenStreetMap data
-        run: curl -fsSL --retry 3 -o region.osm.pbf "$SOURCE_URL"
+        run: |
+          curl -fsSL --retry 3 -o region.osm.pbf "$SOURCE_URL"
+          curl -fsSL --retry 3 -o jordan.osm.pbf "$JORDAN_URL"
 
-      - name: Keep the roads of the two areas
+      - name: Keep the roads of each pack
         run: |
           osmium tags-filter region.osm.pbf w/highway -o highways.osm.pbf
+          osmium tags-filter jordan.osm.pbf w/highway -o jordan-highways.osm.pbf
           osmium extract --strategy complete_ways -b "$WEST_BANK" highways.osm.pbf -o west-bank.osm.pbf
           osmium extract --strategy complete_ways -b "$GAZA" highways.osm.pbf -o gaza.osm.pbf
-          osmium merge west-bank.osm.pbf gaza.osm.pbf -o roads.osm.pbf
+          # The West Bank area reaches over the river to the Jordanian bank, whose roads
+          # are only in Jordan's extract: with them the two packs meet at the bridges.
+          osmium extract --strategy complete_ways -b "$WEST_BANK" jordan-highways.osm.pbf -o river.osm.pbf
+          osmium merge west-bank.osm.pbf gaza.osm.pbf river.osm.pbf -o roads.osm.pbf
           osmium cat roads.osm.pbf -f opl,add_metadata=false -o roads.opl
-          ls -l ./*.pbf roads.opl
+          osmium cat jordan-highways.osm.pbf -f opl,add_metadata=false -o jordan.opl
+          ls -l ./*.pbf ./*.opl
 
       - name: Check out the pack builder
         uses: actions/checkout@v4
@@ -68,13 +78,14 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Build the pack
+      - name: Build the packs
         working-directory: app
         run: |
           flutter pub get
           dart run tool/build_road_pack.dart ../roads.opl ../out
+          dart run tool/build_road_pack.dart --region jordan ../jordan.opl ../out
           ls -l ../out
-          cat ../out/road-pack.json
+          cat ../out/road-pack.json ../out/road-pack-jordan.json
 
       - name: Publish the prerelease
         env:
@@ -83,21 +94,25 @@ jobs:
         run: |
           built="$(jq -r .built out/road-pack.json)"
           cat > notes.md <<EOF
-          The offline road pack the GeoReminder app downloads for routes in the West Bank and
-          Gaza. It is not an app release: install the app from the latest release.
+          The offline road packs the GeoReminder app downloads: road-pack.bin for routes in
+          the West Bank and Gaza, road-pack-jordan.bin for routes in Jordan. They are not an
+          app release: install the app from the latest release.
 
-          Built $built from the OpenStreetMap extract of Geofabrik.
+          Built $built from the OpenStreetMap extracts of Geofabrik.
 
           Road data © OpenStreetMap contributors, available under the Open Database License
           (ODbL): https://www.openstreetmap.org/copyright
           EOF
           if gh release view road-pack -R "$REPO" > /dev/null 2>&1; then
-            # The pack first, then the manifest that announces it.
-            gh release upload road-pack out/road-pack.bin -R "$REPO" --clobber
-            gh release upload road-pack out/road-pack.json -R "$REPO" --clobber
+            # Each pack first, then the manifest that announces it.
+            for file in road-pack road-pack-jordan; do
+              gh release upload road-pack "out/$file.bin" -R "$REPO" --clobber
+              gh release upload road-pack "out/$file.json" -R "$REPO" --clobber
+            done
             gh release edit road-pack -R "$REPO" --notes-file notes.md --prerelease --latest=false
           else
-            gh release create road-pack out/road-pack.bin out/road-pack.json -R "$REPO" \
+            gh release create road-pack out/road-pack.bin out/road-pack.json \
+              out/road-pack-jordan.bin out/road-pack-jordan.json -R "$REPO" \
               --title "Road pack" --notes-file notes.md --target main \
               --prerelease --latest=false
           fi
