@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.11.1**.
+is in a private repository; this page describes it as of **v0.11.2**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -185,11 +185,29 @@ The user sees the order with each step's distance and chooses **Use this order**
 The app does its own routing on the phone, with no routing service or package. Roads come
 from OpenStreetMap; the search is the app's own Dijkstra and A*.
 
+**Road packs.** Two regions have an offline road pack: the West Bank and Gaza, and Jordan.
+A pack is the app's own binary format: every road of the region from OpenStreetMap, cut
+into sections so a route reads only the sections it needs. A monthly workflow in this
+repository builds both packs from Geofabrik's extracts with `osmium` and the app's pack
+builder, and publishes them as the prerelease `road-pack`, each with a small JSON manifest
+read first to see whether there is a newer one. The West Bank and Gaza pack is downloaded
+when the app starts; Jordan's only when a route has a place there. Each is checked for a
+newer one every 30 days, kept if that fails, and downloaded again if damaged. When every
+point of a route lies in regions whose packs are on the phone, the route comes from the
+packs alone, at any distance; if two packs' roads do not join, the far-route path below is
+used. Places near Jordan's borders (Eilat, Daraa) are left to the tiles.
+
 **Road tiles.** The world is cut into tiles of 0.05° by 0.05° (about 5 km). The tiles for an
 area are those covering its points (a trip's stops, the user's position) plus a 2 km
 margin, so a route can leave the straight line between them. An area needing more than 16
-tiles (points more than about 22 km apart) counts as too large, and its distances stay
-straight-line.
+tiles (points more than about 22 km apart) is routed as a far route instead.
+
+**Far routes.** For places too far apart for the tiles, the app downloads the streets near
+each place and, between them, only the main roads (motorways, trunk, primary and
+secondary; beyond 150 km only motorways, trunk and primary in the middle). A trip's stops
+are joined one to the next. A place inside a road pack takes its streets from the pack. The
+main roads are kept on the phone like the tiles. Past a download limit the area still
+counts as too large, and its distances stay straight-line.
 
 **Download.** Missing tiles are fetched from the public Overpass API with a query for the
 `highway` ways in a box. Only the corners of the box are sent.
@@ -203,6 +221,8 @@ straight-line.
   remark instead of road data. When every server is busy, the app waits 5 s, then 15 s, and tries again,
   longer if a server sends `Retry-After` (up to 30 s). Requests are at least 2 s apart and
   carry an identifying User-Agent. Offline, it does not wait.
+- Each request gives up after 25 s, and a whole download after 60 s, waiting included;
+  running out of time counts as busy.
 - If a request fails, the tiles already fetched are kept and the rest of the area is not
   asked for in that attempt; the user can try again.
 - The JSON answer (several megabytes for a city) is parsed in a background isolate, so the
@@ -373,7 +393,7 @@ same form as in `trips.json`. The app writes one trip per file and reads files w
   repeated searches are answered from memory.
 - Roads for routing come from the Overpass API, separately from the map squares; see
   [Road routing](#road-routing).
-- **Navigate** hands the place to the phone's maps app. GeoReminder does no routing itself.
+- **Navigate** opens the app's own navigation screen, which follows the user along the road route and speaks the next turn.
 
 ## Sharing a trip
 
@@ -429,7 +449,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (1622 tests at v0.11.1).
+   the full test suite (1713 tests at v0.11.2).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
 3. A scheduled job in this repository copies each new release here, with the same notes,

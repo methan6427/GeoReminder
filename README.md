@@ -66,7 +66,7 @@ From v0.10.5 on, the app can also update itself from **Settings > App updates**.
 
 ## Status
 
-GeoReminder is under active development. The current version (**v0.11.1**) works fully on one
+GeoReminder is under active development. The current version (**v0.11.2**) works fully on one
 phone (trips, tasks, map, reminders, Trip Mode) and shares a trip with other phones by a join
 code. On a shared trip, completions show on every phone live, and a task completed with no
 connection is sent when the phone is back online. Each done task shows who completed it.
@@ -85,6 +85,9 @@ keeping your trips (from v0.10.5; coming from an older version needs one uninsta
 The suggested order, the map and Trip Mode use distance by road, with the route drawn on the
 map and turn-by-turn directions, spoken in Trip Mode. The roads come from OpenStreetMap and
 are kept on the phone; the shortest way is found by the app's own Dijkstra and A* search.
+The West Bank and Gaza, and Jordan, have offline road maps, so routes there work at any
+distance with no connection; places far apart anywhere else get a route over the main
+roads. Navigate shows the way inside the app, with spoken turns.
 Distance only, never a time.
 Next come settings for your data and the terms. See the [roadmap](docs/roadmap.md).
 

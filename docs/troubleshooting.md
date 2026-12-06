@@ -196,8 +196,9 @@ then the straight line.
 - **"Couldn't download the roads"**: the public road servers were busy or did not answer,
   even after the app waited and asked again. Tap the note to try again a bit later. Roads
   already downloaded are kept, so the next try asks for less.
-- **"Too far apart for road data"**: the places are more than about 22 km apart. The app
-  only downloads roads for smaller areas.
+- **"Too far apart for road data"**: the places are so far apart that even the main roads
+  between them are too much to download. Places in the West Bank, Gaza and Jordan never
+  get this note once their offline road maps are on the phone.
 - **"No road data here"** or **"No road route found"**: OpenStreetMap has no road near the
   place, or its roads there do not join up. Moving the task's pin onto or next to a road
   usually helps. On foot, footpaths count too (**Settings > Travel**).

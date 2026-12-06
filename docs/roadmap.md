@@ -12,6 +12,24 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.11.2: offline road maps, far routes and in-app navigation
+
+- **No more waiting forever at "Downloading roads…".** Each request to a road server gives
+  up after 25 seconds and a whole download after 60; the note then says the servers are
+  busy and tapping it tries again.
+- **Offline road map of the West Bank and Gaza** (about 10 MB), downloaded once. Routes and
+  road distances there come from it at any distance (Jenin to Hebron), also offline.
+- **Offline road map of Jordan** (about 7 MB), downloaded the first time a route is there.
+  Amman to Aqaba works offline, and Ramallah to Amman comes from the two maps together.
+- **Far places anywhere.** Places too far apart for the street download get a route from
+  the streets near each place and the main roads between them, kept on the phone.
+- **Settings > Trips > Offline road map:** one row per map, with its date and size. Both
+  maps are checked for a newer one every 30 days.
+- **Navigate stays in the app.** A navigation screen follows you along the road route, shows
+  and speaks the next turn, and finds a new route when you leave it.
+- **On foot shows on the map:** the route is drawn as dots and says "on foot".
+- **Trip Mode stop card centred**, and trip details fit small phones with large text.
+
 ### v0.11.1: road routes and directions
 
 v0.11.0 was not released on its own; everything in it is here, with the road download fixed

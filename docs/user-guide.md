@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.11.1.
+[Back to the README](../README.md) · This guide describes version 0.11.2.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The main screens](#the-main-screens)
@@ -56,7 +56,7 @@ The bar at the bottom has four tabs:
 | **Trips** | Your trips, in three tabs: Active, Upcoming and History. The button at the top joins a shared trip. |
 | **Map** | Every active trip's tasks as pins on a map, each trip in its own colour. |
 | **Calendar** | A month with your trips on their days, repeats included. |
-| **Settings** | Four cards: Trips (Frequent places, Import a trip, Travel), Reminders and voice (Reminder setup, Speak reminders in the car, Trip Mode voice), Display (Theme, Language) and About (App updates, Android). |
+| **Settings** | Four cards: Trips (Frequent places, Import a trip, Travel, Offline road map), Reminders and voice (Reminder setup, Speak reminders in the car, Trip Mode voice), Display (Theme, Language) and About (App updates, Android). |
 
 **App updates** (Android). When the app opens it asks once whether a newer version exists
 and, if so, says so at the bottom of the screen with an **Update** button. **Settings > App
@@ -301,8 +301,11 @@ its pins are filled with it. The icon on a pin says the task's state:
 - With All shown, the card under the map says how many trips there are and how many tasks
   are left, until you tap a pin.
 - Tap a pin to see the task below the map, with its trip's name, **Complete** and
-  **Navigate**. Navigate opens
-  the place in your phone's maps app.
+  **Navigate**. Navigate opens a navigation screen inside the app: the map follows you
+  along the road route, the next turn and its distance are at the top and the distance left
+  at the bottom, and the next turn is spoken as it comes up. The speaker button turns the
+  spoken turns off and on. Dragging the map stops following; the my-location button
+  follows again. Complete works from there too.
 - **Route to a task.** Tap the pin of a task you can do now. With your position known, the
   map draws the road route from you to it, with its length ("2.2 km by road"). Tap the note
   for the turn-by-turn steps. See
@@ -328,12 +331,25 @@ page.
 GeoReminder finds the shortest way by road itself, on the phone. It uses it in three places:
 the suggested order, the route line on the Map tab, and Trip Mode.
 
-**Roads on the phone.** The first time a trip needs roads, the app downloads the roads
-around the trip's places (and around you) from OpenStreetMap. The note says "Downloading
+**Offline road maps.** The West Bank and Gaza have an offline road map (about 10 MB),
+downloaded once. Jordan has its own (about 7 MB), downloaded the first time a route or a
+trip has a place there. Inside them routes and road distances come from the map at any
+distance, with no connection: Jenin to Hebron, Amman to Aqaba, or Ramallah to Amman over the
+bridge. While a map downloads the first time, the note says "Downloading the road map
+(once)…". **Settings > Trips > Offline road map** has one row per map with its date and
+size; tapping it looks for a newer one, or downloads it now. Each map is checked for a newer
+one every 30 days.
+
+**Roads on the phone.** Elsewhere, the first time a trip needs roads, the app downloads the
+roads around the trip's places (and around you) from OpenStreetMap. The note says "Downloading
 roads and finding the route…" meanwhile. The public road servers are sometimes busy, so the
 first route in a new area can take a while; the app waits and asks again by itself. After
 that the roads are kept on the phone and work offline. Roads older than 30 days are
-downloaded again when the phone is online.
+downloaded again when the phone is online. A download that takes more than a minute stops,
+and the note says the servers are busy.
+
+**Far places.** Places far apart, even in another country, get a route too: the app
+downloads the streets near each place and only the main roads between them.
 
 **The route line.** A solid line along the roads, with its length: "2.2 km by road". When
 there are no roads to use, the line is straight and dashed, and the note says why:
@@ -342,7 +358,7 @@ there are no roads to use, the line is straight and dashed, and the note says wh
 |---|---|
 | Offline, and no roads saved here | No connection and nothing saved for this area. Tap to try again. |
 | Couldn't download the roads | The road servers did not answer. Tap to try again. |
-| Too far apart for road data | The places are more than about 22 km apart. |
+| Too far apart for road data | The places are so far apart that even their main roads are too much to download. |
 | No road data here | The map has no roads in this spot. |
 | No road route found | The roads there do not join the two points. |
 
@@ -356,8 +372,10 @@ shown in the app's language where the map has them.
 you are.
 
 **By car or on foot.** **Settings > Travel** picks **By car** (the default) or **On foot**.
-By car, one-way streets are followed; on foot they are not, and footpaths count. The route,
-the directions and the suggested order follow the choice.
+By car, one-way streets are followed; on foot they are not, footpaths and steps count and
+motorways do not. The route, the directions and the suggested order follow the choice. On
+foot the route is drawn as dots and its note says "on foot" with a walking figure; by car
+it is a solid line that says "by road".
 
 Distance only: there is no travel time or arrival time anywhere.
 
