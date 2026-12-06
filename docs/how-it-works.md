@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.11.4**.
+is in a private repository; this page describes it as of **v0.11.5**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -262,11 +262,15 @@ angle gives "Turn left", "Turn right" or "Continue"; the last step is "Reach" th
 Street names use `name:ar` or `name:en` in the app's language when the map has them.
 Trip Mode and Navigate speak each turn twice, measured along the route: ahead of it (300 m
 by car, 60 m on foot) and at it (60 m by car, 20 m on foot). The next turn takes over only
-once the user is 10 m past the current one.
+once the user is 10 m past the current one. A turn already said is not said again for the
+same task, even after a new route.
 
 **Following the user.** While the user is on the route, the line starts at their nearest
 point on it and its length only goes down. More than 50 m off the route, a new route is
-searched from where they are.
+searched from where they are, at most every 10 s. By car the search knows the way the user
+is going: the first road piece pointing more than 120° away from it costs 1000 m extra in
+A*, so the new route goes on ahead unless turning round saves more than 1 km. The extra
+cost never counts in the length shown. On foot turning round costs nothing.
 
 **Status.** Every result says whether it is by road, or why not: offline with no saved
 roads, area too large, download failed, no road data, or no route between the points. The
@@ -333,8 +337,10 @@ and with them a quarter of the map below the middle. The direction comes from th
 positions at least 5 m apart; Navigate uses the GPS course while moving at 1.5 m/s or more
 and keeps the map's turn when stopped. If the position stream ends with an error, Trip Mode
 starts it again after 3 s, then waiting longer each time, up to 30 s. Spoken prompts use the phone's own text-to-speech engine; no voice
-data is bundled or sent anywhere. Prompts are spoken in the app's language with the voice
-picked for it in Settings, or the engine's default for that language. Two voices per
+data is bundled or sent anywhere. One voice is picked for both languages, and prompts and
+spoken arrival reminders use its language (`voiceLanguage` in `settings.json`); with none
+picked, the app's language and the engine's default voice for it. On entering a stop's
+radius Trip Mode says once how far it is; within 50 m it says the user is there. Two voices per
 language are offered, out of the installed voices that need no network: a male one and a
 female one. Android does not report a voice's gender, so the app keeps a short list of
 Google's voice codes for each gender, best first; they were sorted by recording each voice and
@@ -366,7 +372,7 @@ Everything is stored as JSON in the app's private documents folder.
 | `places.json` | frequent places | `georeminder.places`, version 1 |
 | `regions.json` | regions registered with the system, last reported position | |
 | `reminder_log.json` | reminders already shown for the current visit | |
-| `settings.json` | light/dark choice, language, Trip Mode voices, by car or on foot, first-launch setup offered | `georeminder-settings`, version 1 |
+| `settings.json` | light/dark choice, language, the Trip Mode voice and its language, by car or on foot, first-launch setup offered | `georeminder-settings`, version 1 |
 
 **Safe saves.** A save writes `trips.json.tmp`, moves the current file to `trips.json.bak`,
 then moves the new file into place. A crash at any step leaves either the old or the new
@@ -459,7 +465,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (1789 tests at v0.11.4).
+   the full test suite (1823 tests at v0.11.5).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
 3. A scheduled job in this repository copies each new release here, with the same notes,

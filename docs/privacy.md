@@ -37,7 +37,7 @@ Everything is kept in the app's private storage on the phone. Other apps can't r
 | The places the phone is currently watching, and the one position where the phone last reported arriving or leaving | `regions.json`, so the places can be watched again after a restart and the nearest tasks are picked first |
 | Which reminders were already shown for the current visit, so a stay does not repeat them | `reminder_log.json` |
 | Your nickname and the anonymous sign-in, once you share or join a trip | the app's private settings |
-| Your light/dark choice, your language choice, the Trip Mode voices you picked, by car or on foot, whether the app checks for updates when it opens, and whether the first-launch setup was already offered | `settings.json` |
+| Your light/dark choice, your language choice, the Trip Mode voice you picked and its language, by car or on foot, whether the app checks for updates when it opens, and whether the first-launch setup was already offered | `settings.json` |
 | Roads from OpenStreetMap around your trips, for routes and the suggested order. They hold only public map data, nothing about you or your trips | the app's `roads` folder, compressed, under 50 MB; older roads are removed first |
 | A downloaded update (Android), only until Android has installed it | the app's `updates` folder; deleted after the install, and the next time the app opens |
 

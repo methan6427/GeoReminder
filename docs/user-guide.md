@@ -177,8 +177,10 @@ section clears the selection, and a trip hidden by a search is left out (v0.10.8
 2. Enter the **Task** title, for example "Buy medicine".
 3. Pick the **place** on the map (see [Picking a place](#picking-a-place)).
 4. Set the **Reminder radius**: how close you must be for the reminder, from 50 to 500 m, in
-   steps of 10 m. A circle on the map shows it while you change it. 100 to 200 m suits most
-   shops; use more for big places such as a campus or a mall.
+   steps of 10 m. A circle on the map shows it while you change it. A new task starts at
+   300 m by car and 100 m on foot (see **Settings > Travel**), so the reminder comes early
+   enough while driving. 100 to 200 m suits most shops on foot; use more for big places
+   such as a campus or a mall.
 5. Choose **Remind me when I**:
    - **Arrive**: when you get to the place.
    - **Leave**: when you go away from it, for example "lock the car" or "take the receipt".
@@ -445,7 +447,8 @@ Reminders work offline: geofencing uses the phone's own location and needs no in
 first. When it is on and the phone plays through a car stereo or other Bluetooth audio, an
 arrival reminder is also said: "You arrived at Pharmacy. Saturday errands." A locked task
 says what to complete first. It works with the app closed, is said once per visit, in the
-app's language with the voice picked in **Settings > Trip Mode voice**. On the phone's own
+language of the voice picked in **Settings > Trip Mode voice** (the app's language with
+none picked). On the phone's own
 speaker nothing is said, and leaving is never said; the notification shows either way. A
 car connected only by USB is not counted as Bluetooth audio. iPhones don't tell an app
 where its sound goes, so the switch is not shown there.
@@ -505,22 +508,27 @@ planned trip, or resumes a paused one.
 - a new next stop with its distance: "Next stop: Pharmacy, 300 metres."
 - each turn twice: ahead of it ("In 300 metres, turn left onto Main Street."), about 300 m
   before it by car or 60 m on foot, and again at it ("Turn left onto Main Street."). The
-  distances are measured along the route.
-- reaching a stop, once: "You are at Pharmacy."
+  distances are measured along the route. A turn is said once, even when the route is
+  worked out again.
+- entering a stop's radius, once, with how far it is: "You are 300 metres from Pharmacy."
+- reaching a stop, within 50 m of it, once: "You are at Pharmacy."
 - a locked stop, and what it waits for
 - the end of the trip: "All stops done."
 - on a shared trip, a task someone else completed: "Lina completed Bank." This also shows in
   writing at the bottom of the screen, so it works with the voice off.
 
-With the app in Arabic, Trip Mode says all of these in Arabic ("المحطة التالية: البنك، 400
+With an Arabic voice, Trip Mode says all of these in Arabic ("المحطة التالية: البنك، 400
 متر."), with Western digits. Names you type are read as typed.
 
 **Choosing the voice.** **Settings > Trip Mode voice** offers two voices for English and
 two for Arabic: a male voice and a female voice, "English 1 (male)", "English 2 (female)",
 "Arabic 1 (male)" and "Arabic 2 (female)". If only one of them is installed, only that one
 is listed. With a speech engine other than Google's, the first two voices are listed as
-"English 1" and "English 2" without a gender. The phone's default
-comes first and is used until you pick one. **▶** plays a sample without picking; the row
+"English 1" and "English 2" without a gender. Each language's list starts with the phone's
+default voice. You pick **one** voice for both languages, and Trip Mode speaks its
+language: an Arabic voice speaks Arabic even with the app in English. Until you pick one,
+the phone's default voice for the app's language is used. A voice changed during a trip is
+used from the next sentence. **▶** plays a sample without picking; the row
 playing says "Playing…" and its button stops it. Tap the row to pick. Only voices installed on the phone that work offline are listed. If there is
 no Arabic voice, the screen says to add one in the phone's text-to-speech settings.
 

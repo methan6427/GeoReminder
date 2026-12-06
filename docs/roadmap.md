@@ -12,6 +12,19 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.11.5: fixes from a drive home to Kobar
+
+- **After a wrong turn the new route goes on ahead.** By car, a new route that starts by
+  turning round counts as 1 km longer, so it keeps the way you are driving unless turning
+  round saves more than that. Off the route, a new one is found every 10 seconds.
+- **A turn is said once**, not again each time the route is worked out anew.
+- **One Trip Mode voice for both languages.** Pick one voice; Trip Mode and the arrival
+  reminders speak its language, from the next sentence, also mid-trip.
+- **"You are 300 metres from Pharmacy."** Entering a stop's radius says how far it is.
+  "You are at Pharmacy." waits until you are within 50 m.
+- **A new task's radius suits the travel mode**: 300 m by car, 100 m on foot, until you
+  pick one.
+
 ### v0.11.4: fixes from a drive in Ramallah
 
 - **The map follows you and turns with you.** In Trip Mode and Navigate the map is zoomed
