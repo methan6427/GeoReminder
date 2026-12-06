@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.11.3**.
+is in a private repository; this page describes it as of **v0.11.4**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -260,7 +260,9 @@ is never shorter than the straight line.
 **Directions.** The route's nodes are grouped by street. At each change of street the turn
 angle gives "Turn left", "Turn right" or "Continue"; the last step is "Reach" the task.
 Street names use `name:ar` or `name:en` in the app's language when the map has them.
-Trip Mode speaks each turn once, when it is within 150 m.
+Trip Mode and Navigate speak each turn twice, measured along the route: ahead of it (300 m
+by car, 60 m on foot) and at it (60 m by car, 20 m on foot). The next turn takes over only
+once the user is 10 m past the current one.
 
 **Following the user.** While the user is on the route, the line starts at their nearest
 point on it and its length only goes down. More than 50 m off the route, a new route is
@@ -325,7 +327,12 @@ sequenceDiagram
 Trip Mode reads the phone's position with `geolocator` while it is open and shows the
 **next stop**: the first task that can be done now in the suggested order, with its
 straight-line distance. Under it, a small map shows the road route to the stop, its length
-and the next turn (see [Road routing](#road-routing)). Spoken prompts use the phone's own text-to-speech engine; no voice
+and the next turn (see [Road routing](#road-routing)). The map follows the user at zoom
+17.5, turned so their direction points up (`MapController.rotate` with minus the heading)
+and with them a quarter of the map below the middle. The direction comes from the last two
+positions at least 5 m apart; Navigate uses the GPS course while moving at 1.5 m/s or more
+and keeps the map's turn when stopped. If the position stream ends with an error, Trip Mode
+starts it again after 3 s, then waiting longer each time, up to 30 s. Spoken prompts use the phone's own text-to-speech engine; no voice
 data is bundled or sent anywhere. Prompts are spoken in the app's language with the voice
 picked for it in Settings, or the engine's default for that language. Two voices per
 language are offered, out of the installed voices that need no network: a male one and a
@@ -452,7 +459,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (1718 tests at v0.11.3).
+   the full test suite (1789 tests at v0.11.4).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
 3. A scheduled job in this repository copies each new release here, with the same notes,

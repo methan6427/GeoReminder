@@ -12,6 +12,20 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.11.4: fixes from a drive in Ramallah
+
+- **The map follows you and turns with you.** In Trip Mode and Navigate the map is zoomed
+  in to street level, turned so the road you are on points up, and keeps you low on the
+  map so more of the road ahead shows. Your dot becomes an arrow the way you go. Moving the
+  map by hand shows a re-centre button.
+- **Each turn is said twice, at the right time**: about 300 m before it by car (60 m on
+  foot) and again at it, measured along the route. The next turn shows only after you have
+  passed this one.
+- **The route keeps following you** after a GPS error, instead of stopping until location
+  was switched off and on.
+- **A slow road server no longer shows "Offline"** on a working connection; it says the
+  roads couldn't be downloaded, with a tap to try again.
+
 ### v0.11.3: Jordan's eastern desert
 
 - **Jordan's offline road map reaches the eastern desert.** Routes from Amman to Safawi,

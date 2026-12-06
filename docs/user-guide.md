@@ -302,10 +302,13 @@ its pins are filled with it. The icon on a pin says the task's state:
   are left, until you tap a pin.
 - Tap a pin to see the task below the map, with its trip's name, **Complete** and
   **Navigate**. Navigate opens a navigation screen inside the app: the map follows you
-  along the road route, the next turn and its distance are at the top and the distance left
-  at the bottom, and the next turn is spoken as it comes up. The speaker button turns the
-  spoken turns off and on. Dragging the map stops following; the my-location button
-  follows again. Complete works from there too.
+  along the road route like a car's maps app, zoomed in to street level, turned so the road
+  you are on points up and with you low on the map so more of the road ahead shows. While
+  you move, your dot is an arrow pointing up; stopped, the map keeps the way it was turned.
+  The next turn and its distance are at the top and the distance left at the bottom, and
+  each turn is spoken ahead of it and again at it. The speaker button turns the spoken turns
+  off and on. Dragging or zooming the map stops following; the my-location button comes
+  back to the close, turned view. Complete works from there too.
 - **Route to a task.** Tap the pin of a task you can do now. With your position known, the
   map draws the road route from you to it, with its length ("2.2 km by road"). Tap the note
   for the turn-by-turn steps. See
@@ -484,6 +487,12 @@ planned trip, or resumes a paused one.
 - **Route.** Under it, a map shows the road route to the stop with its length ("1.4 km by
   road") and the next turn ("Turn left onto Main Street · 120 m"). Tap the note for all the
   steps. See [Road routes and directions](#road-routes-and-directions).
+  - The map follows you like a car's maps app: zoomed in to street level, turned so the
+    road you are on points up, and with you low on the map so more of the road ahead shows.
+    Once you have moved a few metres your dot becomes an arrow pointing the way you go.
+  - Dragging or zooming the map stops following and shows a re-centre button. Tap it to
+    come back to the close, turned view.
+  - The next turn shows only after you have passed the current one.
   - While the phone looks for your position it says "Finding your location". Without location
     it says "Location unavailable" and still works.
   - A locked stop says what it waits for.
@@ -494,8 +503,9 @@ planned trip, or resumes a paused one.
 **Spoken prompts.** Trip Mode speaks through the phone's own voice:
 
 - a new next stop with its distance: "Next stop: Pharmacy, 300 metres."
-- the next turn, once, when it is about 150 m ahead: "In 120 metres, turn left onto Main
-  Street."
+- each turn twice: ahead of it ("In 300 metres, turn left onto Main Street."), about 300 m
+  before it by car or 60 m on foot, and again at it ("Turn left onto Main Street."). The
+  distances are measured along the route.
 - reaching a stop, once: "You are at Pharmacy."
 - a locked stop, and what it waits for
 - the end of the trip: "All stops done."
