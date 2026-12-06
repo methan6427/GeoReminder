@@ -1,0 +1,243 @@
+name: World roads
+
+# Builds the roads of the whole world in one-degree map squares, for the app to download
+# around the user: per square a file of the main roads and one of every road, and the list
+# squares.json with each file's size and checksum. Runs on the 4th of every month and can
+# be started by hand from the Actions tab.
+#
+# 1. list: the leaf regions of Geofabrik's index, dealt into slices.
+# 2. cut: each slice downloads its regions one at a time, keeps the roads and cuts them
+#    into pieces, one per square (a few slices at a time, so Geofabrik is not flooded).
+# 3. build: one job builds every square from all the pieces, a road shared by regions
+#    kept once, and uploads the squares to Cloudflare R2 when its secrets are set.
+#
+# Road data (c) OpenStreetMap contributors, under the Open Database License (ODbL).
+on:
+  schedule:
+    - cron: '41 2 4 * *'
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Branch of the app repository whose square builder to use
+        default: main
+      only:
+        description: Build only the regions whose Geofabrik id matches this regex (a trial)
+        default: ''
+      slices:
+        description: Number of slices
+        default: '24'
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: world-roads
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: "3.44.1"
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      slices: ${{ steps.list.outputs.slices }}
+      built: ${{ steps.list.outputs.built }}
+    steps:
+      - id: list
+        env:
+          ONLY: ${{ inputs.only }}
+          SLICES: ${{ inputs.slices || '24' }}
+        run: |
+          curl -fsSL --retry 5 --retry-delay 60 --retry-all-errors \
+            -o index.json https://download.geofabrik.de/index-v1-nogeom.json
+          python3 - > regions.tsv <<'EOF'
+          import json, os, re
+          f = [x['properties'] for x in json.load(open('index.json'))['features']]
+          parents = {p.get('parent') for p in f}
+          # Leaves that repeat other leaves: their parts are leaves too.
+          skip = {'alps', 'dach', 'britain-and-ireland', 'great-britain', 'sea',
+                  'us-midwest', 'us-northeast', 'us-pacific', 'us-south', 'us-west'}
+          only = os.environ.get('ONLY') or ''
+          for p in sorted(f, key=lambda p: p['id']):
+              if p['id'] in parents or p['id'] in skip or 'pbf' not in p.get('urls', {}):
+                  continue
+              if only and not re.search(only, p['id']):
+                  continue
+              print(p['id'], p['urls']['pbf'], sep='\t')
+          EOF
+          wc -l < regions.tsv
+          n="$(wc -l < regions.tsv)"
+          [ "$n" -gt 0 ] || { echo "no region matches"; exit 1; }
+          s="$SLICES"; [ "$n" -lt "$s" ] && s="$n"
+          echo "slices=$(seq 0 $((s - 1)) | jq -cs .)" >> "$GITHUB_OUTPUT"
+          echo "built=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+          echo "$s" > count
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regions
+          path: |
+            regions.tsv
+            count
+          retention-days: 3
+
+  cut:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        slice: ${{ fromJSON(needs.list.outputs.slices) }}
+    steps:
+      - name: Room on the disk
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup && df -h /
+
+      - name: Install osmium
+        run: sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: regions
+
+      - name: Check out the square builder
+        uses: actions/checkout@v4
+        with:
+          repository: methan6427/GeoReminder-flutter
+          ref: ${{ inputs.source_ref || 'main' }}
+          token: ${{ secrets.SOURCE_RELEASES_TOKEN }}
+          path: app
+          persist-credentials: false
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Compile the square builder
+        working-directory: app
+        run: |
+          flutter pub get
+          dart compile exe tool/build_road_squares.dart -o ../squares
+
+      - name: Cut this slice's regions
+        env:
+          SLICE: ${{ matrix.slice }}
+        run: |
+          s="$(cat count)"
+          awk -v k="$SLICE" -v n="$s" '(NR - 1) % n == k' regions.tsv > mine.tsv
+          cat mine.tsv
+          mkdir -p "pieces/$SLICE"
+          : > missing.txt
+          while IFS=$'\t' read -r id url; do
+            echo "::group::$id"
+            # One download at a time, retried for minutes, a pause between regions.
+            if curl -fsSL --retry 6 --retry-delay 60 --retry-all-errors -o in.osm.pbf "$url" \
+              && osmium tags-filter in.osm.pbf w/highway -o roads.osm.pbf --overwrite \
+              && osmium cat roads.osm.pbf -f opl,add_metadata=false -o roads.opl --overwrite \
+              && ./squares split roads.opl "pieces/$SLICE"; then
+              ls -l in.osm.pbf roads.osm.pbf
+            else
+              echo "::warning::$id was not cut"
+              echo "$id" >> missing.txt
+            fi
+            rm -f in.osm.pbf roads.osm.pbf roads.opl
+            echo "::endgroup::"
+            sleep 5
+          done < mine.tsv
+          gzip -1 "pieces/$SLICE"/*.opl 2>/dev/null || true
+          du -sh pieces; ls "pieces/$SLICE" | wc -l
+          mv missing.txt "pieces/$SLICE/missing.txt"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pieces-${{ matrix.slice }}
+          path: pieces
+          retention-days: 3
+          compression-level: 0
+
+  build:
+    needs: [list, cut]
+    if: ${{ !cancelled() && needs.list.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+    steps:
+      - name: Room on the disk
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup && df -h /
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pieces-*
+          path: pieces
+          merge-multiple: true
+
+      - name: Check out the square builder
+        uses: actions/checkout@v4
+        with:
+          repository: methan6427/GeoReminder-flutter
+          ref: ${{ inputs.source_ref || 'main' }}
+          token: ${{ secrets.SOURCE_RELEASES_TOKEN }}
+          path: app
+          persist-credentials: false
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Build the squares
+        working-directory: app
+        env:
+          BUILT: ${{ needs.list.outputs.built }}
+        run: |
+          flutter pub get
+          dart compile exe tool/build_road_squares.dart -o ../squares
+          cd ..
+          du -sh pieces
+          cat pieces/*/missing.txt > missing.txt 2>/dev/null || : > missing.txt
+          echo "Regions not cut: $(wc -l < missing.txt)"; cat missing.txt
+          /usr/bin/time -v ./squares build pieces out --built "$BUILT" 2>&1 \
+            | grep -E "squares,|Elapsed|Maximum resident|rror"
+          test -s out/squares.json
+          du -sh out/main out/all
+          echo "Largest every-road squares:"; ls -lS out/all | head -6
+
+      - name: Upload the squares to R2
+        if: env.R2_BUCKET != ''
+        run: |
+          endpoint="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          # The squares first, then the list that announces them.
+          aws s3 sync out/main "s3://$R2_BUCKET/v1/main" --endpoint-url "$endpoint" --only-show-errors
+          aws s3 sync out/all "s3://$R2_BUCKET/v1/all" --endpoint-url "$endpoint" --only-show-errors
+          aws s3 cp out/squares.json "s3://$R2_BUCKET/v1/squares.json" --endpoint-url "$endpoint" \
+            --cache-control "max-age=3600" --content-type application/json
+
+      - name: Keep the list when there is no R2 yet
+        if: env.R2_BUCKET == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: squares-list
+          path: |
+            out/squares.json
+            missing.txt
+          retention-days: 30
+
+      # GitHub turns scheduled workflows off after 60 days without activity in a public
+      # repository. Enabling the workflow again on each run keeps the schedule alive.
+      - name: Keep the schedule enabled
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/world-roads.yml/enable"
