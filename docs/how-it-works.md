@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.11.2**.
+is in a private repository; this page describes it as of **v0.11.3**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -195,7 +195,9 @@ when the app starts; Jordan's only when a route has a place there. Each is check
 newer one every 30 days, kept if that fails, and downloaded again if damaged. When every
 point of a route lies in regions whose packs are on the phone, the route comes from the
 packs alone, at any distance; if two packs' roads do not join, the far-route path below is
-used. Places near Jordan's borders (Eilat, Daraa) are left to the tiles.
+used. Jordan's pack reaches its eastern desert (Safawi, Ruwaished, the highway to Iraq) up
+to about 5 km inside the borders with Syria, Iraq and Saudi Arabia; places across them
+(Eilat, Daraa, Al-Tanf, Al-Rutba, Turaif) are left to the tiles.
 
 **Road tiles.** The world is cut into tiles of 0.05° by 0.05° (about 5 km). The tiles for an
 area are those covering its points (a trip's stops, the user's position) plus a 2 km
@@ -215,8 +217,9 @@ counts as too large, and its distances stay straight-line.
 - Up to 2 by 2 tiles go in one request, since each request waits in the server's queue
   however small it is. The answer is split back into tiles; a way crossing tiles is kept
   whole in each.
-- Three servers are tried in turn: `overpass-api.de`, `maps.mail.ru` and
-  `overpass.private.coffee`. The one that answered last is asked first next time.
+- Two servers are tried in turn: `overpass-api.de` and `maps.mail.ru`. The one that
+  answered last is asked first next time. (A third, `overpass.private.coffee`, was dropped
+  in v0.11.3: it answered every request with an error page.)
 - A server counts as busy when it answers with an error status, or with an error page or
   remark instead of road data. When every server is busy, the app waits 5 s, then 15 s, and tries again,
   longer if a server sends `Retry-After` (up to 30 s). Requests are at least 2 s apart and
@@ -449,7 +452,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (1713 tests at v0.11.2).
+   the full test suite (1718 tests at v0.11.3).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
 3. A scheduled job in this repository copies each new release here, with the same notes,

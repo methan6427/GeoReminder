@@ -12,6 +12,15 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.11.3: Jordan's eastern desert
+
+- **Jordan's offline road map reaches the eastern desert.** Routes from Amman to Safawi,
+  Ruwaished or along the highway to Iraq come from the map on the phone, also offline,
+  instead of ending in "Couldn't download the roads" with a straight line. Places across
+  the borders (Al-Tanf, Al-Rutba, Turaif, Daraa) are still not taken for Jordan.
+- **One broken road server dropped.** `overpass.private.coffee` answered every request with
+  an error page, so asking it only used up the time a download has.
+
 ### v0.11.2: offline road maps, far routes and in-app navigation
 
 - **No more waiting forever at "Downloading roads…".** Each request to a road server gives

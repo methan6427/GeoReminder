@@ -66,7 +66,7 @@ From v0.10.5 on, the app can also update itself from **Settings > App updates**.
 
 ## Status
 
-GeoReminder is under active development. The current version (**v0.11.2**) works fully on one
+GeoReminder is under active development. The current version (**v0.11.3**) works fully on one
 phone (trips, tasks, map, reminders, Trip Mode) and shares a trip with other phones by a join
 code. On a shared trip, completions show on every phone live, and a task completed with no
 connection is sent when the phone is back online. Each done task shows who completed it.

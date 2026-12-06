@@ -334,8 +334,8 @@ the suggested order, the route line on the Map tab, and Trip Mode.
 **Offline road maps.** The West Bank and Gaza have an offline road map (about 10 MB),
 downloaded once. Jordan has its own (about 7 MB), downloaded the first time a route or a
 trip has a place there. Inside them routes and road distances come from the map at any
-distance, with no connection: Jenin to Hebron, Amman to Aqaba, or Ramallah to Amman over the
-bridge. While a map downloads the first time, the note says "Downloading the road map
+distance, with no connection: Jenin to Hebron, Amman to Aqaba, Amman to Ruwaished in the
+eastern desert, or Ramallah to Amman over the bridge. While a map downloads the first time, the note says "Downloading the road map
 (once)…". **Settings > Trips > Offline road map** has one row per map with its date and
 size; tapping it looks for a newer one, or downloads it now. Each map is checked for a newer
 one every 30 days.
