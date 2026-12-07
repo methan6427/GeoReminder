@@ -9,7 +9,11 @@ name: World roads
 # 2. cut: each slice downloads its regions one at a time, keeps the roads and cuts them
 #    into pieces, one per square (a few slices at a time, so Geofabrik is not flooded).
 # 3. build: one job builds every square from all the pieces, a road shared by regions
-#    kept once, and uploads the squares to Cloudflare R2 when its secrets are set.
+#    kept once, packs them into a few bundles of at most 1 GiB, and publishes the
+#    bundles and squares.json (where each square is in them) on this repository's
+#    prerelease "roads". The app downloads each square as its range of a bundle. A
+#    GitHub release is free, with no limit on its total size or on downloads, and needs
+#    no secret: the workflow's own token publishes it.
 #
 # Road data (c) OpenStreetMap contributors, under the Open Database License (ODbL).
 on:
@@ -26,6 +30,10 @@ on:
       slices:
         description: Number of slices
         default: '24'
+      publish:
+        description: Publish the squares on the release "roads" (with only set, the app sees just those regions)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -165,12 +173,9 @@ jobs:
     if: ${{ !cancelled() && needs.list.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
-    env:
-      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-      R2_BUCKET: ${{ secrets.R2_BUCKET }}
-      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-      AWS_DEFAULT_REGION: auto
+    permissions:
+      contents: write
+      actions: write
     steps:
       - name: Room on the disk
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup && df -h /
@@ -213,23 +218,58 @@ jobs:
           du -sh out/main out/all
           echo "Largest every-road squares:"; ls -lS out/all | head -6
 
-      - name: Upload the squares to R2
-        if: env.R2_BUCKET != ''
+      - name: Pack the squares into bundles
+        env:
+          BUILT: ${{ needs.list.outputs.built }}
         run: |
-          endpoint="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
-          # The squares first, then the list that announces them.
-          aws s3 sync out/main "s3://$R2_BUCKET/v1/main" --endpoint-url "$endpoint" --only-show-errors
-          aws s3 sync out/all "s3://$R2_BUCKET/v1/all" --endpoint-url "$endpoint" --only-show-errors
-          aws s3 cp out/squares.json "s3://$R2_BUCKET/v1/squares.json" --endpoint-url "$endpoint" \
-            --cache-control "max-age=3600" --content-type application/json
+          stamp="$(date -u -d "$BUILT" +%Y%m%d%H%M)"
+          ./squares bundle out bundles "roads-$stamp"
+          ls -l bundles
+          echo "STAMP=$stamp" >> "$GITHUB_ENV"
 
-      - name: Keep the list when there is no R2 yet
-        if: env.R2_BUCKET == ''
+      - name: Publish the squares on the release "roads"
+        if: github.event_name == 'schedule' || inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BUILT: ${{ needs.list.outputs.built }}
+        run: |
+          cat > notes.md <<EOF
+          The map squares the GeoReminder app downloads around you for road routes: the
+          world's roads in one-degree squares, packed into the roads-*.bin bundles, with
+          squares.json listing where each square is in them. They are not an app release:
+          install the app from the latest release.
+
+          Built $BUILT from the OpenStreetMap extracts of Geofabrik, every month.
+
+          Road data © OpenStreetMap contributors, available under the Open Database License
+          (ODbL): https://www.openstreetmap.org/copyright
+          EOF
+          if ! gh release view roads -R "$REPO" > /dev/null 2>&1; then
+            gh release create roads -R "$REPO" --title "Road map squares" \
+              --notes-file notes.md --target main --prerelease --latest=false
+          fi
+          # The bundles first, then the list that points into them.
+          gh release upload roads bundles/roads-"$STAMP"-*.bin -R "$REPO" --clobber
+          gh release upload roads bundles/squares.json -R "$REPO" --clobber
+          gh release edit roads -R "$REPO" --notes-file notes.md --prerelease --latest=false
+          # This build's bundles and the one before stay, for a phone still reading the
+          # last list; older ones go.
+          names="$(gh release view roads -R "$REPO" --json assets --jq '.assets[].name')"
+          for old in $(sed -nE 's/^roads-([0-9]{12})-.*$/\1/p' <<< "$names" | sort -ru | tail -n +3); do
+            grep "^roads-$old-" <<< "$names" | while read -r asset; do
+              gh release delete-asset roads "$asset" -R "$REPO" --yes
+            done
+          done
+          gh release view roads -R "$REPO" --json assets \
+            --jq '.assets[] | "\(.name) \(.size)"'
+
+      - name: Keep the list
         uses: actions/upload-artifact@v4
         with:
           name: squares-list
           path: |
-            out/squares.json
+            bundles/squares.json
             missing.txt
           retention-days: 30
 
