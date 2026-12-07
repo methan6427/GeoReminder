@@ -304,8 +304,8 @@ Plans can change. Each item lists the version it is planned for.
 
 | Version | What |
 |---|---|
-| **v0.12** | **Settings and your data.** More settings, terms and privacy screens, **Delete all my data** (on the phone and on the sharing server), and an About screen. |
-| **v1.0** | **First full release.** Welcome screens on first run and an accessibility pass. |
+| **v0.12** | **Settings and your data.** More settings, terms and privacy screens, **Delete all my data** (on the phone and on the sharing server), and an About screen. Later 0.12 versions add welcome screens on first run and an accessibility pass. |
+| **v1.0** | **First full release.** The last 0.12 version, released again as 1.0 once it has been tested and is ready for everyday use. |
 | **v1.1** | **iPhone.** The iPhone version already builds and is being tested on a real iPhone. |
 
 The release key arrived in v0.10.5: from then on every version installs over the last one.
