@@ -12,6 +12,25 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.11.6: routes anywhere in the world
+
+- **Roads for the whole world, from free map squares.** The world's roads from
+  OpenStreetMap are built into one-degree map squares once a month and hosted free on this
+  repository. The app downloads only the squares around you and your trips, keeps them on
+  the phone and routes offline from then on. **Settings > Trips > Maps around you** shows
+  their size; **Download maps on mobile data** can limit downloads to Wi-Fi.
+- **No more public road servers.** The app no longer asks the Overpass servers. The
+  separate road maps of the West Bank and Gaza and of Jordan are replaced by the squares
+  and deleted once the squares are in use.
+- **Turn signs by car.** "No left turn", "no U-turn" and "only straight on" signs are
+  followed by car; on foot they do not apply.
+- **Proper roads and fewer turns.** Routes keep to main roads instead of winding through
+  alleys, and prefer fewer turns; on foot, footways come first. The distance shown is
+  always the real length.
+- **Areas to avoid (engine only).** Routes can leave out areas to avoid and a safety
+  distance around them, updated over the air with the map squares and never drawn on the
+  map. No areas are sent yet.
+
 ### v0.11.5: fixes from a drive home to Kobar
 
 - **After a wrong turn the new route goes on ahead.** By car, a new route that starts by

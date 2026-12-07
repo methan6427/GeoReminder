@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.11.5**.
+is in a private repository; this page describes it as of **v0.11.6**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -65,7 +65,7 @@ flowchart TB
     D2[PlaceRepository: places.json]
     D3[Address search: Nominatim]
     D4[Task completion service]
-    D5[Road tiles: Overpass and gzip store]
+    D5[Map squares: download and store]
   end
   subgraph DOMAIN["Domain: pure Dart, no Flutter"]
     M1[Trip, Task, Place]
@@ -86,7 +86,7 @@ flowchart TB
 
 - **Domain** holds the rules: the models, trip states, the dependency graph and the order
   algorithm. It has no Flutter or platform code, so it is tested with plain unit tests.
-- **Data** reads and writes files and talks to the search and road servers.
+- **Data** reads and writes files and talks to the address search and downloads the map squares.
 - **Platform services** wrap geofencing, notifications, position, text-to-speech and
   Bluetooth behind small interfaces. The tests replace them with fakes, so no test touches
   real hardware or the network.
@@ -183,60 +183,72 @@ The user sees the order with each step's distance and chooses **Use this order**
 ## Road routing
 
 The app does its own routing on the phone, with no routing service or package. Roads come
-from OpenStreetMap; the search is the app's own Dijkstra and A*.
+from OpenStreetMap, built into map squares hosted free on this repository; the search is the
+app's own Dijkstra and A*. Since v0.11.6 the squares are the only source of roads: the app no
+longer asks the Overpass servers.
 
-**Road packs.** Two regions have an offline road pack: the West Bank and Gaza, and Jordan.
-A pack is the app's own binary format: every road of the region from OpenStreetMap, cut
-into sections so a route reads only the sections it needs. A monthly workflow in this
-repository builds both packs from Geofabrik's extracts with `osmium` and the app's pack
-builder, and publishes them as the prerelease `road-pack`, each with a small JSON manifest
-read first to see whether there is a newer one. The West Bank and Gaza pack is downloaded
-when the app starts; Jordan's only when a route has a place there. Each is checked for a
-newer one every 30 days, kept if that fails, and downloaded again if damaged. When every
-point of a route lies in regions whose packs are on the phone, the route comes from the
-packs alone, at any distance; if two packs' roads do not join, the far-route path below is
-used. Jordan's pack reaches its eastern desert (Safawi, Ruwaished, the highway to Iraq) up
-to about 5 km inside the borders with Syria, Iraq and Saudi Arabia; places across them
-(Eilat, Daraa, Al-Tanf, Al-Rutba, Turaif) are left to the tiles.
+**Map squares.** The world is cut into squares of one degree by one degree, each named after
+its south-west corner (`n31e035` holds latitudes 31 to 32 and longitudes 35 to 36). Each
+square has up to two files in the app's own binary road format, cut into sections so a
+route reads only the sections it needs:
 
-**Road tiles.** The world is cut into tiles of 0.05° by 0.05° (about 5 km). The tiles for an
-area are those covering its points (a trip's stops, the user's position) plus a 2 km
-margin, so a route can leave the straight line between them. An area needing more than 16
-tiles (points more than about 22 km apart) is routed as a far route instead.
+- `main`: motorways, trunk, primary and secondary roads, for the long middle of a route;
+- `all`: every road, for the streets near each place.
 
-**Far routes.** For places too far apart for the tiles, the app downloads the streets near
-each place and, between them, only the main roads (motorways, trunk, primary and
-secondary; beyond 150 km only motorways, trunk and primary in the middle). A trip's stops
-are joined one to the next. A place inside a road pack takes its streets from the pack. The
-main roads are kept on the phone like the tiles. Past a download limit the area still
-counts as too large, and its distances stay straight-line.
+A road crossing squares is kept whole in each, so a route never ends at a square's edge.
 
-**Download.** Missing tiles are fetched from the public Overpass API with a query for the
-`highway` ways in a box. Only the corners of the box are sent.
+**The world build.** A workflow in this repository builds the squares from OpenStreetMap
+once a month, on the 4th: it deals Geofabrik's regional extracts into slices, and each
+slice keeps the roads and turn restrictions of its regions with `osmium` and cuts them into
+pieces, one per square. One job then joins the pieces into squares, a road shared by
+regions kept once, and packs the squares into a few bundles of at most 1 GiB (`roads-<date>-all-01.bin`, `...-main-01.bin`).
+The bundles and `squares.json`, which lists each square's files with their size, SHA-256
+checksum and place in a bundle, are published on the prerelease
+[`roads`](https://github.com/methan6427/GeoReminder/releases/tag/roads). A GitHub release is
+free, with no limit on downloads, and a bundle can be read by byte range, so the app
+downloads only the bytes of the squares it needs.
 
-- Up to 2 by 2 tiles go in one request, since each request waits in the server's queue
-  however small it is. The answer is split back into tiles; a way crossing tiles is kept
-  whole in each.
-- Two servers are tried in turn: `overpass-api.de` and `maps.mail.ru`. The one that
-  answered last is asked first next time. (A third, `overpass.private.coffee`, was dropped
-  in v0.11.3: it answered every request with an error page.)
-- A server counts as busy when it answers with an error status, or with an error page or
-  remark instead of road data. When every server is busy, the app waits 5 s, then 15 s, and tries again,
-  longer if a server sends `Retry-After` (up to 30 s). Requests are at least 2 s apart and
-  carry an identifying User-Agent. Offline, it does not wait.
-- Each request gives up after 25 s, and a whole download after 60 s, waiting included;
-  running out of time counts as busy.
-- If a request fails, the tiles already fetched are kept and the rest of the area is not
-  asked for in that attempt; the user can try again.
-- The JSON answer (several megabytes for a city) is parsed in a background isolate, so the
-  screen does not stutter.
+**Which squares.** The app reads `squares.json` first, then:
 
-**Tile store.** Each tile is saved as gzip-compressed JSON in the app's support folder
-(`roads/`), written to a `.tmp` file and then moved into place. A city tile of about 1.2 MB
-from Overpass takes roughly 150 KB. Tiles older than 30 days are fetched again when online;
-if that fails, the old tile is still used. The store is kept under 50 MB by removing the
-oldest tiles first, never those of the area being routed. A damaged file is deleted and
-treated as missing.
+- around the user, in the background as they move: the main roads within 250 km and every
+  road within 50 km, nearest first, up to 50 MB (the square the user is in is always kept
+  whole);
+- for a route or a trip's distances: every road near each place, and the main roads along
+  the way between places far apart (within a fifth of each leg's length of its straight
+  line). A route that would need too many main-road files counts as too large and its
+  distances stay straight-line;
+- for a task far away, the squares of its area once the user agrees (asked once per area),
+  kept while a task there is still to do.
+
+Downloads follow the mobile data rule in Settings (Wi-Fi only, or mobile data too).
+
+**Square store.** The squares are kept in the app's support folder, each file checked
+against its checksum and replaced in one move, so a route reading the old file is not
+disturbed. `squares.json` is fetched again every 30 days; a square that changed or is
+damaged is downloaded again, and the old one is used until then. Above 300 MB the squares
+used least recently are deleted, never those around the user or those of a planned task's
+place. Once squares are in use, the old road tiles and road packs of earlier versions are
+deleted, and nothing else.
+
+**Turn restrictions.** OpenStreetMap's "no left turn", "no U-turn", "only straight on" and
+similar signs for cars are kept in the squares, as a block after each section's roads, so
+older files still read. A car search keeps a separate state for each way of arriving at a
+node with a restriction, so no route makes a forbidden turn. Routes on foot ignore them.
+
+**Road cost.** Each road keeps its OpenStreetMap type. A route pays each metre times a
+weight for its kind of road (at least 1; bigger roads weigh less by car, footways and quiet
+streets less on foot) and, by car, 25 m for a turn at a junction and 60 m for a sharp one.
+So a route keeps to main roads instead of winding through alleys, and of two routes about
+as long the one with fewer turns wins. The cost only chooses the route: the distance shown
+is always its real length. Since no weight is below 1, the straight line still never
+overestimates, which A* relies on.
+
+**Areas to avoid.** Routes and distances can leave out every road piece inside an area to
+avoid or within its safety distance, by car and on foot. When the only way goes through
+one there is no route, and the note says so. The areas are outlines only, with no names,
+never drawn on the map, and come from a small file beside `squares.json`, so they change
+without an app update; a Settings switch, on by default, appears once areas have arrived.
+v0.11.6 has the engine only: no areas are sent yet.
 
 **Graph.** The tiles become one graph: road nodes, and arcs weighted by their length in
 metres (Haversine). Each arc has flags for car and foot. Motorways are car only; footways,
@@ -273,7 +285,8 @@ A*, so the new route goes on ahead unless turning round saves more than 1 km. Th
 cost never counts in the length shown. On foot turning round costs nothing.
 
 **Status.** Every result says whether it is by road, or why not: offline with no saved
-roads, area too large, download failed, no road data, or no route between the points. The
+roads, area too large, download failed, no road data, no route between the points, or only
+through an area to avoid. The
 UI shows the straight-line distance in those cases, as a dashed line on the map.
 
 ## Reminders and geofencing
@@ -407,8 +420,8 @@ same form as in `trips.json`. The app writes one trip per file and reads files w
 - Address search uses Nominatim, following its usage policy: it runs only when the user
   presses search, at most one request per second, with an identifying User-Agent, and
   repeated searches are answered from memory.
-- Roads for routing come from the Overpass API, separately from the map squares; see
-  [Road routing](#road-routing).
+- Roads for routing come from the app's own road map squares on this repository's
+  `roads` release, separately from the map pictures; see [Road routing](#road-routing).
 - **Navigate** opens the app's own navigation screen, which follows the user along the road route and speaks the next turn.
 
 ## Sharing a trip
@@ -465,7 +478,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (1823 tests at v0.11.5).
+   the full test suite (1873 tests at v0.11.6).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
 3. A scheduled job in this repository copies each new release here, with the same notes,

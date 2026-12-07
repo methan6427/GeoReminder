@@ -56,7 +56,7 @@ The bar at the bottom has four tabs:
 | **Trips** | Your trips, in three tabs: Active, Upcoming and History. The button at the top joins a shared trip. |
 | **Map** | Every active trip's tasks as pins on a map, each trip in its own colour. |
 | **Calendar** | A month with your trips on their days, repeats included. |
-| **Settings** | Four cards: Trips (Frequent places, Import a trip, Travel, Offline road map), Reminders and voice (Reminder setup, Speak reminders in the car, Trip Mode voice), Display (Theme, Language) and About (App updates, Android). |
+| **Settings** | Four cards: Trips (Frequent places, Import a trip, Travel, Maps around you, Download maps on mobile data), Reminders and voice (Reminder setup, Speak reminders in the car, Trip Mode voice), Display (Theme, Language) and About (App updates, Android). |
 
 **App updates** (Android). When the app opens it asks once whether a newer version exists
 and, if so, says so at the bottom of the screen with an **Update** button. **Settings > App
@@ -230,8 +230,8 @@ bottom of the trip, or in its **More options** menu).
   waits for.
 - The note under the list says how the distances were measured: "Distances are by road.",
   by road and straight-line where there is no road data, or straight-line with the reason
-  (offline with no roads saved for the trip, an area too large for road data, or roads
-  that couldn't be downloaded). See [Road routes and directions](#road-routes-and-directions).
+  (offline with no roads saved for the trip, an area too large for road data, roads
+  that couldn't be downloaded, or no way round an area to avoid). See [Road routes and directions](#road-routes-and-directions).
 - Each row shows its number, what it waits for, and the distance to the next stop. The last
   row says "Last stop".
 - **Use this order** saves it (done tasks stay at the top). **Keep my order** changes nothing.
@@ -336,25 +336,32 @@ page.
 GeoReminder finds the shortest way by road itself, on the phone. It uses it in three places:
 the suggested order, the route line on the Map tab, and Trip Mode.
 
-**Offline road maps.** The West Bank and Gaza have an offline road map (about 10 MB),
-downloaded once. Jordan has its own (about 7 MB), downloaded the first time a route or a
-trip has a place there. Inside them routes and road distances come from the map at any
-distance, with no connection: Jenin to Hebron, Amman to Aqaba, Amman to Ruwaished in the
-eastern desert, or Ramallah to Amman over the bridge. While a map downloads the first time, the note says "Downloading the road map
-(once)…". **Settings > Trips > Offline road map** has one row per map with its date and
-size; tapping it looks for a newer one, or downloads it now. Each map is checked for a newer
-one every 30 days.
+**Map squares.** Roads come from OpenStreetMap, built once a month into map squares of one
+degree (about 100 km) and hosted free on this repository's GitHub releases. The app
+downloads only the squares it needs and keeps them on the phone, where they work offline:
 
-**Roads on the phone.** Elsewhere, the first time a trip needs roads, the app downloads the
-roads around the trip's places (and around you) from OpenStreetMap. The note says "Downloading
-roads and finding the route…" meanwhile. The public road servers are sometimes busy, so the
-first route in a new area can take a while; the app waits and asks again by itself. After
-that the roads are kept on the phone and work offline. Roads older than 30 days are
-downloaded again when the phone is online. A download that takes more than a minute stops,
-and the note says the servers are busy.
+- **Around you**, by themselves: the main roads within 250 km and every road nearby (up to
+  50 MB). **Settings > Trips > Maps around you** shows their size; tapping it deletes them,
+  and they download again the next time the app knows where you are.
+- **For a route**, the first time it is in a new area: the note says "Downloading the map
+  here and finding the route…" meanwhile.
+- **For a task far away**: the note says "This trip's map isn't on the phone". Tap it, and
+  the app says how big the trip's map is (the main roads along the way and every road
+  around the task) and asks once whether to download it. Walking at the task then works
+  offline too.
 
-**Far places.** Places far apart, even in another country, get a route too: the app
-downloads the streets near each place and only the main roads between them.
+**Settings > Trips > Download maps on mobile data** is on by default; turned off, maps
+download only on Wi-Fi. The squares are checked for a newer version every 30 days.
+
+Until v0.11.5 the app had separate offline road maps of the West Bank and Gaza and of
+Jordan, and downloaded roads elsewhere from public road servers. From v0.11.6 the squares
+replace both, and the old road maps are deleted once the squares are in use, freeing their
+space.
+
+**Better routes by car.** Routes obey "no left turn", "no U-turn" and "only straight on"
+signs from OpenStreetMap, keep to main roads instead of winding through alleys, and prefer
+fewer turns when two ways are about as long. On foot, footways come first and the signs do
+not apply. The distance shown is always the real length of the route.
 
 **The route line.** A solid line along the roads, with its length: "2.2 km by road". When
 there are no roads to use, the line is straight and dashed, and the note says why:
@@ -362,8 +369,9 @@ there are no roads to use, the line is straight and dashed, and the note says wh
 | Note | What it means |
 |---|---|
 | Offline, and no roads saved here | No connection and nothing saved for this area. Tap to try again. |
-| Couldn't download the roads | The road servers did not answer. Tap to try again. |
+| Couldn't download the roads | The map squares could not be downloaded. Tap to try again. |
 | Too far apart for road data | The places are so far apart that even their main roads are too much to download. |
+| This trip's map isn't on the phone | The task is far away. Tap to see the size of its map and download it. |
 | No road data here | The map has no roads in this spot. |
 | No road route found | The roads there do not join the two points. |
 

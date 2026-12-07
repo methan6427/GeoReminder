@@ -16,12 +16,13 @@
 - Sharing uploads only the trip you share: its title, its tasks and the nicknames of the
   people on it.
 - Your location is used on the phone only. It is never uploaded or shared, shared trips
-  included, and no history of it is kept. The road download for a route asks for the
-  roads in squares of about 5 km around you and the task, so the road server learns
-  roughly which area that is, not where you are in it.
-- Otherwise the app goes on the internet for four things only: map pictures, address
-  searches and the roads for routes, all from OpenStreetMap, and on Android the update
-  check, which asks GitHub for the latest version number.
+  included, and no history of it is kept. Roads are downloaded as map squares of one
+  degree (about 100 km) from this public repository on GitHub, so GitHub learns at most
+  which large squares you need, not where you are in them.
+- Otherwise the app goes on the internet for four things only: map pictures and address
+  searches from OpenStreetMap, the road map squares (OpenStreetMap data) from this
+  repository on GitHub, and on Android the update check, which asks GitHub for the latest
+  version number.
 - A trip you export is saved where you choose with the phone's Save picker. The app
   uploads nothing and asks for no storage permission.
 - There are no ads, no analytics and no crash reporting.
@@ -52,8 +53,7 @@ while it is on screen, to draw the blue dot and its cone; neither is saved.
 |---|---|---|
 | A map is on screen | `tile.openstreetmap.org` | Requests for the map squares in view (which part of the map, at which zoom). Like any website, the server sees your IP address. |
 | You press search in the place picker | `nominatim.openstreetmap.org` | The text you searched for, and a box of about 100 km across, centred on the pin, so nearby results come first. Nothing is sent while you type. |
-| A trip, the Map tab or Trip Mode needs roads that are not on the phone yet, or are older than 30 days | an Overpass server of OpenStreetMap data: `overpass-api.de`, then `maps.mail.ru` (VK Maps) if the first is busy | The corners of a box made of whole squares of 0.05° (about 5 km) that cover the area (the trip's places, or you and the task, plus 2 km), and a request for the roads in it. Squares already on the phone are not asked for again. Nothing else about you or your trips. Like any website, the server sees your IP address. |
-| The app opens, a route has a place in Jordan, or you tap **Offline road map** in **Settings > Trips** | `github.com` (GitHub's download servers) | A request for the offline road map of the West Bank and Gaza, or of Jordan, from this public repository: first its small manifest, then the map if it is newer. Nothing about you, your trips or where the route is; like any website, GitHub sees your IP address. |
+| The app knows where you are and the map squares around you are not on the phone yet; a route or a trip needs squares that are not on the phone; or every 30 days | `github.com` (GitHub's download servers), the prerelease `roads` of this public repository | First the list of squares (`squares.json`) and the list of areas to avoid, then, for each square needed, a request for its byte range in one of the large road files. Which byte ranges are asked for tells which one-degree squares (about 100 km) are downloaded. Nothing else about you, your trips or where the route is; like any website, GitHub sees your IP address. Downloads happen only on Wi-Fi when **Download maps on mobile data** is off. |
 | You share or join a trip | the GeoReminder sharing server (Supabase) | See [Sharing a trip](#sharing-a-trip). |
 | The sharing server can't be found | your phone's DNS server | A lookup of the name `supabase.co`, to tell whether the phone is offline or the sharing server is asleep. Nothing about you or your trips is sent. |
 | The app opens (Android, unless **Check for updates when the app opens** is off), or you tap **Check again** in **Settings > App updates** | `api.github.com` | A request for the latest release of this public repository. No account, token or anything about you or your trips is sent; like any website, GitHub sees your IP address. |

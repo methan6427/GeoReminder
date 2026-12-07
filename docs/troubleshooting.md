@@ -193,12 +193,13 @@ then the straight line.
 
 - **"Offline, and no roads saved here"**: connect to the internet and tap the note to try
   again. Once the roads are downloaded they work offline.
-- **"Couldn't download the roads"**: the public road servers were busy or did not answer,
-  even after the app waited and asked again. Tap the note to try again a bit later. Roads
-  already downloaded are kept, so the next try asks for less.
+- **"Couldn't download the roads"**: the map squares could not be downloaded. Check the
+  connection, and **Settings > Trips > Download maps on mobile data** if you are not on
+  Wi-Fi, then tap the note to try again. Squares already downloaded are kept.
 - **"Too far apart for road data"**: the places are so far apart that even the main roads
-  between them are too much to download. Places in the West Bank, Gaza and Jordan never
-  get this note once their offline road maps are on the phone.
+  between them are too much to download.
+- **"This trip's map isn't on the phone"**: the task is far away. Tap the note to see the
+  size of its map and download it.
 - **"No road data here"** or **"No road route found"**: OpenStreetMap has no road near the
   place, or its roads there do not join up. Moving the task's pin onto or next to a road
   usually helps. On foot, footpaths count too (**Settings > Travel**).
@@ -207,17 +208,19 @@ The suggested order says the same in its note ("Distances are straight-line: …
 
 ## The first route takes a while
 
-The first route in a new area downloads its roads from public OpenStreetMap servers. They
-are free and shared by many apps, and are sometimes slow or full; the note says "Downloading
-roads and finding the route…" meanwhile, and the app waits and asks again by itself. Later
-routes in the same area use the roads saved on the phone and need no download.
+The first route in a new area downloads its map squares; the note says "Downloading the
+map here and finding the route…" meanwhile. Later routes in the same area use the squares
+saved on the phone and need no download. The squares around you download by themselves in
+the background, so most routes near you need none.
 
 ## The route or a turn looks wrong
 
 - Routes follow the roads on OpenStreetMap, which may be missing a road or have an old
-  one-way. Anyone can correct OpenStreetMap at <https://www.openstreetmap.org>; the app
-  picks up changes when its saved roads are more than 30 days old.
-- By car, one-way streets are followed; check **Settings > Travel** if you are walking.
+  one-way or turn sign. Anyone can correct OpenStreetMap at <https://www.openstreetmap.org>;
+  the map squares are built again each month, and the app checks for newer ones every 30
+  days.
+- By car, one-way streets and turn signs are followed, and main roads are preferred; check
+  **Settings > Travel** if you are walking.
 - A short "Turn left" or "Turn right" without a street name is often a path or a lane with
   no name on the map.
 
