@@ -145,7 +145,7 @@ jobs:
             echo "::group::$id"
             # One download at a time, retried for minutes, a pause between regions.
             if curl -fsSL --retry 6 --retry-delay 60 --retry-all-errors -o in.osm.pbf "$url" \
-              && osmium tags-filter in.osm.pbf w/highway -o roads.osm.pbf --overwrite \
+              && osmium tags-filter in.osm.pbf w/highway r/type=restriction -o roads.osm.pbf --overwrite \
               && osmium cat roads.osm.pbf -f opl,add_metadata=false -o roads.opl --overwrite \
               && ./squares split roads.opl "pieces/$SLICE"; then
               ls -l in.osm.pbf roads.osm.pbf
