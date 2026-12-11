@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.12.5**.
+is in a private repository; this page describes it as of **v0.12.6**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -491,7 +491,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2036 tests at v0.12.5, with golden images of the main screens and
+   the full test suite (2038 tests at v0.12.6, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
@@ -520,9 +520,10 @@ the server function `register_install` with the id, the app version, the phone d
 and the channel (GitHub, Google Play or iPhone), with no sign-in. The function adds the id
 the first time and otherwise moves its last-seen time on, counting each new day once; new
 ids are capped at 1000 an hour for the whole project, since the public key is in every APK.
-No client can read the table: only the developers' portal, on its server, reads it. Turning
-the count off, or Delete all my data, calls `forget_install` with the id. Debug builds never
-count.
+No client can read the table: only the developers' portal, on its server, reads it. Delete
+all my data calls `forget_install` with the id. From v0.12.6 there is no Settings switch;
+the saved setting is kept, so a phone that turned the count off in v0.12.5 stays off. Debug
+builds never count.
 
 Since v0.10.5 every APK is signed with one release key, kept as a secret of the build
 pipeline. The pipeline stops if the key is missing, and checks that the built APK's

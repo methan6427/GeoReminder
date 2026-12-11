@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.12.5.
+[Back to the README](../README.md) · This guide describes version 0.12.6.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The first run](#the-first-run)
@@ -76,7 +76,7 @@ The bar at the bottom has four tabs:
 | **Trips** | Your trips, in three tabs: Active, Upcoming and History. The button at the top joins a shared trip. |
 | **Map** | Every active trip's tasks as pins on a map, each trip in its own colour. |
 | **Calendar** | A month with your trips on their days, repeats included. |
-| **Settings** | Four cards: Trips (Frequent places, Import a trip, Travel, Maps around you, Download maps on mobile data), Reminders and voice (Reminder setup, Speak reminders in the car, Trip Mode voice), Display (Theme, Language) and About (About GeoReminder, Terms of use, Privacy, Count this install, App updates, Report a bug, Delete all my data). Every choice is kept after closing the app. |
+| **Settings** | Four cards: Trips (Frequent places, Import a trip, Travel, Maps around you, Download maps on mobile data), Reminders and voice (Reminder setup, Speak reminders in the car, Trip Mode voice), Display (Theme, Language) and About (About GeoReminder, Terms of use, Privacy, App updates, Report a bug, Delete all my data). Every choice is kept after closing the app. |
 
 **App updates** (Android). When the app opens it asks once whether a newer version exists
 and, if so, says so at the bottom of the screen with an **Update** button. **Settings > App
@@ -755,11 +755,8 @@ The **About** card in **Settings** has:
 - **About GeoReminder**: the version, what the app is, the OpenStreetMap credit with its
   copyright page and the Open Database License, and the open-source licences.
 - **Terms of use** and **Privacy**, in English and Arabic. The privacy notice says what the
-  app keeps, where, and how to remove it (the same as [Permissions and privacy](privacy.md)).
-- **Count this install** (from v0.12.5): on by default. About once a day the app tells the
-  GeoReminder server that this phone has it, so the team knows how many people use the app.
-  Turn it off to stop that and remove this phone from the count. What is sent: see
-  [Counting installs](privacy.md#counting-installs).
+  app keeps, where, and how to remove it (the same as [Permissions and privacy](privacy.md)),
+  including the install count: see [Counting installs](privacy.md#counting-installs).
 - **App updates** (Android), see [The main screens](#the-main-screens).
 - **Report a bug** (from v0.12.4), below.
 - **Delete all my data**, below.

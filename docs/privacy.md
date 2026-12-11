@@ -30,8 +30,8 @@
 - There are no ads, no tracking and no automatic crash reporting. A bug report is sent
   only when you write one in **Settings > Report a bug** and tap **Send** (from v0.12.4).
 - From v0.12.5 the app counts how many phones have it: a random number, the app version and
-  the phone model, with no account and nothing about you or your trips. **Settings > Count
-  this install** turns it off.
+  the phone model, with no account and nothing about you or your trips. **Settings > Delete
+  all my data** removes it from the server.
 
 ## What is stored, and where
 
@@ -64,7 +64,7 @@ while it is on screen, to draw the blue dot and its cone; neither is saved.
 | The sharing server can't be found | your phone's DNS server | A lookup of the name `supabase.co`, to tell whether the phone is offline or the sharing server is asleep. Nothing about you or your trips is sent. |
 | The app opens (Android, unless **Check for updates when the app opens** is off), or you tap **Check again** in **Settings > App updates** | `api.github.com` | A request for the latest release of this public repository. No account, token or anything about you or your trips is sent; like any website, GitHub sees your IP address. |
 | You tap **Send** in **Settings > Report a bug** (from v0.12.4) | the GeoReminder server (Supabase) | See [Reporting a bug](#reporting-a-bug). |
-| The app opens, at most once a day and after an update (from v0.12.5, unless **Count this install** is off) | the GeoReminder server (Supabase) | See [Counting installs](#counting-installs). |
+| The app opens, at most once a day and after an update (from v0.12.5) | the GeoReminder server (Supabase) | See [Counting installs](#counting-installs). |
 | You tap **Download and install** | `github.com` (GitHub's download servers) | A request for the release's APK file, the same download as from the Releases page. |
 
 A trip file you export goes where you save it, and only that. If you send it to someone,
@@ -200,5 +200,7 @@ it and which versions to keep working.
   sent, nothing is shown and it is sent next time. Development builds are never counted.
 - **Where it goes:** the GeoReminder server (Supabase). Only the GeoReminder team can read
   it; the app itself can only add or remove its own number.
-- **Turning it off:** **Settings > Count this install**. Turning it off also removes this
-  phone from the server. **Settings > Delete all my data** removes it too.
+- **Removing it:** **Settings > Delete all my data** removes this phone from the server. If
+  you keep using the app after that, it is counted again under a new random number. From
+  v0.12.6 there is no separate switch for the count; a phone that turned it off in v0.12.5
+  stays off.

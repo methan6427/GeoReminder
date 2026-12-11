@@ -12,14 +12,21 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.12.6: no count switch
+
+- **Settings no longer has Count this install.** The install count is for the team, so it
+  is not a setting. It works as in v0.12.5 and sends the same few things. A phone that
+  turned it off in v0.12.5 stays off. **Delete all my data** still removes the install from
+  the server, and the privacy text says so in English and Arabic.
+
 ### v0.12.5: install count
 
 - **How many phones have the app.** About once a day the app sends a random number made on
   the phone, the app version, the Android version and model, and where the app came from
   (this repository or Google Play). Nothing else: no location, trips, places or nickname,
   and no sign-in.
-- **Settings > Count this install** turns it off and removes the install from the server;
-  **Delete all my data** removes it too. Development builds are never counted.
+- **Settings > Count this install** turned it off (removed in v0.12.6); **Delete all my
+  data** removes the install from the server. Development builds are never counted.
 - **No Account row.** Settings no longer has the Account row; the app shows only what it
   does today. Sharing works as before, with no account.
 
@@ -377,7 +384,7 @@ Plans can change. Each item lists the version it is planned for.
 
 | Version | What |
 |---|---|
-| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.5 on real phones, and the areas to avoid in the West Bank once their source is chosen. |
+| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.6 on real phones, and the areas to avoid in the West Bank once their source is chosen. |
 | **v1.0** | **First full release.** The last 0.12 version, released again as 1.0 once it has been tested and confirmed ready for everyday use. |
 | **v1.1** | **iPhone.** The iPhone version already builds and is being tested on a real iPhone. |
 
