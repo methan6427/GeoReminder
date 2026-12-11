@@ -12,6 +12,17 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.12.5: install count
+
+- **How many phones have the app.** About once a day the app sends a random number made on
+  the phone, the app version, the Android version and model, and where the app came from
+  (this repository or Google Play). Nothing else: no location, trips, places or nickname,
+  and no sign-in.
+- **Settings > Count this install** turns it off and removes the install from the server;
+  **Delete all my data** removes it too. Development builds are never counted.
+- **No Account row.** Settings no longer has the Account row; the app shows only what it
+  does today. Sharing works as before, with no account.
+
 ### v0.12.4: report a bug
 
 - **Report a bug** in Settings: write what went wrong, add up to 5 photos or videos, and
@@ -47,8 +58,7 @@ v0.12.0 was not released on its own; everything in it is here.
 - **Delete all my data.** One button removes everything: your shared trips and your place
   on others' trips from the sharing server, and every trip, place, reminder, map square,
   setting and file on the phone. Offline, nothing is deleted and the app says so.
-- **Terms, privacy and account.** The terms of use and the privacy notice, in English and
-  Arabic. An account screen says that signing in comes after the first release.
+- **Terms and privacy.** The terms of use and the privacy notice, in English and Arabic.
 - **About GeoReminder.** The version, the OpenStreetMap credit and the licences.
 - **Every setting is kept** after closing the app.
 - **Accessibility.** Every button has a TalkBack label, is large enough to tap and can be
@@ -367,7 +377,7 @@ Plans can change. Each item lists the version it is planned for.
 
 | Version | What |
 |---|---|
-| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.4 on real phones, and the areas to avoid in the West Bank once their source is chosen. |
+| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.5 on real phones, and the areas to avoid in the West Bank once their source is chosen. |
 | **v1.0** | **First full release.** The last 0.12 version, released again as 1.0 once it has been tested and confirmed ready for everyday use. |
 | **v1.1** | **iPhone.** The iPhone version already builds and is being tested on a real iPhone. |
 

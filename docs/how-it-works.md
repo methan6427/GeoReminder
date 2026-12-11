@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.12.4**.
+is in a private repository; this page describes it as of **v0.12.5**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -491,7 +491,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2017 tests at v0.12.4, with golden images of the main screens and
+   the full test suite (2036 tests at v0.12.5, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
@@ -513,6 +513,16 @@ read and delete only in their own folder; the bucket takes only photos and video
 50 MB; and the server refuses more than 5 files a report, 25 uploads or 5 reports a day.
 No user can read the reports table: only the developers' portal, on its server, reads it.
 Delete all my data removes the user's folder through the Storage API, then their reports.
+
+**Install count (v0.12.5).** After the welcome, the app makes a random install id and keeps
+it in `install.json`. When it opens, at most once a UTC day and after an update, it calls
+the server function `register_install` with the id, the app version, the phone description
+and the channel (GitHub, Google Play or iPhone), with no sign-in. The function adds the id
+the first time and otherwise moves its last-seen time on, counting each new day once; new
+ids are capped at 1000 an hour for the whole project, since the public key is in every APK.
+No client can read the table: only the developers' portal, on its server, reads it. Turning
+the count off, or Delete all my data, calls `forget_install` with the id. Debug builds never
+count.
 
 Since v0.10.5 every APK is signed with one release key, kept as a secret of the build
 pipeline. The pipeline stops if the key is missing, and checks that the built APK's

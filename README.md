@@ -66,7 +66,7 @@ From v0.10.5 on, the app can also update itself from **Settings > App updates**.
 
 ## Status
 
-GeoReminder is under active development. The current version (**v0.12.4**) works fully on one
+GeoReminder is under active development. The current version (**v0.12.5**) works fully on one
 phone (trips, tasks, map, reminders, Trip Mode) and shares a trip with other phones by a join
 code. On a shared trip, completions show on every phone live, and a task completed with no
 connection is sent when the phone is back online. Each done task shows who completed it.
@@ -93,8 +93,10 @@ The first run opens on a short welcome. Settings has the terms of use, the priva
 About page and **Delete all my data**, which removes everything from the phone and the
 sharing server. The app works with TalkBack and with large text.
 Roundabouts are said as the exit to take. A build for Google Play comes from the same code.
-**Settings > Report a bug** sends a problem, with photos or videos, to the team.
-Next, v0.12.4 is tested on real phones; once it is confirmed ready it is released again as
+**Settings > Report a bug** sends a problem, with photos or videos, to the team. The app
+counts how many phones have it, with no account and nothing about you or your trips; Settings
+turns the count off.
+Next, v0.12.5 is tested on real phones; once it is confirmed ready it is released again as
 v1.0. See the [roadmap](docs/roadmap.md).
 
 Found a problem? [Open an issue](https://github.com/methan6427/GeoReminder/issues/new/choose)

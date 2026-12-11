@@ -9,6 +9,7 @@
 - [Removing your data](#removing-your-data)
 - [Sharing a trip](#sharing-a-trip)
 - [Reporting a bug](#reporting-a-bug)
+- [Counting installs](#counting-installs)
 
 ## The short version
 
@@ -26,8 +27,11 @@
   version number.
 - A trip you export is saved where you choose with the phone's Save picker. The app
   uploads nothing and asks for no storage permission.
-- There are no ads, no analytics and no automatic crash reporting. A bug report is sent
+- There are no ads, no tracking and no automatic crash reporting. A bug report is sent
   only when you write one in **Settings > Report a bug** and tap **Send** (from v0.12.4).
+- From v0.12.5 the app counts how many phones have it: a random number, the app version and
+  the phone model, with no account and nothing about you or your trips. **Settings > Count
+  this install** turns it off.
 
 ## What is stored, and where
 
@@ -60,6 +64,7 @@ while it is on screen, to draw the blue dot and its cone; neither is saved.
 | The sharing server can't be found | your phone's DNS server | A lookup of the name `supabase.co`, to tell whether the phone is offline or the sharing server is asleep. Nothing about you or your trips is sent. |
 | The app opens (Android, unless **Check for updates when the app opens** is off), or you tap **Check again** in **Settings > App updates** | `api.github.com` | A request for the latest release of this public repository. No account, token or anything about you or your trips is sent; like any website, GitHub sees your IP address. |
 | You tap **Send** in **Settings > Report a bug** (from v0.12.4) | the GeoReminder server (Supabase) | See [Reporting a bug](#reporting-a-bug). |
+| The app opens, at most once a day and after an update (from v0.12.5, unless **Count this install** is off) | the GeoReminder server (Supabase) | See [Counting installs](#counting-installs). |
 | You tap **Download and install** | `github.com` (GitHub's download servers) | A request for the release's APK file, the same download as from the Releases page. |
 
 A trip file you export goes where you save it, and only that. If you send it to someone,
@@ -114,7 +119,8 @@ by its own text-to-speech; nothing is sent anywhere.
   nickname. Then it deletes everything the app keeps on the phone (trips, tasks, frequent
   places, reminders, notifications, map squares, settings, saved files and backups) and
   stops all reminders. From v0.12.4 it also deletes the bug reports you sent, with their
-  photos and videos. Offline, nothing is deleted. Exported trip files are not touched.
+  photos and videos, and from v0.12.5 it removes this phone from the install count. Offline,
+  nothing is deleted. Exported trip files are not touched.
 - Or uninstall the app (see [Install](install.md#removing-the-app)): this deletes
   everything on the phone, but not what is on the sharing server.
 - If Android's own backup to your Google account is on, Android may keep a copy of the
@@ -179,3 +185,20 @@ problem. Nothing is sent until you tap **Send**.
   files.
 - Pick photos and videos with care: what is in them is sent as it is. Leave out anything
   you do not want the team to see.
+
+## Counting installs
+
+From v0.12.5 the app counts how many phones have it, so the team knows how many people use
+it and which versions to keep working.
+
+- **What is sent:** a random number made on the phone the first time the app opens after
+  the welcome, the app version, the phone's Android version, maker and model, and where the
+  app came from (the APK from this repository, or Google Play). Not your location, trips,
+  tasks, places or nickname, and no sign-in. The number is not linked to sharing or to bug
+  reports.
+- **When:** when the app opens, at most once a day, and after an update. If it can't be
+  sent, nothing is shown and it is sent next time. Development builds are never counted.
+- **Where it goes:** the GeoReminder server (Supabase). Only the GeoReminder team can read
+  it; the app itself can only add or remove its own number.
+- **Turning it off:** **Settings > Count this install**. Turning it off also removes this
+  phone from the server. **Settings > Delete all my data** removes it too.
