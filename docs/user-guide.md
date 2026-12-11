@@ -1,26 +1,28 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.11.2.
+[Back to the README](../README.md) · This guide describes version 0.12.4.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
-2. [The main screens](#the-main-screens)
-3. [Trips](#trips)
-4. [Tasks](#tasks)
-5. [Tasks that wait for other tasks](#tasks-that-wait-for-other-tasks)
-6. [Suggested order](#suggested-order)
-7. [Picking a place](#picking-a-place)
-8. [Frequent places](#frequent-places)
-9. [The Map tab](#the-map-tab)
-10. [Road routes and directions](#road-routes-and-directions)
-11. [Setting up reminders](#setting-up-reminders)
-12. [Reminders](#reminders)
-13. [Pausing a trip](#pausing-a-trip)
-14. [Trip Mode](#trip-mode)
-15. [Connecting to your car](#connecting-to-your-car)
-16. [Sharing a trip](#sharing-a-trip)
-17. [Finishing a trip and History](#finishing-a-trip-and-history)
-18. [Moving a trip with a file](#moving-a-trip-with-a-file)
-19. [What is not in the app yet](#what-is-not-in-the-app-yet)
+2. [The first run](#the-first-run)
+3. [The main screens](#the-main-screens)
+4. [Trips](#trips)
+5. [Tasks](#tasks)
+6. [Tasks that wait for other tasks](#tasks-that-wait-for-other-tasks)
+7. [Suggested order](#suggested-order)
+8. [Picking a place](#picking-a-place)
+9. [Frequent places](#frequent-places)
+10. [The Map tab](#the-map-tab)
+11. [Road routes and directions](#road-routes-and-directions)
+12. [Setting up reminders](#setting-up-reminders)
+13. [Reminders](#reminders)
+14. [Pausing a trip](#pausing-a-trip)
+15. [Trip Mode](#trip-mode)
+16. [Connecting to your car](#connecting-to-your-car)
+17. [Sharing a trip](#sharing-a-trip)
+18. [Finishing a trip and History](#finishing-a-trip-and-history)
+19. [Moving a trip with a file](#moving-a-trip-with-a-file)
+20. [About, terms and your data](#about-terms-and-your-data)
+21. [What is not in the app yet](#what-is-not-in-the-app-yet)
 
 ---
 
@@ -47,6 +49,24 @@ Example: *Saturday errands*
 "Hand in the form" stays locked until both tasks it waits for are done. If you pass by the
 registry early, the reminder says what to finish first.
 
+## The first run
+
+The app starts on the GeoReminder logo. The first time, a welcome page follows, **Welcome
+to GeoReminder**, with what the app does in four lines:
+
+- Plan a trip as a list of places and the tasks to do at each.
+- Get a reminder when you arrive, in the right order.
+- See the road route to the next task, also offline.
+- Your trips stay on your phone unless you share one.
+
+It links the terms of use and the privacy notice; using the app means agreeing to the
+terms. **Get started** goes on to the [reminder setup](#setting-up-reminders), or straight
+to **My trips** on a phone that already allows everything. The welcome is shown once;
+leaving it with **Back** counts as seen.
+
+The whole app works with TalkBack, with the phone's text size made larger (up to double)
+and in Arabic, right to left.
+
 ## The main screens
 
 The bar at the bottom has four tabs:
@@ -56,7 +76,7 @@ The bar at the bottom has four tabs:
 | **Trips** | Your trips, in three tabs: Active, Upcoming and History. The button at the top joins a shared trip. |
 | **Map** | Every active trip's tasks as pins on a map, each trip in its own colour. |
 | **Calendar** | A month with your trips on their days, repeats included. |
-| **Settings** | Four cards: Trips (Frequent places, Import a trip, Travel, Maps around you, Download maps on mobile data), Reminders and voice (Reminder setup, Speak reminders in the car, Trip Mode voice), Display (Theme, Language) and About (App updates, Android). |
+| **Settings** | Four cards: Trips (Frequent places, Import a trip, Travel, Maps around you, Download maps on mobile data), Reminders and voice (Reminder setup, Speak reminders in the car, Trip Mode voice), Display (Theme, Language) and About (About GeoReminder, Terms of use, Privacy, Account, App updates, Report a bug, Delete all my data). Every choice is kept after closing the app. |
 
 **App updates** (Android). When the app opens it asks once whether a newer version exists
 and, if so, says so at the bottom of the screen with an **Update** button. **Settings > App
@@ -380,6 +400,9 @@ Each of these still shows the straight-line distance.
 **Directions.** Tap the note under the route to see the steps, each with its distance:
 "Start on Main Street", "Turn left onto Station Road", "Reach Pharmacy". Street names are
 shown in the app's language where the map has them.
+A roundabout is one step with the exit to take, shown with a roundabout sign and spoken
+the same way: "At the roundabout, take the 2nd exit onto Main Street" (in Arabic "عند
+الدوّار، اسلك المخرج الثاني").
 
 **New route.** If you leave the route by more than 50 m, the app finds a new one from where
 you are.
@@ -501,8 +524,11 @@ planned trip, or resumes a paused one.
   - The map follows you like a car's maps app: zoomed in to street level, turned so the
     road you are on points up, and with you low on the map so more of the road ahead shows.
     Once you have moved a few metres your dot becomes an arrow pointing the way you go.
-  - Dragging or zooming the map stops following and shows a re-centre button. Tap it to
-    come back to the close, turned view.
+  - Dragging or zooming the map stops following and shows a re-centre button. Three
+    seconds after your last finger lifts, the map is back on your arrow by itself, close in
+    and turned the way you go; the re-centre button comes back at once.
+  - Offline, the map keeps showing the parts already seen. Trip Mode loads a little more
+    around the edges, so the roads a turn or two away stay when the connection drops.
   - The next turn shows only after you have passed the current one.
   - While the phone looks for your position it says "Finding your location". Without location
     it says "Location unavailable" and still works.
@@ -632,6 +658,9 @@ reminder, Trip Mode, the Map tab).
 - **No connection?** Complete the task anyway. It shows as done on your phone straight
   away, and the app sends it when the connection is back, when the app comes back to the
   front, or after a restart. Tasks that others wait for are sent first.
+- **Weak signal?** Complete waits at most five seconds for the server. After that the task
+  is done on your phone, Trip Mode moves on, and the others see it once your phone reaches
+  the server again.
 - **Who did it.** Each done task shows **Done by** and the nickname of the person who
   completed it on the right of its card, or **Done by you** for your own. The names stay
   after sharing stops.
@@ -719,10 +748,65 @@ Send the file the way you send any file.
 - No storage permission is asked for, and nothing is uploaded: the phone's pickers give
   the app only the files or folder you choose.
 
+## About, terms and your data
+
+The **About** card in **Settings** has:
+
+- **About GeoReminder**: the version, what the app is, the OpenStreetMap credit with its
+  copyright page and the Open Database License, and the open-source licences.
+- **Terms of use** and **Privacy**, in English and Arabic. The privacy notice says what the
+  app keeps, where, and how to remove it (the same as [Permissions and privacy](privacy.md)).
+- **Account**: signing in with an account comes after the first release. You need no
+  account now; sharing signs in anonymously with your nickname, as before.
+- **App updates** (Android), see [The main screens](#the-main-screens).
+- **Report a bug** (from v0.12.4), below.
+- **Delete all my data**, below.
+
+### Report a bug
+
+**Settings > Report a bug** sends a problem you found to the GeoReminder team.
+
+1. Write what happened, and what you expected, in the box (up to 4000 characters).
+   **Send** stays off until there is some text.
+2. Optional: **Add photos or videos** opens the phone's picker. Add up to 5, each up to
+   50 MB. Each one shows its name and size; the cross removes it.
+3. Tap **Send**. A bar shows the files going up, then the report. When it is done the
+   screen closes and says thank you.
+
+- If it can't be sent, for example with no connection or while the server wakes up, the
+  screen says why and keeps your text and files. Tap **Send** again: the same report goes
+  out once, not twice.
+- Going back with text or files not sent asks before throwing them away.
+- A phone can send at most 5 reports a day.
+- What is sent, and who can read it: see [Reporting a bug](privacy.md#reporting-a-bug).
+
+### Delete all my data
+
+**Settings > Delete all my data** asks first ("Delete all your data?"); **Delete
+everything** goes ahead and **Cancel** deletes nothing. It removes, in this order:
+
+1. **On the sharing server:** the trips you shared, your place on the trips you joined, and
+   your name on the tasks you completed there (they stay completed for the others). Your
+   nickname is forgotten and you are signed out.
+2. **On the phone:** every trip and task, the frequent places, every reminder, alarm and
+   notification, the map squares around you, the settings and every saved file, backups
+   included.
+
+From v0.12.4 it first deletes the bug reports you sent, with their photos and videos.
+
+The app then opens on an empty **My trips**, in the phone's language, as on a new install.
+
+- It needs an internet connection. Offline, nothing is deleted and the app says so, so
+  nothing is left behind on the server.
+- If a step on the phone fails, the others still run and the app says "Some of your data
+  couldn't be deleted from this phone. Try again."; trying again finishes the job.
+- Trip files you exported are yours and are not touched: delete them in the **Files** app.
+- It cannot be undone.
+
 ## What is not in the app yet
 
 These are being built now; see the [roadmap](roadmap.md):
 
 - Leaving a shared trip.
-- Settings for terms, privacy, deleting all data, and an about page.
+- Signing in with an account.
 - The iPhone download.

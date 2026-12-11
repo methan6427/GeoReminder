@@ -12,6 +12,50 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.12.4: report a bug
+
+- **Report a bug** in Settings: write what went wrong, add up to 5 photos or videos, and
+  send it to the GeoReminder team. A failed send keeps everything for another try.
+- **Delete all my data** also deletes the bug reports you sent and their files.
+- The privacy notice says what a report holds and who can read it.
+
+### v0.12.3: ready for Google Play
+
+- **A Google Play build from the same code.** One switch leaves out what Google Play does
+  not allow: the built-in updater (Google Play updates the app itself), full-screen alerts
+  over the lock screen (reminders show as normal notifications) and the prompt to skip
+  battery optimisation. The APK here is not changed by it and still updates itself.
+- **Android versions.** The app runs on Android 7.0 and later and is built for Android 16,
+  the version Google Play asks for. Older phones, Android 12 for example, work as before.
+
+### v0.12.2: fixes from driving with Trip Mode
+
+- **Roundabouts** are one instruction with the exit to take: "At the roundabout, take the
+  2nd exit onto Main Street", shown and spoken, in English and Arabic.
+- **The Trip Mode map follows you again by itself** three seconds after a touch.
+- **The map offline.** Parts of the map already seen stay on the screen offline, and Trip
+  Mode keeps a little more around its edges.
+- **Complete with a weak signal.** On a shared trip, Complete waits at most five seconds for
+  the server, then the task is done on the phone and sent later.
+
+### v0.12.1: settings, terms, your data and the first run
+
+v0.12.0 was not released on its own; everything in it is here.
+
+- **Welcome on the first run.** The app starts on its logo; the first run shows what the
+  app does in four lines, with the terms and the privacy notice, then the reminder setup.
+- **Delete all my data.** One button removes everything: your shared trips and your place
+  on others' trips from the sharing server, and every trip, place, reminder, map square,
+  setting and file on the phone. Offline, nothing is deleted and the app says so.
+- **Terms, privacy and account.** The terms of use and the privacy notice, in English and
+  Arabic. An account screen says that signing in comes after the first release.
+- **About GeoReminder.** The version, the OpenStreetMap credit and the licences.
+- **Every setting is kept** after closing the app.
+- **Accessibility.** Every button has a TalkBack label, is large enough to tap and can be
+  read against its background; layouts hold with the text size doubled, in English and
+  Arabic.
+- **"Trip finished"** shows at once after completing the last task.
+
 ### v0.11.6: routes anywhere in the world
 
 - **Roads for the whole world, from free map squares.** The world's roads from
@@ -323,8 +367,8 @@ Plans can change. Each item lists the version it is planned for.
 
 | Version | What |
 |---|---|
-| **v0.12** | **Settings and your data.** More settings, terms and privacy screens, **Delete all my data** (on the phone and on the sharing server), and an About screen. Later 0.12 versions add welcome screens on first run and an accessibility pass. |
-| **v1.0** | **First full release.** The last 0.12 version, released again as 1.0 once it has been tested and is ready for everyday use. |
+| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.4 on real phones, and the areas to avoid in the West Bank once their source is chosen. |
+| **v1.0** | **First full release.** The last 0.12 version, released again as 1.0 once it has been tested and confirmed ready for everyday use. |
 | **v1.1** | **iPhone.** The iPhone version already builds and is being tested on a real iPhone. |
 
 The release key arrived in v0.10.5: from then on every version installs over the last one.

@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.11.6**.
+is in a private repository; this page describes it as of **v0.12.4**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -271,6 +271,9 @@ is never shorter than the straight line.
 
 **Directions.** The route's nodes are grouped by street. At each change of street the turn
 angle gives "Turn left", "Turn right" or "Continue"; the last step is "Reach" the task.
+Since v0.12.2 a roundabout (`junction=roundabout`, or a closed one-way ring) is one step
+with the exit to take, counted from the roads leaving the ring: "At the roundabout, take
+the 2nd exit onto Main Street". A one-way block of streets is not taken for a roundabout.
 Street names use `name:ar` or `name:en` in the app's language when the map has them.
 Trip Mode and Navigate speak each turn twice, measured along the route: ahead of it (300 m
 by car, 60 m on foot) and at it (60 m by car, 20 m on foot). The next turn takes over only
@@ -417,6 +420,10 @@ same form as in `trips.json`. The app writes one trip per file and reads files w
 
 - Map squares come from `tile.openstreetmap.org`, loaded only for the area on screen, with
   the attribution always shown, following the OpenStreetMap tile usage policy.
+- Since v0.12.2 squares the phone has already shown stay on the screen offline, even when
+  they are out of date; online, out-of-date squares are fetched again. Only the tile
+  server's name is looked up to tell whether the phone is online. Trip Mode loads two
+  rings of squares past the edges of its map.
 - Address search uses Nominatim, following its usage policy: it runs only when the user
   presses search, at most one request per second, with an identifying User-Agent, and
   repeated searches are answered from memory.
@@ -452,6 +459,12 @@ migrations with automated SQL tests in the backend repository.
   repository reads one row from it every 3 days.
 - **Editing:** a shared trip is read-only on every phone, so the copies can't drift apart.
   Stopping sharing deletes the trip on the server; the owner's phone keeps it as a normal trip.
+- **Deleting all data:** `delete_my_data` (security definer, for the caller only) deletes
+  the caller's own shared trips, removes them from other trips, clears their name from the
+  completions they made there (the tasks stay completed) and forgets the nickname. The app
+  runs it first and only then clears the phone step by step (trips, places, geofences and
+  alarms, map squares, settings, files and backups); a failed step on the phone does not
+  stop the others. Offline, nothing is deleted.
 - **Completing:** a completion on a shared trip is saved on the phone first, then sent with
   `complete_task`. If two people complete the same task, the server keeps the first
   completion and every phone shows that one.
@@ -478,11 +491,28 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (1873 tests at v0.11.6).
+   the full test suite (2017 tests at v0.12.4, with golden images of the main screens and
+   an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
 3. A scheduled job in this repository copies each new release here, with the same notes,
    the APK and its SHA-256 checksum.
+
+**Google Play build (v0.12.3).** One build switch (`--dart-define=PLAY_STORE=true`) makes
+the Google Play version from the same code. It leaves out the built-in updater, the
+full-screen alerts over the lock screen and Android's prompt to skip battery optimisation,
+and a second Android manifest removes their permissions. The APKs here are built with the
+switch off. The app runs on Android 7.0 and later and targets Android 16.
+
+**Bug reports (v0.12.4).** **Settings > Report a bug** signs in anonymously like sharing,
+uploads each photo or video to a private Supabase Storage bucket as
+`<user id>/<report id>-<n>.<ext>`, then calls one server function that stores the report
+with the paths of its files. The app makes the report id, so a retry after a lost answer
+replaces the same files and stores the report once. Storage rules let each user write,
+read and delete only in their own folder; the bucket takes only photos and videos up to
+50 MB; and the server refuses more than 5 files a report, 25 uploads or 5 reports a day.
+No user can read the reports table: only the developers' portal, on its server, reads it.
+Delete all my data removes the user's folder through the Storage API, then their reports.
 
 Since v0.10.5 every APK is signed with one release key, kept as a secret of the build
 pipeline. The pipeline stops if the key is missing, and checks that the built APK's

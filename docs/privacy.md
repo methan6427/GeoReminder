@@ -8,6 +8,7 @@
 - [Permissions](#permissions)
 - [Removing your data](#removing-your-data)
 - [Sharing a trip](#sharing-a-trip)
+- [Reporting a bug](#reporting-a-bug)
 
 ## The short version
 
@@ -25,7 +26,8 @@
   version number.
 - A trip you export is saved where you choose with the phone's Save picker. The app
   uploads nothing and asks for no storage permission.
-- There are no ads, no analytics and no crash reporting.
+- There are no ads, no analytics and no automatic crash reporting. A bug report is sent
+  only when you write one in **Settings > Report a bug** and tap **Send** (from v0.12.4).
 
 ## What is stored, and where
 
@@ -57,6 +59,7 @@ while it is on screen, to draw the blue dot and its cone; neither is saved.
 | You share or join a trip | the GeoReminder sharing server (Supabase) | See [Sharing a trip](#sharing-a-trip). |
 | The sharing server can't be found | your phone's DNS server | A lookup of the name `supabase.co`, to tell whether the phone is offline or the sharing server is asleep. Nothing about you or your trips is sent. |
 | The app opens (Android, unless **Check for updates when the app opens** is off), or you tap **Check again** in **Settings > App updates** | `api.github.com` | A request for the latest release of this public repository. No account, token or anything about you or your trips is sent; like any website, GitHub sees your IP address. |
+| You tap **Send** in **Settings > Report a bug** (from v0.12.4) | the GeoReminder server (Supabase) | See [Reporting a bug](#reporting-a-bug). |
 | You tap **Download and install** | `github.com` (GitHub's download servers) | A request for the release's APK file, the same download as from the Releases page. |
 
 A trip file you export goes where you save it, and only that. If you send it to someone,
@@ -105,8 +108,15 @@ by its own text-to-speech; nothing is sent anywhere.
 - **One frequent place:** **Settings > Frequent places**, then delete it.
 - **A trip file:** files you exported are yours; delete them in the **Files** app or
   wherever you saved or sent them. Uninstalling the app does not remove them.
-- **Everything:** uninstall the app (see [Install](install.md#removing-the-app)). This also
-  stops all reminders.
+- **Everything:** **Settings > Delete all my data** (from v0.12.1). It needs an internet
+  connection, because it first removes you from the sharing server: the trips you shared,
+  your place on the trips you joined, your name on the tasks you completed there, and your
+  nickname. Then it deletes everything the app keeps on the phone (trips, tasks, frequent
+  places, reminders, notifications, map squares, settings, saved files and backups) and
+  stops all reminders. From v0.12.4 it also deletes the bug reports you sent, with their
+  photos and videos. Offline, nothing is deleted. Exported trip files are not touched.
+- Or uninstall the app (see [Install](install.md#removing-the-app)): this deletes
+  everything on the phone, but not what is on the sharing server.
 - If Android's own backup to your Google account is on, Android may keep a copy of the
   app's files in your Google account and restore them when you install the app again. You
   control that in the phone's **Settings > Google > Backup**. GeoReminder does not run any
@@ -143,6 +153,29 @@ The trip stays on your phone, and on the others' phones as their own normal trip
 **Where.** The sharing server runs on [Supabase](https://supabase.com) (a hosted Postgres
 database). Its privacy policy: <https://supabase.com/privacy>.
 
-**Not there yet:** a way to delete your nickname and anonymous account from the server
-(planned for v0.12, **Delete all my data**). Until then, stopping sharing removes the trip,
-and uninstalling removes everything on the phone.
+**Removing it all.** **Settings > Delete all my data** (from v0.12.1) calls the server's
+`delete_my_data` function, which deletes the trips you shared, takes you off the trips you
+joined, removes your name from the completions you made there and forgets your nickname.
+It touches no other user's data. The anonymous sign-in itself holds no name, email or
+phone number.
+
+## Reporting a bug
+
+From v0.12.4, **Settings > Report a bug** lets you tell the GeoReminder team about a
+problem. Nothing is sent until you tap **Send**.
+
+- **What is sent:** the text you write (up to 4000 characters), the photos and videos you
+  pick (up to 5, each up to 50 MB), the app version, and the phone's Android version,
+  maker and model, so the problem can be repeated. Not your location, trips, tasks,
+  places or nickname.
+- **Where it goes:** the GeoReminder server (Supabase), under the same anonymous sign-in
+  as sharing. The photos and videos are kept in private storage, in a folder of their own
+  for each user.
+- **Who can read it:** only the GeoReminder team. No other user can read a report, and
+  the person who sent it can't read it back either.
+- **Limits:** a phone can send at most 5 reports and 25 files a day.
+- **How long it is kept:** until the team has dealt with it and deletes it, with its
+  files. **Settings > Delete all my data** also deletes every report you sent and its
+  files.
+- Pick photos and videos with care: what is in them is sent as it is. Leave out anything
+  you do not want the team to see.
