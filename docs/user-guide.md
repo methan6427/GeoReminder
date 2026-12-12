@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.12.6.
+[Back to the README](../README.md) · This guide describes version 0.12.7.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The first run](#the-first-run)
@@ -76,7 +76,7 @@ The bar at the bottom has four tabs:
 | **Trips** | Your trips, in three tabs: Active, Upcoming and History. The button at the top joins a shared trip. |
 | **Map** | Every active trip's tasks as pins on a map, each trip in its own colour. |
 | **Calendar** | A month with your trips on their days, repeats included. |
-| **Settings** | Four cards: Trips (Frequent places, Import a trip, Travel, Maps around you, Download maps on mobile data), Reminders and voice (Reminder setup, Speak reminders in the car, Trip Mode voice), Display (Theme, Language) and About (About GeoReminder, Terms of use, Privacy, App updates, Report a bug, Delete all my data). Every choice is kept after closing the app. |
+| **Settings** | Four cards: Trips (Frequent places, Import a trip, Travel, Maps around you, Download maps on mobile data), Reminders and voice (Reminder setup, Speak reminders, Only in the car, Trip Mode voice), Display (Theme, Language) and About (About GeoReminder, Terms of use, Privacy, App updates, Report a bug, Delete all my data). Every choice is kept after closing the app. |
 
 **App updates** (Android). When the app opens it asks once whether a newer version exists
 and, if so, says so at the bottom of the screen with an **Update** button. **Settings > App
@@ -331,6 +331,9 @@ its pins are filled with it. The icon on a pin says the task's state:
   each turn is spoken ahead of it and again at it. The speaker button turns the spoken turns
   off and on. Dragging or zooming the map stops following; the my-location button comes
   back to the close, turned view. Complete works from there too.
+- **Spoken turns on the Map tab.** With a road route to a task drawn, the Map tab says its
+  next turn while you move, as Navigate does. The speaker button in its title bar turns this
+  off and on. While Navigate or Trip Mode is open, only that screen speaks.
 - **Route to a task.** Tap the pin of a task you can do now. With your position known, the
   map draws the road route from you to it, with its length ("2.2 km by road"). Tap the note
   for the turn-by-turn steps. See
@@ -341,8 +344,10 @@ its pins are filled with it. The icon on a pin says the task's state:
   GPS accuracy. A blue cone on the dot points the way the phone faces (lying flat or held
   up); while you drive or cycle it follows the road instead. A phone without a compass
   shows the dot without a cone.
-- The button at the bottom right moves the map to the dot. Before the first position it
-  says it is still looking; with location off or not allowed it shows a crossed-out icon
+- The map starts at the phone's last known position, so the dot shows at once.
+- The button at the bottom right moves the map to the dot and keeps it on you as you move,
+  until you drag the map. Before the first position it says it is still looking and goes
+  there once a position comes; with location off or not allowed it shows a crossed-out icon
   and points to Settings > Reminder setup.
 - With no active trip the map moves to you once, when it first knows your position. With a
   trip it stays framed on the pins until you press the button. The map stays north-up.
@@ -474,13 +479,14 @@ updates.
 
 Reminders work offline: geofencing uses the phone's own location and needs no internet.
 
-**Said out loud in the car** (Android). **Settings > Speak reminders in the car** is off at
-first. When it is on and the phone plays through a car stereo or other Bluetooth audio, an
-arrival reminder is also said: "You arrived at Pharmacy. Saturday errands." A locked task
+**Said out loud** (Android). **Settings > Speak reminders** is off at first. When it is on
+and the phone plays through a car stereo or other Bluetooth audio, an arrival reminder is
+also said: "You arrived at Pharmacy. Saturday errands." A locked task
 says what to complete first. It works with the app closed, is said once per visit, in the
 language of the voice picked in **Settings > Trip Mode voice** (the app's language with
-none picked). On the phone's own
-speaker nothing is said, and leaving is never said; the notification shows either way. A
+none picked). The switch under it, **Only in the car**, is on at first: on the phone's own
+speaker nothing is said. Turn it off to hear arrivals on the phone's speaker too. Leaving
+is never said; the notification shows either way. A
 car connected only by USB is not counted as Bluetooth audio. iPhones don't tell an app
 where its sound goes, so the switch is not shown there.
 
@@ -523,7 +529,8 @@ planned trip, or resumes a paused one.
   steps. See [Road routes and directions](#road-routes-and-directions).
   - The map follows you like a car's maps app: zoomed in to street level, turned so the
     road you are on points up, and with you low on the map so more of the road ahead shows.
-    Once you have moved a few metres your dot becomes an arrow pointing the way you go.
+    Your dot is an arrow from the start: while you move it points the way the GPS says you
+    go, and standing still it points the way the phone points until you set off.
   - Dragging or zooming the map stops following and shows a re-centre button. Three
     seconds after your last finger lifts, the map is back on your arrow by itself, close in
     and turned the way you go; the re-centre button comes back at once.
@@ -552,7 +559,9 @@ planned trip, or resumes a paused one.
   writing at the bottom of the screen, so it works with the voice off.
 
 With an Arabic voice, Trip Mode says all of these in Arabic ("المحطة التالية: البنك، 400
-متر."), with Western digits. Names you type are read as typed.
+متر."), with Western digits. Names you type are read as typed. A name in the other
+language is said in that language: an Arabic task name in an English sentence is said by an
+Arabic voice, and an English name in an Arabic sentence by an English one.
 
 **Choosing the voice.** **Settings > Trip Mode voice** offers two voices for English and
 two for Arabic: a male voice and a female voice, "English 1 (male)", "English 2 (female)",

@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.12.6**.
+is in a private repository; this page describes it as of **v0.12.7**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -349,13 +349,20 @@ Trip Mode reads the phone's position with `geolocator` while it is open and show
 straight-line distance. Under it, a small map shows the road route to the stop, its length
 and the next turn (see [Road routing](#road-routing)). The map follows the user at zoom
 17.5, turned so their direction points up (`MapController.rotate` with minus the heading)
-and with them a quarter of the map below the middle. The direction comes from the last two
-positions at least 5 m apart; Navigate uses the GPS course while moving at 1.5 m/s or more
-and keeps the map's turn when stopped. If the position stream ends with an error, Trip Mode
+and with them a quarter of the map below the middle. The direction comes from the GPS course while moving at 1.5 m/s or more, from the
+first position on (since v0.12.7), and otherwise from the last two positions at least 5 m
+apart. Until a direction is known the arrow follows the compass and the map stays north up.
+Navigate also uses the GPS course while moving and keeps the map's turn when stopped; it
+moves the map only for a new position, not for each compass reading. The Map tab starts
+from the phone's last known position, and after the my-location button it follows the user
+until the map is dragged. Completing or pausing shows at once, before the save ends, and is
+undone if the save fails. If the position stream ends with an error, Trip Mode
 starts it again after 3 s, then waiting longer each time, up to 30 s. Spoken prompts use the phone's own text-to-speech engine; no voice
 data is bundled or sent anywhere. One voice is picked for both languages, and prompts and
 spoken arrival reminders use its language (`voiceLanguage` in `settings.json`); with none
-picked, the app's language and the engine's default voice for it. On entering a stop's
+picked, the app's language and the engine's default voice for it. A sentence is cut where
+its letters change script (Arabic or not), and each part is spoken in its own language, so
+an Arabic task name in an English sentence is said by an Arabic voice (since v0.12.7). On entering a stop's
 radius Trip Mode says once how far it is; within 50 m it says the user is there. Two voices per
 language are offered, out of the installed voices that need no network: a male one and a
 female one. Android does not report a voice's gender, so the app keeps a short list of
@@ -365,13 +372,15 @@ ones). The best installed voice of each gender is offered. Another engine's voic
 known gender, so the first two by name are offered there. A saved voice that is no longer
 offered falls back to the default.
 
-**Spoken arrivals.** With **Speak reminders in the car** on, the geofence handler (which
+**Spoken arrivals.** With **Speak reminders** on, the geofence handler (which
 runs with the app closed too) asks Android's `AudioManager` whether a Bluetooth audio
 output (A2DP, SCO, or on Android 12+ a BLE headset or speaker) is connected. If so, each
 arrival it has just shown is also spoken, once per visit, in the app's language with the
-picked voice. The check needs no permission and never connects to or looks for devices. On
-the phone speaker, on leaving, or on iOS (which does not tell an app where its sound goes),
-nothing is spoken.
+picked voice. The check needs no permission and never connects to or looks for devices.
+Since v0.12.7, with **Only in the car** off the arrival is spoken on the phone speaker too.
+On leaving, or on iOS (which does not tell an app where its sound goes), nothing is spoken.
+The Map tab speaks the next turn of the route to the chosen task while the user moves,
+unless Navigate or Trip Mode is open.
 
 The car is noticed through Bluetooth connection events: a connected device whose class is
 car audio or hands-free counts as the car. The app never scans for devices. When the car
@@ -491,7 +500,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2038 tests at v0.12.6, with golden images of the main screens and
+   the full test suite (2081 tests at v0.12.7, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.

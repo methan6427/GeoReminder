@@ -12,6 +12,19 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.12.7: fixes from a real trip
+
+- **Each language in its own voice.** An Arabic task name in an English sentence is said by
+  an Arabic voice, and an English name in an Arabic sentence by an English one.
+- **Speech outside Trip Mode.** "Speak reminders in the car" is now **Speak reminders**, with
+  **Only in the car** under it; turned off, arrivals are said on the phone's speaker too. The
+  Map tab says the next turn of its route while you move, with a speaker button to mute it.
+- **Complete and Pause at once.** They show straight away instead of after the save, and go
+  back if the save fails. Complete uses a recent position instead of waiting for the GPS.
+- **Re-centre and the arrow.** Trip Mode shows the arrow from the first position, by the GPS
+  course or the compass. The Map tab starts at the last known position and follows you after
+  the my-location button. Navigate no longer stutters while following.
+
 ### v0.12.6: no count switch
 
 - **Settings no longer has Count this install.** The install count is for the team, so it
@@ -384,7 +397,7 @@ Plans can change. Each item lists the version it is planned for.
 
 | Version | What |
 |---|---|
-| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.6 on real phones, and the areas to avoid in the West Bank once their source is chosen. |
+| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.7 on real phones, and the areas to avoid in the West Bank once their source is chosen. |
 | **v1.0** | **First full release.** The last 0.12 version, released again as 1.0 once it has been tested and confirmed ready for everyday use. |
 | **v1.1** | **iPhone.** The iPhone version already builds and is being tested on a real iPhone. |
 
