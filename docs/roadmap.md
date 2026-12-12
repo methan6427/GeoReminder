@@ -12,6 +12,13 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.12.8: same-gender voice
+
+- **One voice gender per sentence.** A name in the other language is said by the app's
+  voice of that language with the same gender as the voice speaking: "Take the first
+  exit… You arrived at أحمد" is female then female, or male then male. With no voice
+  picked, the phone's default voices speak both languages as before.
+
 ### v0.12.7: fixes from a real trip
 
 - **Each language in its own voice.** An Arabic task name in an English sentence is said by
@@ -397,7 +404,7 @@ Plans can change. Each item lists the version it is planned for.
 
 | Version | What |
 |---|---|
-| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.7 on real phones, and the areas to avoid in the West Bank once their source is chosen. |
+| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.8 on real phones, and the areas to avoid in the West Bank once their source is chosen. |
 | **v1.0** | **First full release.** The last 0.12 version, released again as 1.0 once it has been tested and confirmed ready for everyday use. |
 | **v1.1** | **iPhone.** The iPhone version already builds and is being tested on a real iPhone. |
 

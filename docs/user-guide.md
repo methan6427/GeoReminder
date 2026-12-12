@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.12.7.
+[Back to the README](../README.md) · This guide describes version 0.12.8.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The first run](#the-first-run)
@@ -561,7 +561,9 @@ planned trip, or resumes a paused one.
 With an Arabic voice, Trip Mode says all of these in Arabic ("المحطة التالية: البنك، 400
 متر."), with Western digits. Names you type are read as typed. A name in the other
 language is said in that language: an Arabic task name in an English sentence is said by an
-Arabic voice, and an English name in an Arabic sentence by an English one.
+Arabic voice, and an English name in an Arabic sentence by an English one. With a voice
+picked in Settings, that voice has the same gender: a female English voice goes with the
+female Arabic voice, and a male one with the male one.
 
 **Choosing the voice.** **Settings > Trip Mode voice** offers two voices for English and
 two for Arabic: a male voice and a female voice, "English 1 (male)", "English 2 (female)",

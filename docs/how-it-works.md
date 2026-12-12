@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.12.7**.
+is in a private repository; this page describes it as of **v0.12.8**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -362,7 +362,10 @@ data is bundled or sent anywhere. One voice is picked for both languages, and pr
 spoken arrival reminders use its language (`voiceLanguage` in `settings.json`); with none
 picked, the app's language and the engine's default voice for it. A sentence is cut where
 its letters change script (Arabic or not), and each part is spoken in its own language, so
-an Arabic task name in an English sentence is said by an Arabic voice (since v0.12.7). On entering a stop's
+an Arabic task name in an English sentence is said by an Arabic voice (since v0.12.7).
+Since v0.12.8 that part uses the offered voice of the other language with the gender of the
+picked voice, so a female English voice goes with the female Arabic one; with no voice
+picked, both languages use the engine's default voices. On entering a stop's
 radius Trip Mode says once how far it is; within 50 m it says the user is there. Two voices per
 language are offered, out of the installed voices that need no network: a male one and a
 female one. Android does not report a voice's gender, so the app keeps a short list of
@@ -500,7 +503,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2081 tests at v0.12.7, with golden images of the main screens and
+   the full test suite (2089 tests at v0.12.8, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
