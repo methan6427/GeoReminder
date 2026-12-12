@@ -22,7 +22,8 @@
   degree (about 100 km) from this public repository on GitHub, so GitHub learns at most
   which large squares you need, not where you are in them.
 - Otherwise the app goes on the internet for four things only: map pictures and address
-  searches from OpenStreetMap, the road map squares (OpenStreetMap data) from this
+  searches from OpenStreetMap (and, from v0.12.9, places suggested while you type from
+  Photon by komoot, on OpenStreetMap data), the road map squares (OpenStreetMap data) from this
   repository on GitHub, and on Android the update check, which asks GitHub for the latest
   version number.
 - A trip you export is saved where you choose with the phone's Save picker. The app
@@ -58,7 +59,8 @@ while it is on screen, to draw the blue dot and its cone; neither is saved.
 | When | Sent to | What is sent |
 |---|---|---|
 | A map is on screen | `tile.openstreetmap.org` | Requests for the map squares in view (which part of the map, at which zoom). Like any website, the server sees your IP address. |
-| You press search in the place picker | `nominatim.openstreetmap.org` | The text you searched for, and a box of about 100 km across, centred on the pin, so nearby results come first. Nothing is sent while you type. |
+| You press search in the place picker | `nominatim.openstreetmap.org` | The text you searched for, and a box of about 100 km across, centred on the pin, so nearby results come first. |
+| You type three letters or more in the place picker and pause (from v0.12.9) | `photon.komoot.io` (komoot) | The words typed, the language (English or as mapped) and the position of the pin, so nearby places come first. At most one request a second; words asked before are answered from the phone. Like any website, komoot sees your IP address. |
 | The app knows where you are and the map squares around you are not on the phone yet; a route or a trip needs squares that are not on the phone; or every 30 days | `github.com` (GitHub's download servers), the prerelease `roads` of this public repository | First the list of squares (`squares.json`) and the list of areas to avoid, then, for each square needed, a request for its byte range in one of the large road files. Which byte ranges are asked for tells which one-degree squares (about 100 km) are downloaded. Nothing else about you, your trips or where the route is; like any website, GitHub sees your IP address. Downloads happen only on Wi-Fi when **Download maps on mobile data** is off. |
 | You share or join a trip | the GeoReminder sharing server (Supabase) | See [Sharing a trip](#sharing-a-trip). |
 | The sharing server can't be found | your phone's DNS server | A lookup of the name `supabase.co`, to tell whether the phone is offline or the sharing server is asleep. Nothing about you or your trips is sent. |
@@ -77,7 +79,8 @@ Mode, the suggested order and the spoken prompts all work with no connection; ro
 road distances need the roads to be on the phone already, and are straight-line otherwise.
 
 OpenStreetMap's own privacy policy covers the map and search servers:
-<https://osmfoundation.org/wiki/Privacy_Policy>.
+<https://osmfoundation.org/wiki/Privacy_Policy>. komoot's privacy policy covers Photon:
+<https://www.komoot.com/privacy>.
 
 ## Permissions
 

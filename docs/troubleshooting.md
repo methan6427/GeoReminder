@@ -180,7 +180,8 @@ the pin and save a place in the place picker, and reminders still come.
 
 ## Address search finds nothing
 
-- Search only runs when you press search on the keyboard, not while you type.
+- Places suggested while you type need three letters and a short pause. The full search
+  runs when you press search on the keyboard; it can find places the suggestions miss.
 - Try a shorter text: a street or place name and the town ("Birzeit University", "Main St,
   Ramallah").
 - Results near the pin come first. Move the pin closer to the area, then search again.

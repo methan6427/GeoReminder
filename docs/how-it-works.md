@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.12.8**.
+is in a private repository; this page describes it as of **v0.12.9**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -63,7 +63,7 @@ flowchart TB
   subgraph DATA["Data"]
     D1[TripRepository: trips.json]
     D2[PlaceRepository: places.json]
-    D3[Address search: Nominatim]
+    D3[Address search: Nominatim and Photon]
     D4[Task completion service]
     D5[Map squares: download and store]
   end
@@ -439,6 +439,14 @@ same form as in `trips.json`. The app writes one trip per file and reads files w
 - Address search uses Nominatim, following its usage policy: it runs only when the user
   presses search, at most one request per second, with an identifying User-Agent, and
   repeated searches are answered from memory.
+- Since v0.12.9 the place picker suggests places while the user types. Saved places that
+  match by name or address show at once, offline. From three letters, after a 450 ms
+  pause, the words go to Photon (`photon.komoot.io`, komoot's free geocoder on OpenStreetMap
+  data, which matches the start of words): at most one request per second app-wide, only
+  the newest words, an identifying User-Agent and a memory of the last 100 answers. Arabic
+  asks for the names as mapped. The address leaves out the county (only "Area A" or "Area
+  B" here) and any regional council, which OpenStreetMap's boundaries put over Palestinian
+  towns such as Birzeit. A failed suggestion shows nothing; Search still uses Nominatim.
 - Roads for routing come from the app's own road map squares on this repository's
   `roads` release, separately from the map pictures; see [Road routing](#road-routing).
 - **Navigate** opens the app's own navigation screen, which follows the user along the road route and speaks the next turn.
@@ -503,7 +511,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2089 tests at v0.12.8, with golden images of the main screens and
+   the full test suite (2103 tests at v0.12.9, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.

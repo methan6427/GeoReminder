@@ -66,7 +66,7 @@ From v0.10.5 on, the app can also update itself from **Settings > App updates**.
 
 ## Status
 
-GeoReminder is under active development. The current version (**v0.12.8**) works fully on one
+GeoReminder is under active development. The current version (**v0.12.9**) works fully on one
 phone (trips, tasks, map, reminders, Trip Mode) and shares a trip with other phones by a join
 code. On a shared trip, completions show on every phone live, and a task completed with no
 connection is sent when the phone is back online. Each done task shows who completed it.
@@ -91,6 +91,8 @@ downloads only the squares around you and your trips, keeps them on the phone an
 offline with its own Dijkstra and A* search. Routes by car obey turn signs, keep to main
 roads and prefer fewer turns. Navigate shows the way inside the app, with spoken turns.
 Distance only, never a time.
+The place search suggests places while you type: saved places at once, and places from
+Photon (komoot, on OpenStreetMap data) from three letters.
 The first run opens on a short welcome. Settings has the terms of use, the privacy notice, an
 About page and **Delete all my data**, which removes everything from the phone and the
 sharing server. The app works with TalkBack and with large text.
@@ -98,7 +100,7 @@ Roundabouts are said as the exit to take. A build for Google Play comes from the
 **Settings > Report a bug** sends a problem, with photos or videos, to the team. The app
 counts how many phones have it, with no account and nothing about you or your trips; Delete
 all my data removes the count.
-Next, v0.12.8 is tested on real phones; once it is confirmed ready it is released again as
+Next, v0.12.9 is tested on real phones; once it is confirmed ready it is released again as
 v1.0. See the [roadmap](docs/roadmap.md).
 
 Found a problem? [Open an issue](https://github.com/methan6427/GeoReminder/issues/new/choose)

@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.12.8.
+[Back to the README](../README.md) · This guide describes version 0.12.9.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The first run](#the-first-run)
@@ -264,9 +264,13 @@ duration.
 The place picker opens from the task form.
 
 - The **pin stays in the middle**. Drag the map, or tap a spot, to move the place under it.
-- **Search** finds an address with OpenStreetMap's search. It searches only when you press
-  search, not while you type. Results near the pin come first; choosing one moves the pin
-  there and fills in the address.
+- **While you type** (v0.12.9 and newer), your saved places that match the words show at
+  once, by name or address, also offline. From three letters, places from the map show
+  under them once you stop typing for a moment. Tap one to move the pin there and fill in
+  its name and address.
+- **Search** (the search key on the keyboard) finds an address with OpenStreetMap's search.
+  Results near the pin come first; choosing one moves the pin there and fills in the
+  address.
 - Your **frequent places** appear as chips under the search field. Tap one to use it.
 - **Save as frequent place** saves the place you are on for next time.
 - A new place starts where the phone is (its last known position, then the first fresh

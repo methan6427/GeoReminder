@@ -12,6 +12,13 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.12.9: places while you type
+
+- **Search while typing.** In the place picker, saved places that match the words show at
+  once, also offline. From three letters, places from Photon (komoot, on OpenStreetMap data)
+  show once you stop typing for a moment; Search still runs the full OpenStreetMap search.
+  Suggested addresses leave out regional councils and the Area A / B labels.
+
 ### v0.12.8: same-gender voice
 
 - **One voice gender per sentence.** A name in the other language is said by the app's
@@ -404,7 +411,7 @@ Plans can change. Each item lists the version it is planned for.
 
 | Version | What |
 |---|---|
-| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.8 on real phones, and the areas to avoid in the West Bank once their source is chosen. |
+| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.9 on real phones, and the areas to avoid in the West Bank once their source is chosen. |
 | **v1.0** | **First full release.** The last 0.12 version, released again as 1.0 once it has been tested and confirmed ready for everyday use. |
 | **v1.1** | **iPhone.** The iPhone version already builds and is being tested on a real iPhone. |
 
