@@ -33,7 +33,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SOURCE_URL: https://download.geofabrik.de/asia/israel-and-palestine-latest.osm.pbf
+  SOURCE_URL: https://download.geofabrik.de/asia/israel-and-palestine/israel-and-palestine-latest.osm.pbf
   BUFFER: ${{ inputs.buffer || '500' }}
 
 jobs:
@@ -54,8 +54,8 @@ jobs:
 
       - name: Download OpenStreetMap and Wikidata
         run: |
-          curl -fsSL --retry 3 -o region.osm.pbf "$SOURCE_URL"
-          curl -fsSL --retry 3 -A "GeoReminder avoid-areas build (GitHub Actions)" \
+          curl -fsSL --retry 6 --retry-delay 60 --retry-all-errors -o region.osm.pbf "$SOURCE_URL"
+          curl -fsSL --retry 6 --retry-delay 60 --retry-all-errors -A "GeoReminder avoid-areas build (GitHub Actions)" \
             -H "Accept: application/sparql-results+json" \
             --data-urlencode "query@scripts/avoid-settlements.rq" \
             -o settlements.json https://query.wikidata.org/sparql
