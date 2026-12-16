@@ -117,7 +117,8 @@ v0.12.0 was not released on its own; everything in it is here.
   always the real length.
 - **Areas to avoid (engine only).** Routes can leave out areas to avoid and a safety
   distance around them, updated over the air with the map squares and never drawn on the
-  map. No areas are sent yet.
+  map. No areas came with v0.11.6; the West Bank areas followed over the air in
+  December 2026.
 
 ### v0.11.5: fixes from a drive home to Kobar
 
@@ -411,7 +412,7 @@ Plans can change. Each item lists the version it is planned for.
 
 | Version | What |
 |---|---|
-| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.9 on real phones, and the areas to avoid in the West Bank once their source is chosen. |
+| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.9 on real phones. The areas to avoid in the West Bank (the settlements, with a 500 m safety distance) are sent over the air since December 2026, without an app update. |
 | **v1.0** | **First full release.** The last 0.12 version, released again as 1.0 once it has been tested and confirmed ready for everyday use. |
 | **v1.1** | **iPhone.** The iPhone version already builds and is being tested on a real iPhone. |
 

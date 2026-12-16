@@ -242,6 +242,10 @@ jobs:
 
           Built $BUILT from the OpenStreetMap extracts of Geofabrik, every month.
 
+          avoid.json is the list of areas routes keep away from (the West Bank settlements,
+          with a safety distance), rebuilt every Monday by the workflow avoid-areas.yml:
+          which places they are comes from Wikidata (CC0), their outlines from OpenStreetMap.
+
           Road data © OpenStreetMap contributors, available under the Open Database License
           (ODbL): https://www.openstreetmap.org/copyright
           EOF

@@ -1,0 +1,92 @@
+name: Areas to avoid
+
+# Builds avoid.json, the areas the app's routes keep away from in the West Bank: Israeli
+# settlements, with a safety distance around each (SP11-C34). Which places are
+# settlements comes from Wikidata (CC0); their outlines come from OpenStreetMap. The file
+# goes on the prerelease "roads" beside squares.json, where the app looks for it, so it
+# changes without an app update. Runs every Monday and can be started by hand from the
+# Actions tab, for example with another safety distance.
+#
+# The areas are outlines only, with no names, and the app never draws them.
+#
+# Road and outline data (c) OpenStreetMap contributors, under the Open Database License
+# (ODbL).
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+    inputs:
+      buffer:
+        description: Safety distance around each settlement, in metres
+        default: '500'
+      publish:
+        description: Publish avoid.json on the release "roads"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: avoid-areas
+  cancel-in-progress: false
+
+env:
+  SOURCE_URL: https://download.geofabrik.de/asia/israel-and-palestine-latest.osm.pbf
+  BUFFER: ${{ inputs.buffer || '500' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the builder's libraries
+        run: python -m pip install --quiet 'osmium==4.4.0' 'shapely==2.2.0'
+
+      - name: Download OpenStreetMap and Wikidata
+        run: |
+          curl -fsSL --retry 3 -o region.osm.pbf "$SOURCE_URL"
+          curl -fsSL --retry 3 -A "GeoReminder avoid-areas build (GitHub Actions)" \
+            -H "Accept: application/sparql-results+json" \
+            --data-urlencode "query@scripts/avoid-settlements.rq" \
+            -o settlements.json https://query.wikidata.org/sparql
+          ls -l region.osm.pbf settlements.json
+
+      - name: Build avoid.json
+        run: |
+          case "$BUFFER" in ''|*[!0-9]*) echo "buffer must be whole metres"; exit 1;; esac
+          mkdir out
+          python -I scripts/build_avoid_areas.py region.osm.pbf settlements.json out --buffer "$BUFFER"
+          ls -l out
+
+      - name: Keep the report
+        uses: actions/upload-artifact@v4
+        with:
+          name: avoid-report
+          path: out/avoid-report.json
+          retention-days: 30
+
+      - name: Publish on the release "roads"
+        if: github.event_name == 'schedule' || inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh release upload roads out/avoid.json -R "$REPO" --clobber
+
+      # GitHub turns scheduled workflows off after 60 days without activity in a public
+      # repository. Enabling the workflow again on each run keeps the schedule alive.
+      - name: Keep the schedule enabled
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/avoid-areas.yml/enable"

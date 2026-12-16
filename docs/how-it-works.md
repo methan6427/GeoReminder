@@ -248,7 +248,26 @@ avoid or within its safety distance, by car and on foot. When the only way goes 
 one there is no route, and the note says so. The areas are outlines only, with no names,
 never drawn on the map, and come from a small file beside `squares.json`, so they change
 without an app update; a Settings switch, on by default, appears once areas have arrived.
-v0.11.6 has the engine only: no areas are sent yet.
+v0.11.6 brought the engine; since December 2026 the areas are sent over the air:
+
+- **What they are.** The Israeli settlements in the West Bank, so that routes keep to the
+  roads Palestinians use, with a safety distance of 500 m around each.
+- **Where they come from.** Which places are settlements comes from
+  [Wikidata](https://www.wikidata.org) (CC0); their outlines come from OpenStreetMap
+  (© OpenStreetMap contributors, ODbL). A settlement with no outline mapped gets a circle
+  of 250 m around its point. East Jerusalem neighbourhoods are left out, since inside the
+  city they cannot be avoided without leaving no route at all.
+- **Palestinian villages stay reachable.** Where a safety distance would reach within
+  300 m of a Palestinian town or village, it is cut back there, so the roads into the
+  village stay open.
+- **How it is built.** The workflow
+  [`avoid-areas.yml`](../.github/workflows/avoid-areas.yml) runs every Monday: it reads
+  the Geofabrik extract of the region and the Wikidata list
+  ([`avoid-settlements.rq`](../scripts/avoid-settlements.rq)), builds `avoid.json` with
+  [`build_avoid_areas.py`](../scripts/build_avoid_areas.py), and puts it on the release
+  `roads`. Phones look for a new file every 12 hours.
+- **The cost.** Some trips get longer, and a few have no route at all at 500 m (for
+  example Jericho to Ramallah); the note then says so instead of routing through.
 
 **Graph.** The tiles become one graph: road nodes, and arcs weighted by their length in
 metres (Haversine). Each arc has flags for car and foot. Motorways are car only; footways,

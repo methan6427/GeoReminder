@@ -1,0 +1,7 @@
+# The Israeli settlements of Wikidata (CC0) with a point, for build_avoid_areas.py.
+SELECT DISTINCT ?item ?itemLabel ?coord ?dissolved WHERE {
+  ?item wdt:P31/wdt:P279* wd:Q582706 ;
+        wdt:P625 ?coord .
+  OPTIONAL { ?item wdt:P576 ?dissolved }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
