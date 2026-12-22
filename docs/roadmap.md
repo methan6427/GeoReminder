@@ -12,6 +12,13 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.12.10: settlements always avoided
+
+- **No switch.** Routes and distances always keep away from the settlements and the
+  500 m safety distance around them; the switch in Settings > Trips is gone. Phones that
+  had turned it off avoid them again after the update. Routes outside the West Bank are
+  the same as before, and the areas are still never drawn on the map.
+
 ### v0.12.9: places while you type
 
 - **Search while typing.** In the place picker, saved places that match the words show at
@@ -412,7 +419,7 @@ Plans can change. Each item lists the version it is planned for.
 
 | Version | What |
 |---|---|
-| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.9 on real phones. The areas to avoid in the West Bank (the settlements, with a 500 m safety distance) are sent over the air since December 2026, without an app update. |
+| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.10 on real phones. The areas to avoid in the West Bank (the settlements, with a 500 m safety distance) are sent over the air since December 2026, without an app update. |
 | **v1.0** | **First full release.** The last 0.12 version, released again as 1.0 once it has been tested and confirmed ready for everyday use. |
 | **v1.1** | **iPhone.** The iPhone version already builds and is being tested on a real iPhone. |
 

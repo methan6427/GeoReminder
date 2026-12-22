@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.12.9**.
+is in a private repository; this page describes it as of **v0.12.10**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -247,7 +247,8 @@ overestimates, which A* relies on.
 avoid or within its safety distance, by car and on foot. When the only way goes through
 one there is no route, and the note says so. The areas are outlines only, with no names,
 never drawn on the map, and come from a small file beside `squares.json`, so they change
-without an app update; a Settings switch, on by default, appears once areas have arrived.
+without an app update. Since v0.12.10 they are always used, with no switch to turn them
+off.
 v0.11.6 brought the engine; since December 2026 the areas are sent over the air:
 
 - **What they are.** The Israeli settlements in the West Bank, so that routes keep to the
@@ -530,7 +531,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2103 tests at v0.12.9, with golden images of the main screens and
+   the full test suite (2111 tests at v0.12.10, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
