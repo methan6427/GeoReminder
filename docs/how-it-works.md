@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.12.11**.
+is in a private repository; this page describes it as of **v0.12.12**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -487,6 +487,12 @@ migrations with automated SQL tests in the backend repository.
   complete a task (`complete_task`) and stop sharing.
 - **Codes:** 6 characters, valid **10 minutes**, one active code per trip. At most **10
   people** per trip.
+- **Limits per user (December 2026):** after 10 wrong codes in 10 minutes, or 50 in 24 hours,
+  joining answers `TOO_MANY_TRIES`, even for a right code. Each wrong try is stored with the
+  user id and the time, never the code, in a table app users can't read. Sharing answers
+  `TOO_MANY_TRIPS` at 50 shared trips or more than 10 MB of tasks. The app has its own
+  message for both since v0.12.12. The limits follow the anonymous user, so a new anonymous
+  sign-in starts from zero.
 - **Checks on the server:** sharing refuses a trip with a dependency cycle or a task that
   waits for a missing one, and limits the size of what one call can store. `complete_task`
   enforces the waiting rule and answers `BLOCKED` for a locked task. Only the owner can make
@@ -498,8 +504,8 @@ migrations with automated SQL tests in the backend repository.
   address then stops resolving, which looks like having no internet. When the server's name
   does not resolve, the app looks up `supabase.co` (a name lookup only, nothing else is
   sent): if that resolves, the phone is online and the app says the sharing server is asleep
-  instead of "You're offline". To keep the project awake, a scheduled job in the backend
-  repository reads one row from it every 3 days.
+  instead of "You're offline". To keep the project awake, a scheduled job in this
+  repository reads the database once a day, on GitHub's own machines.
 - **Editing:** a shared trip is read-only on every phone, so the copies can't drift apart.
   Stopping sharing deletes the trip on the server; the owner's phone keeps it as a normal trip.
 - **Deleting all data:** `delete_my_data` (security definer, for the caller only) deletes
@@ -534,7 +540,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2167 tests at v0.12.11, with golden images of the main screens and
+   the full test suite (2173 tests at v0.12.12, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.

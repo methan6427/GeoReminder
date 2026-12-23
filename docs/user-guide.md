@@ -631,7 +631,7 @@ restart.
    Someone who joins appears here by themselves within a few seconds while the screen is
    open. If the connection dropped, tap **Refresh participants** (top right).
 
-A trip can have up to **10 people**, you included.
+A trip can have up to **10 people**, you included. You can share up to **50 trips** at a time.
 
 **A shared trip can't be edited.** After sharing, the trip has no **Add task** and its tasks
 have no **Edit**, so everyone keeps the same tasks. Completing tasks still works for everyone
@@ -652,6 +652,7 @@ What can go wrong, and what the app says:
 |---|---|
 | "That code is wrong or has expired." | Check the code, or ask for a new one. Codes work for 10 minutes. |
 | "This trip is full. A shared trip has room for 10 people." | A shared trip holds at most 10 people. |
+| "Too many wrong codes. Wait at least 10 minutes, then try again." | Wait, then try again; the code you typed stays. It comes after 10 wrong codes in 10 minutes or 50 in a day. |
 | You're offline | Connect and try again. Nothing changed. |
 | "The sharing server is asleep" | Your phone is online, but the server isn't answering. Try again later (see [Troubleshooting](troubleshooting.md#sharing-says-the-sharing-server-is-asleep)). |
 | "The server is waking up" | Try again in a minute (see [Troubleshooting](troubleshooting.md#sharing-says-the-server-is-waking-up)). |
