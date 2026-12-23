@@ -12,6 +12,20 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.12.11: map notice and error log
+
+- **Map notice.** When map squares can't be downloaded, the map says so in English or
+  Arabic instead of showing grey squares. The squares already on the phone stay, the map
+  tries again every 20 seconds, and the notice goes away once squares load.
+- **Errors after a crash.** The newest 10 errors the app could not handle are kept on the
+  phone with personal details taken out. The next time it opens, the app asks once whether
+  to send them; Review and send opens Report a bug so you see everything first.
+- **Bug report files.** The server takes no new photos or videos once 800 MB are stored, so
+  the free storage can't fill up, and Report a bug then offers to send the report without
+  them.
+- **Under the hood.** Flutter 3.50.4 and newer packages, and every build step fixed to an
+  exact version.
+
 ### v0.12.10: settlements always avoided
 
 - **No switch.** Routes and distances always keep away from the settlements and the
@@ -419,7 +433,7 @@ Plans can change. Each item lists the version it is planned for.
 
 | Version | What |
 |---|---|
-| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.10 on real phones. The areas to avoid in the West Bank (the settlements, with a 500 m safety distance) are sent over the air since December 2026, without an app update. |
+| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.11 on real phones. The areas to avoid in the West Bank (the settlements, with a 500 m safety distance) are sent over the air since December 2026, without an app update. |
 | **v1.0** | **First full release.** The last 0.12 version, released again as 1.0 once it has been tested and confirmed ready for everyday use. |
 | **v1.1** | **iPhone.** The iPhone version already builds and is being tested on a real iPhone. |
 

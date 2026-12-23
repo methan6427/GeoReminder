@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.12.10**.
+is in a private repository; this page describes it as of **v0.12.11**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -456,6 +456,9 @@ same form as in `trips.json`. The app writes one trip per file and reads files w
   they are out of date; online, out-of-date squares are fetched again. Only the tile
   server's name is looked up to tell whether the phone is online. Trip Mode loads two
   rings of squares past the edges of its map.
+- Since v0.12.11, when squares fail to download, the map shows a notice in English or
+  Arabic, keeps the squares it has, retries every 20 seconds and clears the notice once a
+  square loads. The Map tab and place picker offline banners also clear once squares load.
 - Address search uses Nominatim, following its usage policy: it runs only when the user
   presses search, at most one request per second, with an identifying User-Agent, and
   repeated searches are answered from memory.
@@ -531,7 +534,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2111 tests at v0.12.10, with golden images of the main screens and
+   the full test suite (2167 tests at v0.12.11, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
@@ -553,6 +556,16 @@ read and delete only in their own folder; the bucket takes only photos and video
 50 MB; and the server refuses more than 5 files a report, 25 uploads or 5 reports a day.
 No user can read the reports table: only the developers' portal, on its server, reads it.
 Delete all my data removes the user's folder through the Storage API, then their reports.
+Since v0.12.11 the upload rule also refuses every new file once 800 MB are stored in the
+whole project, counted by a server function app users cannot call, so anonymous sign-ins
+can't fill the free 1 GB. A refused file shows a message that the server takes no more
+files right now, and the report can be sent without them.
+
+**Error log (v0.12.11).** Errors the app does not catch are written to `errors.json`: the
+newest 10, each with its kind, first line and a few lines of where it happened, after
+quoted text, numbers, ids and emails are removed. On the next start the app offers once to
+send them; Review and send opens Report a bug with the text filled in, and the file is
+emptied once the report is sent. Delete all my data deletes it.
 
 **Install count (v0.12.5).** After the welcome, the app makes a random install id and keeps
 it in `install.json`. When it opens, at most once a UTC day and after an update, it calls
