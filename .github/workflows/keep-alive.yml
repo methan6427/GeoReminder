@@ -1,0 +1,42 @@
+name: Keep alive
+
+# Supabase pauses a free project after 7 days without database use, and trip sharing stops
+# until someone restores it. This reads each project once a day, on GitHub's own machines, so
+# it does not depend on any computer of ours being on. A failed run sends the usual e-mail.
+on:
+  schedule:
+    - cron: '43 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: keep-alive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      # First, so a failed ping cannot let GitHub turn the schedule off after 60 quiet days.
+      - name: Keep the schedule enabled
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keep-alive.yml/enable"
+
+      - name: Read each database once
+        env:
+          LIVE_URL: ${{ secrets.LIVE_SUPABASE_URL }}
+          LIVE_KEY: ${{ secrets.LIVE_SUPABASE_KEY }}
+          SPARE_URL: ${{ secrets.SPARE_SUPABASE_URL }}
+          SPARE_KEY: ${{ secrets.SPARE_SUPABASE_KEY }}
+          STAGING_URL: ${{ secrets.STAGING_SUPABASE_URL }}
+          STAGING_KEY: ${{ secrets.STAGING_SUPABASE_KEY }}
+        run: bash scripts/keep-alive.sh
