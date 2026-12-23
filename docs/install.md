@@ -15,7 +15,7 @@ with the Play Store has it). The phone's geofencing, which the reminders rely on
 Google Play services.
 
 1. On your phone, open the [latest release](https://github.com/methan6427/GeoReminder/releases/latest).
-2. Under **Assets**, tap `georeminder-v<version>.apk` (for example `georeminder-v0.12.12.apk`).
+2. Under **Assets**, tap `georeminder-v<version>.apk` (for example `georeminder-v0.12.13.apk`).
 3. Open the downloaded file, from the browser's download message or from the **Files** app.
 4. Android asks whether to allow installs from this source the first time. Tap **Settings**,
    turn on **Allow from this source** for your browser or file manager, then go back.
@@ -78,9 +78,10 @@ if you really need an older version (this deletes your trips).
 ## Removing the app
 
 Hold the GeoReminder icon, tap **App info**, then **Uninstall**. This deletes all your trips,
-tasks and places from the phone. GeoReminder keeps no copy anywhere. If Android's own backup
-to your Google account is turned on, Android may restore the app's data when you install it
-again on the same account.
+tasks and places from the phone. GeoReminder keeps no copy anywhere, and from
+v0.12.13 Android's own backup leaves the app out, so installing it again starts empty. To keep
+your trips, make a backup in the app's Settings first. With v0.12.12 or older and Android's
+backup to your Google account turned on, Android may restore the app's data.
 
 ## iPhone
 
@@ -94,7 +95,7 @@ An iPhone download will be added here when it is ready. See the [roadmap](roadma
 Each release lists the file's SHA-256 checksum at the bottom of its notes. To check it on a
 computer:
 
-- Windows (PowerShell): `Get-FileHash georeminder-v0.12.12.apk -Algorithm SHA256`
-- macOS or Linux: `shasum -a 256 georeminder-v0.12.12.apk`
+- Windows (PowerShell): `Get-FileHash georeminder-v0.12.13.apk -Algorithm SHA256`
+- macOS or Linux: `shasum -a 256 georeminder-v0.12.13.apk`
 
 The result must match the checksum in the release notes.

@@ -130,10 +130,10 @@ by its own text-to-speech; nothing is sent anywhere.
   nothing is deleted. Exported trip files are not touched.
 - Or uninstall the app (see [Install](install.md#removing-the-app)): this deletes
   everything on the phone, but not what is on the sharing server.
-- If Android's own backup to your Google account is on, Android may keep a copy of the
-  app's files in your Google account and restore them when you install the app again. You
-  control that in the phone's **Settings > Google > Backup**. GeoReminder does not run any
-  backup of its own.
+- From v0.12.13 Android's own backup leaves out all the app's files, in your Google account
+  and when you move to a new phone. With an older version, Android may keep a copy in your
+  Google account if its backup is on; you control that in the phone's **Settings > Google >
+  Backup**.
 
 ## Sharing a trip
 
@@ -168,6 +168,11 @@ them, because that would reset the limit.
 **Stopping.** **Stop sharing** deletes the trip from the server and removes everyone from it.
 The trip stays on your phone, and on the others' phones as their own normal trip.
 
+**Old shared trips.** A shared trip that nobody on it opens for 180 days is deleted from the
+server in the same way. It stays on the phones that have it. Old data is cleaned up when some
+phone reports its daily install count, so it can stay a little longer. The server's nightly
+backups keep a deleted trip for up to 30 more days.
+
 **Where.** The sharing server runs on [Supabase](https://supabase.com) (a hosted Postgres
 database). Its privacy policy: <https://supabase.com/privacy>.
 
@@ -199,7 +204,8 @@ problem. Nothing is sent until you tap **Send**.
   server also takes no new files once 800 MB are stored in all, so the free storage it
   runs on is never used up; the report can still be sent without them.
 - **How long it is kept:** until the team has dealt with it and deletes it, with its
-  files. **Settings > Delete all my data** also deletes every report you sent and its
+  files. A report still there after 180 days is deleted the next time the team opens the list
+  of reports. **Settings > Delete all my data** also deletes every report you sent and its
   files.
 - Pick photos and videos with care: what is in them is sent as it is. Leave out anything
   you do not want the team to see.
@@ -218,6 +224,7 @@ it and which versions to keep working.
   sent, nothing is shown and it is sent next time. Development builds are never counted.
 - **Where it goes:** the GeoReminder server (Supabase). Only the GeoReminder team can read
   it; the app itself can only add or remove its own number.
+- **How long it is kept:** a phone that has not opened the app for 400 days is removed.
 - **Removing it:** **Settings > Delete all my data** removes this phone from the server. If
   you keep using the app after that, it is counted again under a new random number. From
   v0.12.6 there is no separate switch for the count; a phone that turned it off in v0.12.5
