@@ -12,6 +12,17 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.12.13: your data stays yours
+
+- **No Android backup.** Android no longer copies the app's files to your Google account or
+  to a new phone. To move to another phone, make a backup in the app's Settings and open
+  that file there.
+- **Old data is deleted.** A shared trip nobody opens for 180 days is deleted from the
+  server, a phone not seen for 400 days leaves the install count, and bug reports are
+  deleted 180 days after they were sent.
+- **Safer releases.** A release can only be built with the real signing key, on a machine of
+  its own. The main flow is also tested on an Android emulator.
+
 ### v0.12.12: limits on join codes and shared trips
 
 - **Join codes can't be guessed over and over.** After 10 wrong codes in 10 minutes, or 50
@@ -443,7 +454,7 @@ Plans can change. Each item lists the version it is planned for.
 
 | Version | What |
 |---|---|
-| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.12 on real phones. The areas to avoid in the West Bank (the settlements, with a 500 m safety distance) are sent over the air since December 2026, without an app update. |
+| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.13 on real phones. The areas to avoid in the West Bank (the settlements, with a 500 m safety distance) are sent over the air since December 2026, without an app update. |
 | **v1.0** | **First full release.** The last 0.12 version, released again as 1.0 once it has been tested and confirmed ready for everyday use. |
 | **v1.1** | **iPhone.** The iPhone version already builds and is being tested on a real iPhone. |
 

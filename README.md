@@ -66,7 +66,7 @@ From v0.10.5 on, the app can also update itself from **Settings > App updates**.
 
 ## Status
 
-GeoReminder is under active development. The current version (**v0.12.12**) works fully on one
+GeoReminder is under active development. The current version (**v0.12.13**) works fully on one
 phone (trips, tasks, map, reminders, Trip Mode) and shares a trip with other phones by a join
 code. On a shared trip, completions show on every phone live, and a task completed with no
 connection is sent when the phone is back online. Each done task shows who completed it.
@@ -106,7 +106,9 @@ app offers once to send a short error log, with personal details taken out, and 
 sent unless you send it.
 Wrong join codes and the number of trips one person can share are limited, and the app says so
 when a limit is reached.
-Next, v0.12.12 is tested on real phones; once it is confirmed ready it is released again as
+Android does not back up the app's files, and shared trips nobody opens for 180 days are
+deleted from the server.
+Next, v0.12.13 is tested on real phones; once it is confirmed ready it is released again as
 v1.0. See the [roadmap](docs/roadmap.md).
 
 Found a problem? [Open an issue](https://github.com/methan6427/GeoReminder/issues/new/choose)

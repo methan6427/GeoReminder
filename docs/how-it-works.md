@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.12.12**.
+is in a private repository; this page describes it as of **v0.12.13**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -539,12 +539,21 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2173 tests at v0.12.12, with golden images of the main screens and
+   the full test suite (2182 tests at v0.12.13, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
 3. A scheduled job in this repository copies each new release here, with the same notes,
    the APK and its SHA-256 checksum.
+
+Since v0.12.13 the job that signs the release runs on a machine of its own that no other job
+uses, and a release build without the signing key stops. The main flow (welcome, new trip,
+place, task, Trip Mode, task done) also has a test that runs the real app on an Android
+emulator; it is run by hand before a release.
+
+**Old data (v0.12.13).** The server notes when a shared trip was last opened, at most once a
+day. When a phone registers its install, the server also deletes shared trips not opened for
+180 days, installs not seen for 400 days and notes of wrong codes older than a day.
 
 **Google Play build (v0.12.3).** One build switch (`--dart-define=PLAY_STORE=true`) makes
 the Google Play version from the same code. It leaves out the built-in updater, the
@@ -577,7 +586,8 @@ it in `install.json`. When it opens, at most once a UTC day and after an update,
 the server function `register_install` with the id, the app version, the phone description
 and the channel (GitHub, Google Play or iPhone), with no sign-in. The function adds the id
 the first time and otherwise moves its last-seen time on, counting each new day once; new
-ids are capped at 1000 an hour for the whole project, since the public key is in every APK.
+ids are capped at 100 an hour and 500 a day for the whole project, since the public key is
+in every APK.
 No client can read the table: only the developers' portal, on its server, reads it. Delete
 all my data calls `forget_install` with the id. From v0.12.6 there is no Settings switch;
 the saved setting is kept, so a phone that turned the count off in v0.12.5 stays off. Debug
