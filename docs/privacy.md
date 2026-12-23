@@ -160,6 +160,11 @@ uploaded when the connection is back.
 anyone who is not on the trip, and live updates are sent only to people on the trip. A code works for 10 minutes, and a trip holds at most 10
 people.
 
+**Wrong join codes.** To stop codes from being guessed, the server notes each wrong code
+entered: the anonymous user id and the time, never the code itself. Notes more than a day old
+are deleted the next time anyone enters a wrong code. **Delete all my data** does not remove
+them, because that would reset the limit.
+
 **Stopping.** **Stop sharing** deletes the trip from the server and removes everyone from it.
 The trip stays on your phone, and on the others' phones as their own normal trip.
 

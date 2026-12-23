@@ -235,7 +235,7 @@ rest of the app works offline.
 
 Your phone is online, but the sharing server's address does not answer. The server is on a
 free plan that is paused after a week without use, and a scheduled job reads from it every
-few days to keep it awake. If you see "The sharing server is asleep", your trips are safe on
+day to keep it awake. If you see "The sharing server is asleep", your trips are safe on
 the phone; try again later. If it lasts more than a day, [open an issue](https://github.com/methan6427/GeoReminder/issues/new/choose).
 Before v0.10.8 the app said "You're offline" in this case.
 
@@ -251,6 +251,15 @@ again. If it keeps failing for more than a few minutes, [open an issue](https://
   **New code** and send it again.
 - Check the six letters and digits.
 - "This trip is full.": a shared trip holds at most 10 people.
+- "Too many wrong codes.": after 10 wrong codes in 10 minutes, or 50 in a day, no code works
+  for a while, even a right one. Wait at least 10 minutes, then try again. After 50 in a day
+  the wait can be up to a day. Codes last 10 minutes, so you may need a new one.
+
+## I can't share another trip
+
+"You're sharing too much already.": one person can share up to 50 trips at a time, with 10 MB
+of tasks in all. Open a shared trip you no longer need, tap the share button and choose
+**Stop sharing**, then try again. The trip stays on your phone.
 
 ## A task I completed doesn't show on the other phone
 

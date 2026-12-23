@@ -12,6 +12,16 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.12.12: limits on join codes and shared trips
+
+- **Join codes can't be guessed over and over.** After 10 wrong codes in 10 minutes, or 50
+  in a day, the server refuses every code from that person for a while, even a right one.
+  Other people are not affected. The app says to wait at least 10 minutes and keeps the code
+  you typed.
+- **A limit on shared trips.** One person can share up to 50 trips at a time, with 10 MB of
+  tasks in all, so the free server can't fill up. Past that, the app says to stop sharing a
+  trip you no longer need. Trips on your phone are not limited.
+
 ### v0.12.11: map notice and error log
 
 - **Map notice.** When map squares can't be downloaded, the map says so in English or
@@ -433,7 +443,7 @@ Plans can change. Each item lists the version it is planned for.
 
 | Version | What |
 |---|---|
-| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.11 on real phones. The areas to avoid in the West Bank (the settlements, with a 500 m safety distance) are sent over the air since December 2026, without an app update. |
+| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.12 on real phones. The areas to avoid in the West Bank (the settlements, with a 500 m safety distance) are sent over the air since December 2026, without an app update. |
 | **v1.0** | **First full release.** The last 0.12 version, released again as 1.0 once it has been tested and confirmed ready for everyday use. |
 | **v1.1** | **iPhone.** The iPhone version already builds and is being tested on a real iPhone. |
 
