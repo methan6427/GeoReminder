@@ -190,7 +190,9 @@ problem. Nothing is sent until you tap **Send**.
   once whether to send them. **Review and send** opens Report a bug with the errors shown
   above your text; you can remove them, and they are sent as part of the report text only
   when you tap **Send**.
-- **Limits:** a phone can send at most 5 reports and 25 files a day.
+- **Limits:** a phone can send at most 5 reports and 25 files a day. From v0.12.11 the
+  server also takes no new files once 800 MB are stored in all, so the free storage it
+  runs on is never used up; the report can still be sent without them.
 - **How long it is kept:** until the team has dealt with it and deletes it, with its
   files. **Settings > Delete all my data** also deletes every report you sent and its
   files.
