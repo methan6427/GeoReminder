@@ -30,6 +30,8 @@
   uploads nothing and asks for no storage permission.
 - There are no ads, no tracking and no automatic crash reporting. A bug report is sent
   only when you write one in **Settings > Report a bug** and tap **Send** (from v0.12.4).
+  From v0.12.11, errors the app runs into are kept on the phone, and the next time it opens
+  it offers to send them as a bug report. Nothing is sent unless you send it.
 - From v0.12.5 the app counts how many phones have it: a random number, the app version and
   the phone model, with no account and nothing about you or your trips. **Settings > Delete
   all my data** removes it from the server.
@@ -47,6 +49,7 @@ Everything is kept in the app's private storage on the phone. Other apps can't r
 | Your nickname and the anonymous sign-in, once you share or join a trip | the app's private settings |
 | Your light/dark choice, your language choice, the Trip Mode voice you picked and its language, by car or on foot, whether the app checks for updates when it opens, and whether the first-launch setup was already offered | `settings.json` |
 | Roads from OpenStreetMap around your trips, for routes and the suggested order. They hold only public map data, nothing about you or your trips | the app's `roads` folder, compressed, under 50 MB; older roads are removed first |
+| The newest 10 errors the app could not handle (from v0.12.11): what kind of error, its first line and a few lines of where in the app it happened, with quoted text, numbers, ids and emails taken out, so no places, trips or names are kept | `errors.json`; emptied once the errors are sent |
 | A downloaded update (Android), only until Android has installed it | the app's `updates` folder; deleted after the install, and the next time the app opens |
 
 Only that one last position is kept, and it is replaced each time. There is no history of
@@ -122,7 +125,8 @@ by its own text-to-speech; nothing is sent anywhere.
   nickname. Then it deletes everything the app keeps on the phone (trips, tasks, frequent
   places, reminders, notifications, map squares, settings, saved files and backups) and
   stops all reminders. From v0.12.4 it also deletes the bug reports you sent, with their
-  photos and videos, and from v0.12.5 it removes this phone from the install count. Offline,
+  photos and videos, from v0.12.5 it removes this phone from the install count, and from
+  v0.12.11 it deletes the saved errors. Offline,
   nothing is deleted. Exported trip files are not touched.
 - Or uninstall the app (see [Install](install.md#removing-the-app)): this deletes
   everything on the phone, but not what is on the sharing server.
@@ -182,6 +186,10 @@ problem. Nothing is sent until you tap **Send**.
   for each user.
 - **Who can read it:** only the GeoReminder team. No other user can read a report, and
   the person who sent it can't read it back either.
+- **Errors (from v0.12.11):** if the app ran into errors, the next time it opens it asks
+  once whether to send them. **Review and send** opens Report a bug with the errors shown
+  above your text; you can remove them, and they are sent as part of the report text only
+  when you tap **Send**.
 - **Limits:** a phone can send at most 5 reports and 25 files a day.
 - **How long it is kept:** until the team has dealt with it and deletes it, with its
   files. **Settings > Delete all my data** also deletes every report you sent and its
