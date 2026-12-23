@@ -491,8 +491,7 @@ migrations with automated SQL tests in the backend repository.
   joining answers `TOO_MANY_TRIES`, even for a right code. Each wrong try is stored with the
   user id and the time, never the code, in a table app users can't read. Sharing answers
   `TOO_MANY_TRIPS` at 50 shared trips or more than 10 MB of tasks. The app has its own
-  message for both since v0.12.12. The limits follow the anonymous user, so a new anonymous
-  sign-in starts from zero.
+  message for both since v0.12.12.
 - **Checks on the server:** sharing refuses a trip with a dependency cycle or a task that
   waits for a missing one, and limits the size of what one call can store. `complete_task`
   enforces the waiting rule and answers `BLOCKED` for a locked task. Only the owner can make
