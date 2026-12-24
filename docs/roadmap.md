@@ -12,6 +12,18 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.12.14: checked updates
+
+- **Safer updates.** The app checks that a downloaded update is exactly the released file, not
+  only that it has the right size. A wrong one is deleted and never installed.
+- **Your road map stays.** When a newer map of your area can't be downloaded, the app keeps
+  the one it has and tries again the next time.
+- **Failed reminders are noted.** When a reminder could not be shown while the app was closed,
+  the app keeps a short note of the error, without names of trips or places, and offers to
+  send it the next time you open it. Nothing is sent unless you say so.
+- **Safer sharing.** A join code can't be worked out from earlier ones. Codes look the same
+  and still work for 10 minutes.
+
 ### v0.12.13: your data stays yours
 
 - **No Android backup.** Android no longer copies the app's files to your Google account or
@@ -454,7 +466,7 @@ Plans can change. Each item lists the version it is planned for.
 
 | Version | What |
 |---|---|
-| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.13 on real phones. The areas to avoid in the West Bank (the settlements, with a 500 m safety distance) are sent over the air since December 2026, without an app update. |
+| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.14 on real phones. The areas to avoid in the West Bank (the settlements, with a 500 m safety distance) are sent over the air since December 2026, without an app update. |
 | **v1.0** | **First full release.** The last 0.12 version, released again as 1.0 once it has been tested and confirmed ready for everyday use. |
 | **v1.1** | **iPhone.** The iPhone version already builds and is being tested on a real iPhone. |
 
