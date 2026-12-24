@@ -21,11 +21,12 @@
   included, and no history of it is kept. Roads are downloaded as map squares of one
   degree (about 100 km) from this public repository on GitHub, so GitHub learns at most
   which large squares you need, not where you are in them.
-- Otherwise the app goes on the internet for four things only: map pictures and address
-  searches from OpenStreetMap (and, from v0.12.9, places suggested while you type from
-  Photon by komoot, on OpenStreetMap data), the road map squares (OpenStreetMap data) from this
-  repository on GitHub, and on Android the update check, which asks GitHub for the latest
-  version number.
+- The app also goes on the internet for map pictures and address searches from OpenStreetMap
+  (and, from v0.12.9, places suggested while you type from Photon by komoot, on OpenStreetMap
+  data), the road map squares (OpenStreetMap data) from this repository on GitHub, on Android
+  the update check and the updates you download from GitHub, a bug report when you send one,
+  and a daily count of installs. [What goes over the internet](#what-goes-over-the-internet)
+  lists every case, where it goes and what is sent.
 - A trip you export is saved where you choose with the phone's Save picker. The app
   uploads nothing and asks for no storage permission.
 - There are no ads, no tracking and no automatic crash reporting. A bug report is sent
