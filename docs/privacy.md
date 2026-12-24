@@ -50,7 +50,7 @@ Everything is kept in the app's private storage on the phone. Other apps can't r
 | Your nickname and the anonymous sign-in, once you share or join a trip | the app's private settings |
 | Your light/dark choice, your language choice, the Trip Mode voice you picked and its language, by car or on foot, whether the app checks for updates when it opens, and whether the first-launch setup was already offered | `settings.json` |
 | Roads from OpenStreetMap around your trips, for routes and the suggested order. They hold only public map data, nothing about you or your trips | the app's `roads` folder, compressed, under 50 MB; older roads are removed first |
-| The newest 10 errors the app could not handle (from v0.12.11): what kind of error, its first line and a few lines of where in the app it happened, with quoted text, numbers, ids and emails taken out, so no places, trips or names are kept | `errors.json`; emptied once the errors are sent |
+| The newest 10 errors the app could not handle (from v0.12.11), a reminder that failed while the app was closed included (from v0.12.14): what kind of error, its first line and a few lines of where in the app it happened, with quoted text, numbers, ids and emails taken out, so no places, trips or names are kept | `errors.json`; emptied once the errors are sent |
 | A downloaded update (Android), only until Android has installed it | the app's `updates` folder; deleted after the install, and the next time the app opens |
 
 Only that one last position is kept, and it is replaced each time. There is no history of

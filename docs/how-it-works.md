@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.12.13**.
+is in a private repository; this page describes it as of **v0.12.14**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -225,7 +225,9 @@ Downloads follow the mobile data rule in Settings (Wi-Fi only, or mobile data to
 **Square store.** The squares are kept in the app's support folder, each file checked
 against its checksum and replaced in one move, so a route reading the old file is not
 disturbed. `squares.json` is fetched again every 30 days; a square that changed or is
-damaged is downloaded again, and the old one is used until then. Above 300 MB the squares
+damaged is downloaded again, and the old one is used until then. Since v0.12.14 a changed
+square stays even when its replacement can't be downloaded, and the app tries again the next
+time it checks its squares. Above 300 MB the squares
 used least recently are deleted, never those around the user or those of a planned task's
 place. Once squares are in use, the old road tiles and road packs of earlier versions are
 deleted, and nothing else.
@@ -486,7 +488,8 @@ migrations with automated SQL tests in the backend repository.
   functions to share a trip, make a new code, join, read the trip and its participants,
   complete a task (`complete_task`) and stop sharing.
 - **Codes:** 6 characters, valid **10 minutes**, one active code per trip. At most **10
-  people** per trip.
+  people** per trip. Since 24 December 2026 the codes come from the server's secure random
+  source, so one can't be worked out from earlier ones.
 - **Limits per user (December 2026):** after 10 wrong codes in 10 minutes, or 50 in 24 hours,
   joining answers `TOO_MANY_TRIES`, even for a right code. Each wrong try is stored with the
   user id and the time, never the code, in a table app users can't read. Sharing answers
@@ -539,7 +542,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2182 tests at v0.12.13, with golden images of the main screens and
+   the full test suite (2190 tests at v0.12.14, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
@@ -566,8 +569,9 @@ uploads each photo or video to a private Supabase Storage bucket as
 `<user id>/<report id>-<n>.<ext>`, then calls one server function that stores the report
 with the paths of its files. The app makes the report id, so a retry after a lost answer
 replaces the same files and stores the report once. Storage rules let each user write,
-read and delete only in their own folder; the bucket takes only photos and videos up to
-50 MB; and the server refuses more than 5 files a report, 25 uploads or 5 reports a day.
+read and delete only in their own folder; the bucket takes only photos and videos of the
+types the app sends, up to 50 MB; and the server refuses more than 5 files a report, 25
+uploads or 5 reports a day.
 No user can read the reports table: only the developers' portal, on its server, reads it.
 Delete all my data removes the user's folder through the Storage API, then their reports.
 Since v0.12.11 the upload rule also refuses every new file once 800 MB are stored in the
@@ -579,7 +583,8 @@ files right now, and the report can be sent without them.
 newest 10, each with its kind, first line and a few lines of where it happened, after
 quoted text, numbers, ids and emails are removed. On the next start the app offers once to
 send them; Review and send opens Report a bug with the text filled in, and the file is
-emptied once the report is sent. Delete all my data deletes it.
+emptied once the report is sent. Delete all my data deletes it. Since v0.12.14 it also holds
+a reminder that failed while the app was closed.
 
 **Install count (v0.12.5).** After the welcome, the app makes a random install id and keeps
 it in `install.json`. When it opens, at most once a UTC day and after an update, it calls
@@ -606,7 +611,8 @@ Android's download service, so it goes on, and resumes after a dropped connectio
 app is in the background or closed. The app keeps the download's id and, when it opens
 again, follows the same download instead of starting a new one. Android's own download
 notification is turned off; when the download ends with the app away, a small receiver posts
-the app's own "downloaded, tap to install" notification. Once the size matches, the app hands
+the app's own "downloaded, tap to install" notification. Once the size matches and,
+since v0.12.14, the file's SHA-256 is the one GitHub lists for the release, the app hands
 the APK to Android's `PackageInstaller`, only while the app is on screen, because Android
 does not let an app in the background open the confirm screen. Android asks the user to
 confirm and checks that the new APK is signed with the same key. When the new version
