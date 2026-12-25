@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.13.2**.
+is in a private repository; this page describes it as of **v0.13.3**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -218,7 +218,9 @@ downloads only the bytes of the squares it needs.
   whole);
 - for a route or a trip's distances: every road near each place, and the main roads along
   the way between places far apart (within a fifth of each leg's length of its straight
-  line). A route that would need too many main-road files counts as too large and its
+  line). Since v0.13.3, when there is no route that way, the main roads up to 120 km to each
+  side are tried too, because the open way over a border is often far from the straight line.
+  A route that would need too many main-road files counts as too large and its
   distances stay straight-line;
 - for a task far away, the squares of its area once the user agrees (asked once per area),
   kept while a task there is still to do.
@@ -272,6 +274,10 @@ v0.11.6 brought the engine; since December 2026 the areas are sent over the air:
   ([`avoid-settlements.rq`](../scripts/avoid-settlements.rq)), builds `avoid.json` with
   [`build_avoid_areas.py`](../scripts/build_avoid_areas.py), and puts it on the release
   `roads`. Phones look for a new file every 12 hours.
+- **Small streets round a settlement.** On a long trip only the main roads are used between
+  the two ends. Since v0.13.3 every road is used around the places where the usual route
+  would pass a settlement, because the way round is often a village street. Nothing more is
+  downloaded for this.
 - **The cost.** Some trips get longer, and a few have no route at all at 500 m (for
   example Jericho to Ramallah); the note then says so instead of routing through.
 
@@ -284,6 +290,11 @@ by car and two-way on foot.
 travel mode may use, within 250 m, adding a node where it meets the road between two
 nodes. A road distance includes the short legs from the point to its road and back, so it
 is never shorter than the straight line.
+
+Since v0.13.3 a place or a start further from a road than that, up to 50 km, still gets a
+route: by road to the nearest one that leads there, and on in a straight line. The straight
+part is drawn dashed, has its own step in the directions, and the note gives its length:
+"248 km by road, then 1 km with no road".
 
 **Searches.**
 
@@ -306,11 +317,12 @@ once the user is 10 m past the current one. A turn already said is not said agai
 same task, even after a new route.
 
 **Following the user.** While the user is on the route, the line starts at their nearest
-point on it and its length only goes down. More than 50 m off the route, a new route is
-searched from where they are, at most every 10 s. By car the search knows the way the user
-is going: the first road piece pointing more than 120° away from it costs 1000 m extra in
-A*, so the new route goes on ahead unless turning round saves more than 1 km. The extra
-cost never counts in the length shown. On foot turning round costs nothing.
+point on it and its length only goes down. More than 50 m off the route (500 m on a part
+with no road), a new route is searched from where they are, at most every 10 s. By car the
+search knows the way the user is going: the first road piece pointing more than 120° away
+from it costs 1000 m extra in A*, so the new route goes on ahead unless turning round saves
+more than 1 km. The extra cost never counts in the length shown. On foot turning round costs
+nothing.
 
 **Status.** Every result says whether it is by road, or why not: offline with no saved
 roads, area too large, download failed, no road data, no route between the points, or only
@@ -545,7 +557,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2436 tests at v0.13.2, with golden images of the main screens and
+   the full test suite (2452 tests at v0.13.3, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
