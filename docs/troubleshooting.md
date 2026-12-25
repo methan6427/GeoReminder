@@ -247,6 +247,10 @@ Before v0.13.0 the app said "The sharing server is asleep" or "The server is wak
 - "Too many wrong codes.": after 10 wrong codes in 10 minutes, or 50 in a day, no code works
   for a while, even a right one. Wait at least 10 minutes, then try again. After 50 in a day
   the wait can be up to a day. Codes last 10 minutes, so you may need a new one.
+- The camera does not read the QR code: hold the phone so the whole code is inside the corners,
+  turn up the brightness of the other phone, or type the six characters under **Trip code**.
+- Scanning with the phone's own camera app opens a web page with the code. Copy it there, then
+  tap **Join** and **Paste code** in GeoReminder.
 
 ## I can't share another trip
 
