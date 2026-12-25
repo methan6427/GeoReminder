@@ -15,7 +15,7 @@ Palestinian neighbourhoods, and a safety distance there would close them off.
 
 A checkpoint is not a settlement. The main roads through the checkpoints in
 OPEN_CHECKPOINTS stay usable although a settlement's safety distance reaches them: the
-zone is cut open along those roads, up to OPEN_METRES from the checkpoint. The settlement
+zone is cut open along those roads, up to the distance given there. The settlement
 itself, and CLOSED_METRES around it, is never opened.
 
 usage: python build_avoid_areas.py <region.osm.pbf> <wikidata.json> <out dir> [--buffer 500]
@@ -45,12 +45,12 @@ KEEP_METRES = 300
 ZONE_SIMPLIFY_METRES = 20
 MAX_AREA_KM2 = 8.0
 SIMPLIFY_METRES = 10
-# Checkpoints on main roads Palestinians use that a safety distance reaches (lat, lng).
+# Checkpoints on main roads Palestinians use that a safety distance reaches: lat, lng, and
+# how far along those roads the zone is cut open (as far as the settlements beside it reach).
 OPEN_CHECKPOINTS = {
-    "Za'atara": (32.1161, 35.2564),
-    'Huwwara': (32.1780, 35.2734),
+    "Za'atara": (32.1161, 35.2564, 3000),
+    'Huwwara': (32.1780, 35.2734, 1500),
 }
-OPEN_METRES = 1500
 OPEN_NEAR_METRES = 150
 OPEN_HALF_WIDTH_METRES = 45
 CLOSED_METRES = 100
@@ -120,8 +120,8 @@ class Reader(osmium.SimpleHandler):
         if len(pts) < 2:
             return
         line = LineString(pts)
-        for name, (lat, lng) in OPEN_CHECKPOINTS.items():
-            if line.distance(Point(to_metres(lng, lat))) <= OPEN_METRES:
+        for name, (lat, lng, open_metres) in OPEN_CHECKPOINTS.items():
+            if line.distance(Point(to_metres(lng, lat))) <= open_metres:
                 self.main_roads.append({
                     'checkpoint': name, 'line': line,
                     'road': w.tags.get('ref') or w.tags.get('name:en') or f'w{w.id}'})
@@ -173,9 +173,9 @@ def rings(shape, simplify_metres):
 def open_roads(main_roads, report):
     """The strips along the main roads through OPEN_CHECKPOINTS, on a flat map."""
     strips = []
-    for name, (lat, lng) in OPEN_CHECKPOINTS.items():
+    for name, (lat, lng, open_metres) in OPEN_CHECKPOINTS.items():
         at = Point(to_metres(lng, lat))
-        reach = at.buffer(OPEN_METRES)
+        reach = at.buffer(open_metres)
         roads = [r for r in main_roads if r['checkpoint'] == name]
         # Only the roads that join up with the one at the checkpoint, a metre of slack.
         clipped = shapely.union_all([r['line'].intersection(reach).buffer(1) for r in roads])
