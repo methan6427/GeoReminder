@@ -15,13 +15,13 @@ with the Play Store has it). The phone's geofencing, which the reminders rely on
 Google Play services.
 
 1. On your phone, open the [latest release](https://github.com/methan6427/GeoReminder/releases/latest).
-2. Under **Assets**, tap `georeminder-v<version>.apk` (for example `georeminder-v0.12.14.apk`).
+2. Under **Assets**, tap `georeminder-v<version>.apk` (for example `georeminder-v0.13.0.apk`).
 3. Open the downloaded file, from the browser's download message or from the **Files** app.
 4. Android asks whether to allow installs from this source the first time. Tap **Settings**,
    turn on **Allow from this source** for your browser or file manager, then go back.
 5. Tap **Install**. If Google Play Protect asks about an unknown app, choose
    **Install anyway**. The app is not on the Play Store yet, so Play Protect does not know it.
-6. Open **GeoReminder**. To get reminders, go to **Settings > Reminder setup** and follow the
+6. Open **GeoReminder**. To get reminders, go to **Settings > Reminders and voice > Reminder setup** and follow the
    steps (see the [user guide](user-guide.md#setting-up-reminders)).
 
 After installing you can turn **Allow from this source** off again.
@@ -49,7 +49,7 @@ After that, updates need no uninstall.
 
 1. When the app opens and a newer version exists, it says so at the bottom of the screen.
    Tap **Update**, or open **Settings > App updates** at any time.
-2. The screen shows the installed version, the new one and its "What's new" notes. Tap
+2. The screen shows the installed version, the new one and its notes. Tap
    **Download and install**.
 3. The first time, Android asks you to allow GeoReminder to install apps. The app explains
    this and opens the switch: turn on **Allow from this source**, go back, and tap
@@ -95,8 +95,8 @@ An iPhone download will be added here when it is ready. See the [roadmap](roadma
 Each release lists the file's SHA-256 checksum at the bottom of its notes. To check it on a
 computer:
 
-- Windows (PowerShell): `Get-FileHash georeminder-v0.12.14.apk -Algorithm SHA256`
-- macOS or Linux: `shasum -a 256 georeminder-v0.12.14.apk`
+- Windows (PowerShell): `Get-FileHash georeminder-v0.13.0.apk -Algorithm SHA256`
+- macOS or Linux: `shasum -a 256 georeminder-v0.13.0.apk`
 
 The result must match the checksum in the release notes. From v0.12.14 the app makes this
 check itself for updates it downloads.

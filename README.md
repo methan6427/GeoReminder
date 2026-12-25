@@ -66,11 +66,12 @@ From v0.10.5 on, the app can also update itself from **Settings > App updates**.
 
 ## Status
 
-GeoReminder is under active development. The current version (**v0.12.14**) works fully on one
+GeoReminder is under active development. The current version (**v0.13.0**) works fully on one
 phone (trips, tasks, map, reminders, Trip Mode) and shares a trip with other phones by a join
 code. On a shared trip, completions show on every phone live, and a task completed with no
 connection is sent when the phone is back online. Each done task shows who completed it.
 The app offers its permission setup on the first launch and has a light and a dark mode.
+Since v0.13.0 it has a new design, built around the circle in which each task reminds you.
 The map shows where you are, with the direction you are facing, and every active trip at
 once, each in its own colour. The whole app is available in Arabic, right to left, and Trip Mode speaks
 Arabic too, with a male and a female voice in each language. Trips can repeat daily, weekly or monthly, the
@@ -98,7 +99,7 @@ The first run opens on a short welcome. Settings has the terms of use, the priva
 About page and **Delete all my data**, which removes everything from the phone and the
 sharing server. The app works with TalkBack and with large text.
 Roundabouts are said as the exit to take. A build for Google Play comes from the same code.
-**Settings > Report a bug** sends a problem, with photos or videos, to the team. The app
+**Settings > About and help > Report a bug** sends a problem, with photos or videos, to the team. The app
 counts how many phones have it, with no account and nothing about you or your trips; Delete
 all my data removes the count.
 When map squares can't load, the map says so and tries again by itself. After a crash, the
@@ -108,7 +109,7 @@ Wrong join codes and the number of trips one person can share are limited, and t
 when a limit is reached.
 Android does not back up the app's files, and shared trips nobody opens for 180 days are
 deleted from the server.
-Next, v0.12.14 is tested on real phones; once it is confirmed ready it is released again as
+Next, v0.13.0 is tested on real phones; once it is confirmed ready it is released again as
 v1.0. See the [roadmap](docs/roadmap.md).
 
 Found a problem? [Open an issue](https://github.com/methan6427/GeoReminder/issues/new/choose)

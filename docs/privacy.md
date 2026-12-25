@@ -30,7 +30,7 @@
 - A trip you export is saved where you choose with the phone's Save picker. The app
   uploads nothing and asks for no storage permission.
 - There are no ads, no tracking and no automatic crash reporting. A bug report is sent
-  only when you write one in **Settings > Report a bug** and tap **Send** (from v0.12.4).
+  only when you write one in **Settings > About and help > Report a bug** and tap **Send** (from v0.12.4).
   From v0.12.11, errors the app runs into are kept on the phone, and the next time it opens
   it offers to send them as a bug report. Nothing is sent unless you send it.
 - From v0.12.5 the app counts how many phones have it: a random number, the app version and
@@ -65,11 +65,11 @@ while it is on screen, to draw the blue dot and its cone; neither is saved.
 | A map is on screen | `tile.openstreetmap.org` | Requests for the map squares in view (which part of the map, at which zoom). Like any website, the server sees your IP address. |
 | You press search in the place picker | `nominatim.openstreetmap.org` | The text you searched for, and a box of about 100 km across, centred on the pin, so nearby results come first. |
 | You type three letters or more in the place picker and pause (from v0.12.9) | `photon.komoot.io` (komoot) | The words typed, the language (English or as mapped) and the position of the pin, so nearby places come first. At most one request a second; words asked before are answered from the phone. Like any website, komoot sees your IP address. |
-| The app knows where you are and the map squares around you are not on the phone yet; a route or a trip needs squares that are not on the phone; or every 30 days | `github.com` (GitHub's download servers), the prerelease `roads` of this public repository | First the list of squares (`squares.json`) and the list of areas to avoid, then, for each square needed, a request for its byte range in one of the large road files. Which byte ranges are asked for tells which one-degree squares (about 100 km) are downloaded. Nothing else about you, your trips or where the route is; like any website, GitHub sees your IP address. Downloads happen only on Wi-Fi when **Download maps on mobile data** is off. |
+| The app knows where you are and the map squares around you are not on the phone yet; a route or a trip needs squares that are not on the phone; or every 30 days | `github.com` (GitHub's download servers), the prerelease `roads` of this public repository | First the list of squares (`squares.json`) and the list of areas to avoid, then, for each square needed, a request for its byte range in one of the large road files. Which byte ranges are asked for tells which one-degree squares (about 100 km) are downloaded. Nothing else about you, your trips or where the route is; like any website, GitHub sees your IP address. Downloads happen only on Wi-Fi when **Download on mobile data** is off. |
 | You share or join a trip | the GeoReminder sharing server (Supabase) | See [Sharing a trip](#sharing-a-trip). |
 | The sharing server can't be found | your phone's DNS server | A lookup of the name `supabase.co`, to tell whether the phone is offline or the sharing server is asleep. Nothing about you or your trips is sent. |
 | The app opens (Android, unless **Check for updates when the app opens** is off), or you tap **Check again** in **Settings > App updates** | `api.github.com` | A request for the latest release of this public repository. No account, token or anything about you or your trips is sent; like any website, GitHub sees your IP address. |
-| You tap **Send** in **Settings > Report a bug** (from v0.12.4) | the GeoReminder server (Supabase) | See [Reporting a bug](#reporting-a-bug). |
+| You tap **Send** in **Settings > About and help > Report a bug** (from v0.12.4) | the GeoReminder server (Supabase) | See [Reporting a bug](#reporting-a-bug). |
 | The app opens, at most once a day and after an update (from v0.12.5) | the GeoReminder server (Supabase) | See [Counting installs](#counting-installs). |
 | You tap **Download and install** | `github.com` (GitHub's download servers) | A request for the release's APK file, the same download as from the Releases page. |
 
@@ -185,7 +185,7 @@ phone number.
 
 ## Reporting a bug
 
-From v0.12.4, **Settings > Report a bug** lets you tell the GeoReminder team about a
+From v0.12.4, **Settings > About and help > Report a bug** lets you tell the GeoReminder team about a
 problem. Nothing is sent until you tap **Send**.
 
 - **What is sent:** the text you write (up to 4000 characters), the photos and videos you

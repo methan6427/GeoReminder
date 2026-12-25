@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.12.9.
+[Back to the README](../README.md) · This guide describes version 0.13.0.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The first run](#the-first-run)
@@ -51,13 +51,13 @@ registry early, the reminder says what to finish first.
 
 ## The first run
 
-The app starts on the GeoReminder logo. The first time, a welcome page follows, **Welcome
-to GeoReminder**, with what the app does in four lines:
+The app starts on the GeoReminder logo. The first time, a welcome page follows, **Reminders
+that go off where you need them**, with what the app does in four lines:
 
-- Plan a trip as a list of places and the tasks to do at each.
-- Get a reminder when you arrive, in the right order.
-- See the road route to the next task, also offline.
-- Your trips stay on your phone unless you share one.
+- Plan a trip: places, and what to do at each.
+- Draw a circle around each place. Step inside and your phone reminds you.
+- Follow the road to the next task, also offline.
+- Trips stay on your phone unless you share one.
 
 It links the terms of use and the privacy notice; using the app means agreeing to the
 terms. **Get started** goes on to the [reminder setup](#setting-up-reminders), or straight
@@ -73,10 +73,10 @@ The bar at the bottom has four tabs:
 
 | Tab | What it shows |
 |---|---|
-| **Trips** | Your trips, in three tabs: Active, Upcoming and History. The button at the top joins a shared trip. |
+| **Trips** | Your trips, in three tabs: Active, Upcoming and History. **Join** at the top joins a shared trip. |
 | **Map** | Every active trip's tasks as pins on a map, each trip in its own colour. |
 | **Calendar** | A month with your trips on their days, repeats included. |
-| **Settings** | Four cards: Trips (Frequent places, Import a trip, Travel, Maps around you, Download maps on mobile data), Reminders and voice (Reminder setup, Speak reminders, Only in the car, Trip Mode voice), Display (Theme, Language) and About (About GeoReminder, Terms of use, Privacy, App updates, Report a bug, Delete all my data). Every choice is kept after closing the app. |
+| **Settings** | A short list: Frequent places, Import a trip, **Travel and maps** (by car or on foot, map downloads), **Reminders and voice** (Reminder setup, Speak reminders, Trip Mode voice, the car), **Theme and language**, App updates, **About and help** (About GeoReminder, Terms of use, Privacy, Report a bug) and Delete all my data. The ones in bold open a page of their own. Every choice is kept after closing the app. |
 
 **App updates** (Android). When the app opens it asks once whether a newer version exists
 and, if so, says so at the bottom of the screen with an **Update** button. **Settings > App
@@ -87,12 +87,12 @@ is ready to install and when the update is done. Your trips and settings are kep
 hand. Full steps: [Install > Updating](install.md#updating).
 
 **Light or dark.** The app follows your phone's light or dark theme. To keep it in one look,
-open **Settings > Theme** and pick **Light** or **Dark**; **Auto** goes back to the
-phone's setting. The chosen one is filled and ticked. The choice is kept after closing the app.
+open **Settings > Theme and language** and pick **Light** or **Dark**; **Same as phone** goes
+back to the phone's setting. The choice is kept after closing the app.
 
 **Arabic or English.** The app follows your phone's language: Arabic on an Arabic phone,
-otherwise English. To choose yourself, open **Settings > Language** and pick **English** or
-**العربية**; **Auto** goes back to the phone's language. The app switches at once and keeps
+otherwise English. To choose yourself, open **Settings > Theme and language** and pick
+**English** or **العربية**; **Same as phone** goes back to the phone's language. The app switches at once and keeps
 the choice. In Arabic every screen, reminder and message is in Arabic and the app is laid
 out right to left. Numbers, distances and dates keep Western digits ("150 م", "1.2 كم").
 Names you type (trips, tasks, places) are shown as you typed them.
@@ -141,8 +141,9 @@ again; it finishes like any other trip.
 | **Upcoming** | Trips planned for a later day. |
 | **History** | Finished trips, newest first, with the day each was finished. Search and filters are at the top (see [History](#finishing-a-trip-and-history)). |
 
-Each trip card shows how many tasks are done, for example "2 of 5 done". Active and
-Upcoming cards have a dot in the trip's colour, the same colour as its pins on the map. A
+Each trip card shows the next task with its place and radius, and how many tasks are done, for
+example "2 of 5". Active and Upcoming cards have a circle in the trip's colour, the same
+colour as its pins on the map. A
 new trip gets the colour the fewest active trips use; with more than eight, colours repeat.
 
 An empty list says so: "No active trips", "No upcoming trips". **New trip** on Upcoming
@@ -161,8 +162,9 @@ A trip is always in one of four states:
 
 Opening Trip Mode starts a planned trip, or resumes a paused one.
 
-**Starting a trip early.** A trip planned for a later day says so above its tasks:
-"Planned for Sat, 14 Nov. Start it to complete its tasks.", with a **Start early** button.
+**Starting a trip early.** A trip planned for a later day says so in the panel at
+the bottom: "Planned for Sat, 14 Nov", "Start it to complete its tasks.", with a **Start
+early** button.
 The **More options** menu has **Start trip early** too. Completing a task, Finish, Trip
 Mode, the map and the reminder alert on such a trip first ask **"Start this trip early?"**.
 **Cancel** changes nothing; **Start now** moves the trip to Active and turns on its
@@ -170,13 +172,13 @@ reminders. A repeating trip started early counts for that day: finishing it plan
 day after it.
 
 Under a trip's title, a line says its state and when it is, for example "Planned · Mon,
-9 Nov · Does not repeat". It changes as soon as the trip is started, paused, resumed or
+9 Nov · 0 of 2 done". It changes as soon as the trip is started, paused, resumed or
 finished.
 
 ### Edit or delete a trip
 
 Open the trip and tap the **More options** menu (top right): **Suggest order**, **Pause
-trip** or **Resume trip**, **Edit**, **Export and import** and **Delete**. Deleting asks first ("Delete this trip?") and can't be
+trip** or **Resume trip**, **Edit trip**, **Export and import** and **Delete trip**. Deleting asks first ("Delete this trip?") and can't be
 undone.
 
 ### Delete several trips at once
@@ -192,26 +194,26 @@ section clears the selection, and a trip hidden by a search is left out (v0.10.8
 
 ### Add a task
 
-1. Open a trip and tap **Add task**. The form names the trip ("Add task to Saturday
-   errands") and its page is tinted, so it is not mistaken for the trip form.
-2. Enter the **Task** title, for example "Buy medicine".
+1. Open a trip and tap **Add task**. The form names the trip under its title.
+2. Under **What do you need to do?**, write the task, for example "Buy medicine".
 3. Pick the **place** on the map (see [Picking a place](#picking-a-place)).
 4. Set the **Reminder radius**: how close you must be for the reminder, from 50 to 500 m, in
    steps of 10 m. A circle on the map shows it while you change it. A new task starts at
-   300 m by car and 100 m on foot (see **Settings > Travel**), so the reminder comes early
+   300 m by car and 100 m on foot (see **Settings > Travel and maps**), so the reminder comes early
    enough while driving. 100 to 200 m suits most shops on foot; use more for big places
    such as a campus or a mall.
 5. Choose **Remind me when I**:
    - **Arrive**: when you get to the place.
    - **Leave**: when you go away from it, for example "lock the car" or "take the receipt".
    - **Both**.
-6. Optional: choose what it **Depends on** (see the next section), and add **Notes**.
+6. Optional: choose the tasks to **Do this after** (see the next section), and add **Notes**.
 7. Tap **Save task**.
 
-Each task card shows its place under the title, unless the place has the same name as the
-task. Tap a task in the trip to open its sheet. **Complete** is the large button at the top;
-**Edit task** and **Delete task** are under it. A task that waits for another shows a grey
-**Complete (locked)** button with a lock instead.
+A trip lists its tasks as stops along a line, each with its place and its reminder radius. The
+panel at the bottom shows the next stop with its distance, **Navigate** and **Complete**. Tap
+a task to open its sheet: a map with its reminder circle, **Edit task**, **Delete task**,
+**Navigate** and **Complete**. A task that waits for another shows **Complete (locked)** with
+a lock instead.
 
 ### Completing a task
 
@@ -228,13 +230,12 @@ Use **Complete** in the task's sheet, on a reminder, in Trip Mode or on the Map 
 
 ## Tasks that wait for other tasks
 
-In the task form, **Depends on** lists the other tasks of the same trip. Pick the ones that
+In the task form, **Do this after** lists the other tasks of the same trip. Pick the ones that
 must be done first.
 
 - A task that waits for an unfinished task is **locked**. It shows a lock and
-  "Complete *task* first", and its sheet shows **Complete (locked)**, which can't complete it. **Go to *task*** jumps to the task it waits
-  for.
-- The first task you can do right now is marked **Next up**.
+  "Opens after *task*", and its sheet shows **Complete (locked)**, which can't complete it.
+- The first task you can do right now is marked **Next**.
 - The app never lets you make a loop (A waits for B, and B waits for A, directly or through
   other tasks). Choices that would make a loop are not offered, and a caption says how many
   were left out and why.
@@ -242,11 +243,11 @@ must be done first.
 
 ## Suggested order
 
-When a trip that isn't finished has at least two tasks left, tap **Suggest order** (at the
-bottom of the trip, or in its **More options** menu).
+When a trip that isn't finished has at least two tasks left, tap **Order** at the top
+of the trip, or **Suggest order** in its **More options** menu.
 
 - The app suggests a short visiting order by **road distance** between the places, by car
-  or on foot as chosen in **Settings > Travel**. A task always comes after the tasks it
+  or on foot as chosen in **Settings > Travel and maps**. A task always comes after the tasks it
   waits for.
 - The note under the list says how the distances were measured: "Distances are by road.",
   by road and straight-line where there is no road data, or straight-line with the reason
@@ -278,7 +279,7 @@ The place picker opens from the task form.
   or at Birzeit University. Changing a saved place keeps it under the pin.
 - **Locate me** (the button at the top right of the map) moves the pin to where you are. Before the
   first fix it says "Finding your location…"; with location off or not allowed it says so
-  and points to **Settings > Reminder setup**. It works offline too.
+  and points to **Settings > Reminders and voice**. It works offline too.
 - Without internet the map may stay blank and search won't work, but you can still move the
   pin and save the place. A "You're offline" banner says so.
 
@@ -321,10 +322,10 @@ its pins are filled with it. The icon on a pin says the task's state:
 
 - Tasks not done yet show their reminder circle in the trip's colour. The map frames all
   the pins.
-- With more than one active trip, a row under the title picks **All** or one trip. Each
+- With more than one active trip, a row at the top picks **All trips** or one trip. Each
   chip shows its trip's colour, so the row is also the key to the pins. With one active
   trip there is no row and the title is the trip's name.
-- With All shown, the card under the map says how many trips there are and how many tasks
+- With **All trips** shown, the card under the map says how many trips there are and how many tasks
   are left, until you tap a pin.
 - Tap a pin to see the task below the map, with its trip's name, **Complete** and
   **Navigate**. Navigate opens a navigation screen inside the app: the map follows you
@@ -342,7 +343,7 @@ its pins are filled with it. The icon on a pin says the task's state:
   map draws the road route from you to it, with its length ("2.2 km by road"). Tap the note
   for the turn-by-turn steps. See
   [Road routes and directions](#road-routes-and-directions).
-  Complete on a locked task says what to complete first, and **Go to** moves the map there.
+  A locked task says what to complete first, and **Show task** opens it.
 - With no active trip, the map still shows, with "No active trip" and **Go to trips**.
 - **Your position.** A blue dot shows where the phone is, with a light circle as wide as the
   GPS accuracy. A blue cone on the dot points the way the phone faces (lying flat or held
@@ -352,7 +353,7 @@ its pins are filled with it. The icon on a pin says the task's state:
 - The button at the bottom right moves the map to the dot and keeps it on you as you move,
   until you drag the map. Before the first position it says it is still looking and goes
   there once a position comes; with location off or not allowed it shows a crossed-out icon
-  and points to Settings > Reminder setup.
+  and points to Settings > Reminders and voice.
 - With no active trip the map moves to you once, when it first knows your position. With a
   trip it stays framed on the pins until you press the button. The map stays north-up.
 - Location and the compass run only while the Map tab is on screen.
@@ -370,16 +371,16 @@ degree (about 100 km) and hosted free on this repository's GitHub releases. The 
 downloads only the squares it needs and keeps them on the phone, where they work offline:
 
 - **Around you**, by themselves: the main roads within 250 km and every road nearby (up to
-  50 MB). **Settings > Trips > Maps around you** shows their size; tapping it deletes them,
+  50 MB). **Settings > Travel and maps > Maps around you** shows their size; **Delete** removes them,
   and they download again the next time the app knows where you are.
-- **For a route**, the first time it is in a new area: the note says "Downloading the map
-  here and finding the route…" meanwhile.
+- **For a route**, the first time it is in a new area: the note says "Downloading roads and
+  finding the route…" meanwhile.
 - **For a task far away**: the note says "This trip's map isn't on the phone". Tap it, and
   the app says how big the trip's map is (the main roads along the way and every road
   around the task) and asks once whether to download it. Walking at the task then works
   offline too.
 
-**Settings > Trips > Download maps on mobile data** is on by default; turned off, maps
+**Settings > Travel and maps > Download on mobile data** is on by default; turned off, maps
 download only on Wi-Fi. The squares are checked for a newer version every 30 days.
 
 Until v0.11.5 the app had separate offline road maps of the West Bank and Gaza and of
@@ -416,7 +417,7 @@ the same way: "At the roundabout, take the 2nd exit onto Main Street" (in Arabic
 **New route.** If you leave the route by more than 50 m, the app finds a new one from where
 you are.
 
-**By car or on foot.** **Settings > Travel** picks **By car** (the default) or **On foot**.
+**By car or on foot.** **Settings > Travel and maps** picks **By car** (the default) or **On foot**.
 By car, one-way streets are followed; on foot they are not, footpaths and steps count and
 motorways do not. The route, the directions and the suggested order follow the choice. On
 foot the route is drawn as dots and its note says "on foot" with a walking figure; by car
@@ -428,7 +429,7 @@ Distance only: there is no travel time or arrival time anywhere.
 
 Reminders need a few permissions. The first time you open the app, it walks you through them
 straight away, one step at a time. Every step can be skipped, and the app works either way.
-This happens once; later, **Settings > Reminder setup** has the same steps:
+This happens once; later, **Settings > Reminders and voice > Reminder setup** has the same steps:
 
 1. **Location, all the time.** The phone first asks for "While using the app", then for "Allow
    all the time". Android and iOS only allow that order. "All the time" is what lets reminders
@@ -442,10 +443,10 @@ A permission you already gave is skipped. **Not now** moves to the next step. If
 permission for good, the button opens the phone's settings instead, and the screen checks
 again when you come back. Why each permission is needed: [Permissions and privacy](privacy.md).
 
-**Is this trip ready?** Above a trip's tasks, one line says what would stop its reminders,
+**Is this trip ready?** Under a trip's stops, one line says what would stop its reminders,
 the first that applies: location is off, location is not allowed all the time,
-notifications are off, or "2 tasks are not watched yet" (for example past the phone's limit
-of watched places). With nothing in the way it says **"Reminders are on for this trip."**
+notifications are off, or "2 tasks will not remind you yet" (past the
+phone's limit of watched places; open the app again when you are closer). With nothing in the way it says **"Reminders are on for this trip."**
 Tapping the line opens these setup steps, and it checks again when you come back. It never
 promises when a reminder will come.
 
@@ -459,8 +460,8 @@ promises when a reminder will come.
   back reminds again.
 - **Complete** completes the task from the notification. If the phone seems to be away from
   the place, it opens the alert to ask first. **Later** just closes it.
-- Tapping the reminder opens a **full-screen alert** with the task, the trip, **Complete** and
-  **Later**. On Android it also opens over the lock screen; only the alert shows there, the
+- Tapping the reminder opens a **full-screen alert** that names the task first, then says whether
+  you arrived at the place or left it, with the trip, **Complete** and **Later**. On Android it also opens over the lock screen; only the alert shows there, the
   rest of the app still needs the phone unlocked.
 
 **Locked tasks.** Arriving at a locked task still reminds you: **"Locked: complete *task*
@@ -483,11 +484,11 @@ updates.
 
 Reminders work offline: geofencing uses the phone's own location and needs no internet.
 
-**Said out loud** (Android). **Settings > Speak reminders** is off at first. When it is on
+**Said out loud** (Android). **Settings > Reminders and voice > Speak reminders** is off at first. When it is on
 and the phone plays through a car stereo or other Bluetooth audio, an arrival reminder is
 also said: "You arrived at Pharmacy. Saturday errands." A locked task
 says what to complete first. It works with the app closed, is said once per visit, in the
-language of the voice picked in **Settings > Trip Mode voice** (the app's language with
+language of the voice picked in **Settings > Reminders and voice > Trip Mode voice** (the app's language with
 none picked). The switch under it, **Only in the car**, is on at first: on the phone's own
 speaker nothing is said. Turn it off to hear arrivals on the phone's speaker too. Leaving
 is never said; the notification shows either way. A
@@ -512,7 +513,7 @@ Tapping it opens the trip.
 
 Use **More options > Pause trip** on a started trip when you want a break from its reminders.
 
-- A paused trip shows **Paused** on My trips, and its screen says "Paused. Arriving at a stop
+- A paused trip shows **Paused** on My trips, and its screen says "Arriving at a stop
   only reminds you to resume." with a **Resume** button.
 - Its task reminders stop. Instead, reaching one of its places shows one reminder:
   **"Don't forget your trip: Saturday errands"**, "It is paused. You are near Pharmacy.", with
@@ -523,14 +524,14 @@ Use **More options > Pause trip** on a started trip when you want a break from i
 
 Trip Mode is one large screen made to be read at a glance, for example while someone drives.
 
-**Open it** with the car button (**Trip Mode**) at the top of a trip's screen. This starts a
+**Open it** with **Trip Mode** at the top of a trip's screen. This starts a
 planned trip, or resumes a paused one.
 
-- **Next stop** shows the next task you can do now, in the suggested order, with the
-  distance from where you are ("1.2 km").
-- **Route.** Under it, a map shows the road route to the stop with its length ("1.4 km by
-  road") and the next turn ("Turn left onto Main Street · 120 m"). Tap the note for all the
-  steps. See [Road routes and directions](#road-routes-and-directions).
+- **The next turn** is at the top, with how far it is ("120 m", "Turn left onto Main Street").
+- **The next stop** is in the panel at the bottom: the next task you can do now, in the
+  suggested order, with its distance ("1.2 km") and its reminder radius.
+- **Route.** Between them, a map shows the road route to the stop with its length ("1.4 km by
+  road"). Tap that note for all the steps. See [Road routes and directions](#road-routes-and-directions).
   - The map follows you like a car's maps app: zoomed in to street level, turned so the
     road you are on points up, and with you low on the map so more of the road ahead shows.
     Your dot is an arrow from the start: while you move it points the way the GPS says you
@@ -545,7 +546,7 @@ planned trip, or resumes a paused one.
     it says "Location unavailable" and still works.
   - A locked stop says what it waits for.
 - **Complete** completes the stop and moves to the next one.
-- When every stop is done it says **All stops done**. Finish the trip from the trip's screen.
+- When every stop is done it says so, for example **All 4 stops done**, with **Finish trip**.
 - **End Trip Mode** closes the screen. The trip stays active.
 
 **Spoken prompts.** Trip Mode speaks through the phone's own voice:
@@ -569,7 +570,7 @@ Arabic voice, and an English name in an Arabic sentence by an English one. With 
 picked in Settings, that voice has the same gender: a female English voice goes with the
 female Arabic voice, and a male one with the male one.
 
-**Choosing the voice.** **Settings > Trip Mode voice** offers two voices for English and
+**Choosing the voice.** **Settings > Reminders and voice > Trip Mode voice** offers two voices for English and
 two for Arabic: a male voice and a female voice, "English 1 (male)", "English 2 (female)",
 "Arabic 1 (male)" and "Arabic 2 (female)". If only one of them is installed, only that one
 is listed. With a speech engine other than Google's, the first two voices are listed as
@@ -581,7 +582,7 @@ used from the next sentence. **▶** plays a sample without picking; the row
 playing says "Playing…" and its button stops it. Tap the row to pick. Only voices installed on the phone that work offline are listed. If there is
 no Arabic voice, the screen says to add one in the phone's text-to-speech settings.
 
-The switch at the top turns the voice off until you leave Trip Mode. When the phone is
+**Voice on** at the top turns the voice off until you leave Trip Mode. When the phone is
 connected to the car, the voice plays through the car's speakers like any phone audio.
 
 Please don't use the phone while driving. Trip Mode is designed so that a passenger, or the
@@ -589,7 +590,7 @@ voice, can do the work.
 
 ## Connecting to your car
 
-Android only. In **Settings > Reminder setup**, the optional step **Connect to your car** asks for
+Android only. In **Settings > Reminders and voice > Reminder setup**, the optional step **Connect to your car** asks for
 Android's "Nearby devices" permission. GeoReminder uses it only to notice that your car
 connected, never to look for other devices. **Skip** keeps everything else working.
 
@@ -613,35 +614,36 @@ Sharing needs an internet connection. Everything else in the app keeps working w
 
 ### Your nickname
 
-The first time you share or join a trip, the app asks you to **Choose a nickname** (up to 30
-characters). It is what the other people on the trip see. There is no account, email or
+The first time you share or join a trip, the app asks for your nickname (up to 30
+characters), when sharing on the same page. It is what the other people on the trip see. There is no account, email or
 password: behind the nickname the app signs in anonymously, and it remembers you after a
 restart.
 
 ### Share one of your trips
 
-1. Open the trip and tap the **share** button at the top (a person with a plus).
-2. The screen explains what sharing does. Tap **Share**.
+1. Open the trip and tap **Share** at the top.
+2. The screen explains what sharing does, and that the tasks can't be edited after it. Tap
+   **Share this trip**.
 3. You get a **Trip code** of six letters and digits, for example `6F4BFA`, with **Valid for**
    counting down from 10 minutes.
-   - **Copy** copies it so you can send it in a message.
+   - **Copy code** copies it so you can send it in a message.
    - **New code** makes a fresh one, for example when it has run out ("Expired. Make a new
      code.").
-4. **Participants** lists everyone on the trip, owner first, and marks you and the owner.
+4. **People** lists everyone on the trip, owner first, and marks you and the owner.
    Someone who joins appears here by themselves within a few seconds while the screen is
-   open. If the connection dropped, tap **Refresh participants** (top right).
+   open. If the connection dropped, tap the refresh button beside it.
 
 A trip can have up to **10 people**, you included. You can share up to **50 trips** at a time.
 
 **A shared trip can't be edited.** After sharing, the trip has no **Add task** and its tasks
 have no **Edit**, so everyone keeps the same tasks. Completing tasks still works for everyone
 (see [Doing a shared trip together](#doing-a-shared-trip-together)). Stop sharing to edit it
-again. Tap the share button again at any time to see the code and the participants.
+again. Tap **Share** again at any time to see the code and the people.
 
 ### Join someone's trip
 
 1. Ask the person who shared it for the code.
-2. On **My trips**, tap the **Join a trip** button at the top.
+2. On **My trips**, tap **Join** at the top.
 3. Type the code into the six boxes, or tap **Paste code**: it finds the code in a copied
    message such as "Join my trip: 08CB43". Arabic digits are read as 0 to 9.
 4. The trip is saved on your phone, marked **Shared**.
@@ -654,8 +656,7 @@ What can go wrong, and what the app says:
 | "This trip is full. A shared trip has room for 10 people." | A shared trip holds at most 10 people. |
 | "Too many wrong codes. Wait at least 10 minutes, then try again." | Wait, then try again; the code you typed stays. It comes after 10 wrong codes in 10 minutes or 50 in a day. |
 | You're offline | Connect and try again. Nothing changed. |
-| "The sharing server is asleep" | Your phone is online, but the server isn't answering. Try again later (see [Troubleshooting](troubleshooting.md#sharing-says-the-sharing-server-is-asleep)). |
-| "The server is waking up" | Try again in a minute (see [Troubleshooting](troubleshooting.md#sharing-says-the-server-is-waking-up)). |
+| "Sharing is starting" | Your phone is online, but the server isn't answering yet. Wait a moment, then try again (see [Troubleshooting](troubleshooting.md#sharing-is-starting)). |
 
 ### Doing a shared trip together
 
@@ -693,7 +694,7 @@ On the code screen, **Stop sharing** at the bottom asks first and names who will
 - The others' phones notice the next time they sync (opening the app or the trip). There,
   the trip also becomes a normal trip of their own, with their completions kept.
 - You can share it again later; it gets a new code.
-- If stopping fails (offline, server waking up), the trip stays shared and you can try again.
+- If stopping fails (offline, or sharing is still starting), the trip stays shared and you can try again.
 - Only the person who shared the trip can stop sharing it.
 
 ### What sharing does not do yet (v0.10.8)
@@ -766,20 +767,21 @@ Send the file the way you send any file.
 
 ## About, terms and your data
 
-The **About** card in **Settings** has:
+**Settings > About and help** has:
 
 - **About GeoReminder**: the version, what the app is, the OpenStreetMap credit with its
   copyright page and the Open Database License, and the open-source licences.
 - **Terms of use** and **Privacy**, in English and Arabic. The privacy notice says what the
   app keeps, where, and how to remove it (the same as [Permissions and privacy](privacy.md)),
   including the install count: see [Counting installs](privacy.md#counting-installs).
-- **App updates** (Android), see [The main screens](#the-main-screens).
 - **Report a bug** (from v0.12.4), below.
-- **Delete all my data**, below.
+
+**App updates** (Android, see [The main screens](#the-main-screens)) and **Delete all my data**
+(below) are on the Settings page itself.
 
 ### Report a bug
 
-**Settings > Report a bug** sends a problem you found to the GeoReminder team.
+**Settings > About and help > Report a bug** sends a problem you found to the GeoReminder team.
 
 1. Write what happened, and what you expected, in the box (up to 4000 characters).
    **Send** stays off until there is some text.
@@ -798,7 +800,7 @@ The **About** card in **Settings** has:
 ### Delete all my data
 
 **Settings > Delete all my data** asks first ("Delete all your data?"); **Delete
-everything** goes ahead and **Cancel** deletes nothing. It removes, in this order:
+everything** goes ahead and **Keep it** deletes nothing. It removes, in this order:
 
 1. **On the sharing server:** the trips you shared, your place on the trips you joined, and
    your name on the tasks you completed there (they stay completed for the others). Your
