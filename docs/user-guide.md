@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.13.3.
+[Back to the README](../README.md) · This guide describes version 0.13.4.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The first run](#the-first-run)
@@ -382,7 +382,8 @@ downloads only the squares it needs and keeps them on the phone, where they work
   offline too.
 
 **Settings > Travel and maps > Download on mobile data** is on by default; turned off, maps
-download only on Wi-Fi. The squares are checked for a newer version every 30 days.
+download only on Wi-Fi. The app looks for a newer
+road map once a day (every 30 days before v0.13.4).
 
 Until v0.11.5 the app had separate offline road maps of the West Bank and Gaza and of
 Jordan, and downloaded roads elsewhere from public road servers. From v0.11.6 the squares

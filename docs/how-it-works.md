@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.13.3**.
+is in a private repository; this page describes it as of **v0.13.4**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -229,8 +229,11 @@ Downloads follow the mobile data rule in Settings (Wi-Fi only, or mobile data to
 
 **Square store.** The squares are kept in the app's support folder, each file checked
 against its checksum and replaced in one move, so a route reading the old file is not
-disturbed. `squares.json` is fetched again every 30 days; a square that changed or is
-damaged is downloaded again, and the old one is used until then. Since v0.12.14 a changed
+disturbed. Since v0.13.4 the app looks for a new `squares.json` once a day (every 30 days
+before). It sends the tag of the list it has, so an unchanged list is not downloaded again.
+When the list changed, the stored squares are checked against it. A square that changed or is
+damaged is downloaded again, and the old one is used until then. If a road file is no longer
+on the server, the list is fetched again and the download tried once more. Since v0.12.14 a changed
 square stays even when its replacement can't be downloaded, and the app tries again the next
 time it checks its squares. Above 300 MB the squares
 used least recently are deleted, never those around the user or those of a planned task's
@@ -560,7 +563,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2452 tests at v0.13.3, with golden images of the main screens and
+   the full test suite (2460 tests at v0.13.4, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.

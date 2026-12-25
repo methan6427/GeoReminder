@@ -205,7 +205,8 @@ then the straight line.
   the place, or its roads do not join up (for example across the sea). Before v0.13.3 this also
   came for any place more than 250 m from a road: update the app. Lebanon, most of Syria and
   some other regions are missing from the first road map of December 2026; once it is built
-  again the app gets the new map by itself, with no app update. Moving the task's pin next to a
+  again the app gets the new map by itself, with no app update. Before v0.13.4 a phone could
+  keep an old road map for up to 30 days, which also gave this message: update the app. Moving the task's pin next to a
   road can help. On foot, footpaths count too (**Settings > Travel and maps**).
 
 The suggested order says the same in its note ("Distances are straight-line: …").
