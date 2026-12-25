@@ -417,10 +417,10 @@ for busy servers.
 
 ### v0.8.1: who completed what
 
-- **Done by.** On a shared trip, each done task shows who completed it ("Done by Lina", or
+- **Done by.** On a shared trip, each done task shows who completed it ("Done by Adam", or
   "Done by you"). The names stay on the phone after sharing stops.
 - **Trip Mode tells the driver.** When someone else completes a task while Trip Mode is
-  open, it says so ("Lina completed Bank.") and shows the line on screen.
+  open, it says so ("Adam completed Bank.") and shows the line on screen.
 
 ### v0.8.0: doing a shared trip together
 
