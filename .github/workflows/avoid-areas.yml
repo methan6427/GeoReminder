@@ -68,11 +68,13 @@ jobs:
           python -I scripts/build_avoid_areas.py region.osm.pbf settlements.json out --buffer "$BUFFER"
           ls -l out
 
-      - name: Keep the report
+      - name: Keep the report and the areas
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: avoid-report
-          path: out/avoid-report.json
+          path: |
+            out/avoid-report.json
+            out/avoid.json
           retention-days: 30
 
       - name: Publish on the release "roads"
