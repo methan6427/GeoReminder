@@ -12,6 +12,12 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.13.4: new road maps within a day
+
+- **Road map updates** reach the phone within a day, and right after this update. Before, it
+  could take up to 30 days, and places missing from the old map had no route.
+- **When a map file is gone** from the server, the app gets the new list and tries again.
+
 ### v0.13.3: routes to places off the roads
 
 - **Places far from any road** get a route: by road to the nearest one that leads there, then a
