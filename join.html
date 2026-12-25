@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Join a trip in GeoReminder</title>
+<link rel="icon" href="assets/logo.png">
+<style>
+  :root { color-scheme: light dark; --bg:#fff; --line:#d5dde2; --ink:#07151f; --ink2:#455763; --ink3:#6b7e8a; --pri:#00607e; --on-pri:#fff; --tint:#ddf0f7; --on-tint:#00465d; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#070f15; --line:#263945; --ink:#edf3f6; --ink2:#a3b5bf; --ink3:#7a909d; --pri:#5cd0f0; --on-pri:#00202b; --tint:#0f3a4a; --on-tint:#c5ecf8; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif; }
+  main { max-width:28rem; margin:0 auto; padding:24px 20px 40px; }
+  .logo { display:block; width:72px; height:72px; margin-bottom:20px; }
+  h1 { font-size:1.6rem; line-height:1.25; margin:0 0 8px; }
+  p { margin:0 0 16px; color:var(--ink2); }
+  [hidden] { display:none !important; }
+  .code { display:grid; grid-template-columns:repeat(6, 1fr); gap:8px; margin:20px 0 16px; direction:ltr; }
+  .code span { display:grid; place-items:center; height:60px; background:var(--tint); color:var(--on-tint); font-size:1.75rem; font-weight:600; }
+  button, .get { display:block; width:100%; min-height:52px; padding:13px 16px; border:2px solid var(--pri); border-radius:0; font:inherit; font-weight:600; text-align:center; text-decoration:none; cursor:pointer; }
+  button { background:var(--pri); color:var(--on-pri); }
+  .get { background:transparent; color:var(--pri); }
+  :focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+  ol { margin:24px 0; padding-inline-start:1.4rem; }
+  li { margin-bottom:8px; }
+  section + section { margin-top:36px; padding-top:28px; border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="assets/logo.png" alt="GeoReminder">
+
+  <div class="code" id="code" role="img" hidden></div>
+
+  <section>
+    <h1>Join a trip</h1>
+    <p class="none">This link has no trip code. Ask for the code again.</p>
+    <button type="button" class="copy" data-done="Code copied" hidden>Copy code</button>
+    <ol>
+      <li>Open GeoReminder and tap <strong>Join</strong> on My trips.</li>
+      <li>Copy the code here and tap <strong>Paste code</strong>, or tap <strong>Scan code</strong> to scan the QR code again.</li>
+    </ol>
+    <p>A code works for 10 minutes. If it has run out, ask for a new one.</p>
+    <a class="get" href="https://github.com/methan6427/GeoReminder/releases/latest">Get the app for Android</a>
+  </section>
+
+  <section lang="ar" dir="rtl">
+    <h1>الانضمام إلى رحلة</h1>
+    <p class="none">لا يوجد رمز رحلة في هذا الرابط. اطلب الرمز من جديد.</p>
+    <button type="button" class="copy" data-done="تم نسخ الرمز" hidden>نسخ الرمز</button>
+    <ol>
+      <li>افتح GeoReminder واضغط <strong>انضمام</strong> في صفحة رحلاتي.</li>
+      <li>انسخ الرمز هنا ثم اضغط <strong>لصق الرمز</strong>، أو اضغط <strong>مسح الرمز</strong> لمسح رمز QR مرة أخرى.</li>
+    </ol>
+    <p>يعمل الرمز لمدة 10 دقائق. إذا انتهت، فاطلب رمزًا جديدًا.</p>
+    <a class="get" href="https://github.com/methan6427/GeoReminder/releases/latest">تنزيل التطبيق لأندرويد</a>
+  </section>
+</main>
+<script>
+  // The code is behind the # of the link. The browser keeps that part to itself, and this
+  // page sends nothing anywhere.
+  function show() {
+    const found = /^#([0-9A-F]{6})$/i.exec(location.hash);
+    const code = found ? found[1].toUpperCase() : null;
+    const boxes = document.getElementById('code');
+    boxes.replaceChildren(...[...(code || '')].map((c) => {
+      const box = document.createElement('span');
+      box.textContent = c;
+      return box;
+    }));
+    boxes.hidden = !code;
+    boxes.setAttribute('aria-label', code ? 'Trip code ' + code.split('').join(' ') : '');
+    document.querySelectorAll('.none').forEach((p) => { p.hidden = !!code; });
+    document.querySelectorAll('.copy').forEach((b) => {
+      b.hidden = !code || !navigator.clipboard;
+      b.dataset.label = b.dataset.label || b.textContent;
+      b.textContent = b.dataset.label;
+      b.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(code);
+          b.textContent = b.dataset.done;
+        } catch (_) { /* The code is still on the page to type. */ }
+      };
+    });
+  }
+  addEventListener('hashchange', show);
+  show();
+</script>
+</body>
+</html>
