@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.13.0.
+[Back to the README](../README.md) · This guide describes version 0.13.1.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The first run](#the-first-run)
@@ -629,6 +629,8 @@ restart.
    - **Copy code** copies it so you can send it in a message.
    - **New code** makes a fresh one, for example when it has run out ("Expired. Make a new
      code.").
+   - The **QR code** under it holds the same code. Someone next to you can scan it with
+     **Scan code** in GeoReminder instead of typing. It goes away when the code runs out.
 4. **People** lists everyone on the trip, owner first, and marks you and the owner.
    Someone who joins appears here by themselves within a few seconds while the screen is
    open. If the connection dropped, tap the refresh button beside it.
@@ -645,7 +647,9 @@ again. Tap **Share** again at any time to see the code and the people.
 1. Ask the person who shared it for the code.
 2. On **My trips**, tap **Join** at the top.
 3. Type the code into the six boxes, or tap **Paste code**: it finds the code in a copied
-   message such as "Join my trip: 08CB43". Arabic digits are read as 0 to 9.
+   message such as "Join my trip: 08CB43". Arabic digits are read as 0 to 9. On Android you
+   can also tap **Scan code** and point the camera at the QR code on the other phone: the code
+   is filled in and used at once. The app asks for the camera the first time.
 4. The trip is saved on your phone, marked **Shared**.
 
 What can go wrong, and what the app says:
@@ -653,6 +657,8 @@ What can go wrong, and what the app says:
 | Message | What to do |
 |---|---|
 | "That code is wrong or has expired." | Check the code, or ask for a new one. Codes work for 10 minutes. |
+| "This QR code is not for a trip." | Scan the one on the **Share trip** page of the other phone. |
+| "The camera is not allowed" | Tap **Allow camera**, or go back and type the code. |
 | "This trip is full. A shared trip has room for 10 people." | A shared trip holds at most 10 people. |
 | "Too many wrong codes. Wait at least 10 minutes, then try again." | Wait, then try again; the code you typed stays. It comes after 10 wrong codes in 10 minutes or 50 in a day. |
 | You're offline | Connect and try again. Nothing changed. |

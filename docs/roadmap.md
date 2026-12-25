@@ -12,6 +12,14 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.13.1: join by QR code
+
+- **QR code for sharing.** The share page shows the trip code as a QR code in the colours of
+  the app, and **Scan code** on the Join page reads it with the camera. Typing and pasting the
+  code still work. The camera is asked for only when you scan.
+- **Round reminder circles.** The radius on the map is a true circle at every zoom, no longer
+  made of short straight lines.
+
 ### v0.13.0: the new design
 
 - **The reminder circle.** Every task shows the circle in which it reminds you, in the colour

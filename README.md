@@ -32,8 +32,8 @@
   distance, and always keeps every task after the tasks it waits for.
 - **Trip Mode for driving.** One large screen with the next stop and how far away it is, with
   spoken prompts. It can offer itself when your phone connects to the car by Bluetooth.
-- **Share a trip and do it together.** Give family or friends a 6-character code and they get
-  the trip on their phone. When anyone completes a task, it shows as done on every phone
+- **Share a trip and do it together.** Give family or friends a 6-character code, or let
+  them scan its QR code, and they get the trip on their phone. When anyone completes a task, it shows as done on every phone
   within a few seconds, with who completed it. No account, email or password: you only pick a
   nickname.
 - **Private by design.** Trips, tasks and places are stored on your phone. Only a trip you
@@ -66,7 +66,7 @@ From v0.10.5 on, the app can also update itself from **Settings > App updates**.
 
 ## Status
 
-GeoReminder is under active development. The current version (**v0.13.0**) works fully on one
+GeoReminder is under active development. The current version (**v0.13.1**) works fully on one
 phone (trips, tasks, map, reminders, Trip Mode) and shares a trip with other phones by a join
 code. On a shared trip, completions show on every phone live, and a task completed with no
 connection is sent when the phone is back online. Each done task shows who completed it.

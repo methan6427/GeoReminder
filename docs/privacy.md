@@ -96,6 +96,7 @@ app keeps working.
 |---|---|---|
 | **Location: while using the app** | Asked in the reminder setup | Needed before Android allows the next one. Also used by Trip Mode for the distance to the next stop. |
 | **Location: all the time** | Asked in the reminder setup | The phone's geofencing needs it to notice you arrive at a task's place while the app is closed. Without it there are no reminders; everything else works. |
+| **Camera** (from v0.13.1) | Asked the first time you tap **Scan code** on the Join page | Only to read the QR code of a trip, while that page is open. The pictures are read on your phone and are never saved or sent. Without it, type or paste the code. |
 | **Notifications** | Asked in the reminder setup (Android 13 and later) | To show the reminders, arrival and trip-day ones alike. |
 | **Ignore battery optimisation** | The setup opens the phone's battery settings | So Android does not hold reminders back for long to save battery. Optional. |
 | **Nearby devices** (Bluetooth connect) | Asked in the optional **Connect to your car** step (Android 12 and later) | Only to notice that the phone connected to your car, so the app can offer Trip Mode. It never searches for, finds or connects to devices. Android's own text for this permission mentions finding devices; the app does not do that. |
@@ -156,6 +157,11 @@ participant completed it, and when. A completion made offline is kept on the pho
 uploaded when the connection is back.
 
 **What is never uploaded:** your position, your other trips, your frequent places.
+
+**The QR code** (from v0.13.1) holds the address of a page of this repository with the join code
+behind a `#`. GeoReminder reads the code from it without opening the page. The phone's own
+camera app opens the page: the browser does not send the part behind the `#`, so GitHub, which
+hosts the page, sees a visit but not the code.
 
 **Who can see it.** Only the people who joined with the code. The server's rules refuse
 anyone who is not on the trip, and live updates are sent only to people on the trip. A code works for 10 minutes, and a trip holds at most 10
