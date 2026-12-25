@@ -571,7 +571,7 @@ planned trip, or resumes a paused one.
 - reaching a stop, within 50 m of it, once: "You are at Pharmacy."
 - a locked stop, and what it waits for
 - the end of the trip: "All stops done."
-- on a shared trip, a task someone else completed: "Lina completed Bank." This also shows in
+- on a shared trip, a task someone else completed: "Adam completed Bank." This also shows in
   writing at the bottom of the screen, so it works with the voice off.
 
 With an Arabic voice, Trip Mode says all of these in Arabic ("المحطة التالية: البنك، 400
@@ -699,7 +699,7 @@ reminder, Trip Mode, the Map tab).
   completed it on the right of its card, or **Done by you** for your own. The names stay
   after sharing stops.
 - **In Trip Mode.** When someone else completes a task while Trip Mode is open, Trip Mode
-  says it, for example "Lina completed Bank.", and shows the same line at the bottom of the
+  says it, for example "Adam completed Bank.", and shows the same line at the bottom of the
   screen. Tasks already done when Trip Mode opened are not announced again.
 
 ### Stop sharing

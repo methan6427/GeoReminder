@@ -552,7 +552,7 @@ migrations with automated SQL tests in the backend repository.
   tasks that wait for them.
 - **Who completed what:** each task keeps the user id of whoever completed it. The phone
   keeps the nicknames of the trip's participants in the trip file, saved before applying
-  new completions, so a card can say "Done by Lina" and Trip Mode can announce it. The
+  new completions, so a card can say "Done by Adam" and Trip Mode can announce it. The
   nicknames are never uploaded with the trip and stay after sharing stops.
 - **Sharing stopped:** when the server answers that the trip no longer exists, a member's
   phone turns it into a normal local trip and keeps its completions.
