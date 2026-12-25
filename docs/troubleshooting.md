@@ -26,7 +26,7 @@
 
 ## I get no reminders at all
 
-Open **Settings > Reminder setup** and check every line of the checklist. Reminders need all of
+Open **Settings > Reminders and voice > Reminder setup** and check every line of the checklist. Reminders need all of
 these:
 
 1. **Location: Allow all the time.** "Only while using the app" is not enough. In the
@@ -125,7 +125,7 @@ dated tomorrow shows under **Upcoming** and says nothing yet. A **paused** trip 
 
 Trip Mode offers itself when the phone connects to the car by Bluetooth. If it does not:
 
-1. **The permission.** The car step in **Settings > Reminder setup** must have **Nearby devices**
+1. **The permission.** The car step in **Settings > Reminders and voice > Reminder setup** must have **Nearby devices**
    allowed (Android 12 and later). Check **Apps > GeoReminder > Permissions > Nearby
    devices**.
 2. **The app must be running**, open or in the background. A closed app (swiped away, or
@@ -144,7 +144,7 @@ Trip Mode offers itself when the phone connects to the car by Bluetooth. If it d
 
 - The button at the bottom right shows a crossed-out icon when location is off or not
   allowed. Turn on location for the phone and allow it for GeoReminder
-  (Settings > Reminder setup).
+  (Settings > Reminders and voice > Reminder setup).
 - With Google Location Accuracy off, Android asks to turn it on when the Map tab opens.
   After **No thanks** the map has no dot; pressing the button asks again.
 - Indoors the first position can take a while; the button says it is still looking.
@@ -153,10 +153,10 @@ Trip Mode offers itself when the phone connects to the car by Bluetooth. If it d
 
 ## Trip Mode doesn't speak Arabic
 
-- Trip Mode speaks the app's language. Check **Settings > Language**.
+- Trip Mode speaks the app's language. Check **Settings > Theme and language**.
 - The phone needs an Arabic voice. Google's engine may need it downloaded first: phone
   **Settings > Text-to-speech** (the place differs by phone), then Google's settings >
-  Install voice data > Arabic. **Settings > Trip Mode voice** says when none is installed.
+  Install voice data > Arabic. **Settings > Reminders and voice > Trip Mode voice** says when none is installed.
 - A picked voice that was removed from the phone falls back to the default.
 - Only one Arabic voice, or no "(male)" or "(female)" next to it: the phone has only one
   gender of Google's Arabic voices, or uses another speech engine. Google's engine lists
@@ -195,7 +195,7 @@ then the straight line.
 - **"Offline, and no roads saved here"**: connect to the internet and tap the note to try
   again. Once the roads are downloaded they work offline.
 - **"Couldn't download the roads"**: the map squares could not be downloaded. Check the
-  connection, and **Settings > Trips > Download maps on mobile data** if you are not on
+  connection, and **Settings > Travel and maps > Download on mobile data** if you are not on
   Wi-Fi, then tap the note to try again. Squares already downloaded are kept.
 - **"Too far apart for road data"**: the places are so far apart that even the main roads
   between them are too much to download.
@@ -203,14 +203,13 @@ then the straight line.
   size of its map and download it.
 - **"No road data here"** or **"No road route found"**: OpenStreetMap has no road near the
   place, or its roads there do not join up. Moving the task's pin onto or next to a road
-  usually helps. On foot, footpaths count too (**Settings > Travel**).
+  usually helps. On foot, footpaths count too (**Settings > Travel and maps**).
 
 The suggested order says the same in its note ("Distances are straight-line: …").
 
 ## The first route takes a while
 
-The first route in a new area downloads its map squares; the note says "Downloading the
-map here and finding the route…" meanwhile. Later routes in the same area use the squares
+The first route in a new area downloads its map squares; the note says "Downloading roads and finding the route…" meanwhile. Later routes in the same area use the squares
 saved on the phone and need no download. The squares around you download by themselves in
 the background, so most routes near you need none.
 
@@ -221,7 +220,7 @@ the background, so most routes near you need none.
   the map squares are built again each month, and the app checks for newer ones every 30
   days.
 - By car, one-way streets and turn signs are followed, and main roads are preferred; check
-  **Settings > Travel** if you are walking.
+  **Settings > Travel and maps** if you are walking.
 - A short "Turn left" or "Turn right" without a street name is often a path or a lane with
   no name on the map.
 
@@ -231,19 +230,13 @@ Sharing, joining and stopping sharing need an internet connection; nothing chang
 phone or the server until they work. Check mobile data or Wi-Fi and tap **Try again**. The
 rest of the app works offline.
 
-## Sharing says the sharing server is asleep
+## Sharing is starting
 
-Your phone is online, but the sharing server's address does not answer. The server is on a
-free plan that is paused after a week without use, and a scheduled job reads from it every
-day to keep it awake. If you see "The sharing server is asleep", your trips are safe on
-the phone; try again later. If it lasts more than a day, [open an issue](https://github.com/methan6427/GeoReminder/issues/new/choose).
-Before v0.10.8 the app said "You're offline" in this case.
-
-## Sharing says the server is waking up
-
-The sharing server is on a free plan that goes to sleep after about a week without use. The
-first request after that can fail with "The server is waking up". Wait a minute and try
-again. If it keeps failing for more than a few minutes, [open an issue](https://github.com/methan6427/GeoReminder/issues/new/choose).
+Your phone is online, but the sharing server is not answering yet. It is on a free plan that
+can go to sleep when nobody uses it, and a scheduled job reads from it every day to keep it
+awake. Wait a minute and tap **Try again**. Your trips are safe on this phone. If it lasts
+more than a day, [open an issue](https://github.com/methan6427/GeoReminder/issues/new/choose).
+Before v0.13.0 the app said "The sharing server is asleep" or "The server is waking up".
 
 ## The join code doesn't work
 
@@ -331,7 +324,7 @@ These are the messages in **Settings > App updates** (Android, v0.10.5 and newer
   again.
 - **"Could not reach the update server…":** no connection, or GitHub took too long. GitHub
   also allows only 60 checks an hour from one network address; try again later.
-- **"Waiting for a connection…":** the phone lost its connection. The download goes on by
+- **"Waiting for a connection":** the phone lost its connection. The download goes on by
   itself when the connection is back; nothing to do.
 - **"The download did not finish.":** Android gave up on the download, for example after a
   long time with no connection. Tap **Download and install** again.

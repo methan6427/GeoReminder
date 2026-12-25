@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.12.14**.
+is in a private repository; this page describes it as of **v0.13.0**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -501,11 +501,11 @@ migrations with automated SQL tests in the backend repository.
   a new code or stop sharing.
 - **Row-level security:** a user who is not on a trip can't read or change it.
 - **Errors:** each server error code maps to its own message in the app (wrong or expired
-  code, full trip, offline, server asleep, server waking up, sharing stopped elsewhere).
+  code, full trip, offline, sharing still starting, sharing stopped elsewhere).
 - **Asleep or offline:** a free Supabase project is paused after a week without use, and its
   address then stops resolving, which looks like having no internet. When the server's name
   does not resolve, the app looks up `supabase.co` (a name lookup only, nothing else is
-  sent): if that resolves, the phone is online and the app says the sharing server is asleep
+  sent): if that resolves, the phone is online and the app says sharing is starting
   instead of "You're offline". To keep the project awake, a scheduled job in this
   repository reads the database once a day, on GitHub's own machines.
 - **Editing:** a shared trip is read-only on every phone, so the copies can't drift apart.
@@ -542,7 +542,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2190 tests at v0.12.14, with golden images of the main screens and
+   the full test suite (2372 tests at v0.13.0, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
@@ -564,7 +564,7 @@ full-screen alerts over the lock screen and Android's prompt to skip battery opt
 and a second Android manifest removes their permissions. The APKs here are built with the
 switch off. The app runs on Android 7.0 and later and targets Android 16.
 
-**Bug reports (v0.12.4).** **Settings > Report a bug** signs in anonymously like sharing,
+**Bug reports (v0.12.4).** **Settings > About and help > Report a bug** signs in anonymously like sharing,
 uploads each photo or video to a private Supabase Storage bucket as
 `<user id>/<report id>-<n>.<ext>`, then calls one server function that stores the report
 with the paths of its files. The app makes the report id, so a retry after a lost answer

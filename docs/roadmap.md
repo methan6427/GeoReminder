@@ -12,6 +12,21 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.13.0: the new design
+
+- **The reminder circle.** Every task shows the circle in which it reminds you, in the colour
+  of its trip and, on the map, at its true size. Choosing a place shows the circle live while
+  you change the radius.
+- **Trips.** My trips shows the next task of each trip. A trip lists its tasks as stops along
+  a line, with the next stop and its distance in a panel at the bottom.
+- **Map and Trip Mode.** The next turn comes first, with one distance and one panel below the
+  map.
+- **Alerts** name the task first, then say whether you arrived at the place or left it.
+- **Settings** is a short page, with pages inside for travel and maps, reminders and voice,
+  theme and language, and about and help.
+- **New look.** Square corners, flat surfaces and the IBM Plex Sans typeface in English and
+  Arabic, light and dark, with a new logo and splash screen.
+
 ### v0.12.14: checked updates
 
 - **Safer updates.** The app checks that a downloaded update is exactly the released file, not
@@ -466,8 +481,8 @@ Plans can change. Each item lists the version it is planned for.
 
 | Version | What |
 |---|---|
-| **v0.12.x** | **Checking and fixing.** Fixes found while testing v0.12.14 on real phones. The areas to avoid in the West Bank (the settlements, with a 500 m safety distance) are sent over the air since December 2026, without an app update. |
-| **v1.0** | **First full release.** The last 0.12 version, released again as 1.0 once it has been tested and confirmed ready for everyday use. |
+| **v0.13.x** | **Checking and fixing.** Fixes found while testing v0.13.0 on real phones. The areas to avoid in the West Bank (the settlements, with a 500 m safety distance) are sent over the air since December 2026, without an app update. |
+| **v1.0** | **First full release.** The last 0.13 version, released again as 1.0 once it has been tested and confirmed ready for everyday use. |
 | **v1.1** | **iPhone.** The iPhone version already builds and is being tested on a real iPhone. |
 
 The release key arrived in v0.10.5: from then on every version installs over the last one.
