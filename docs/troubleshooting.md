@@ -201,9 +201,12 @@ then the straight line.
   between them are too much to download.
 - **"This trip's map isn't on the phone"**: the task is far away. Tap the note to see the
   size of its map and download it.
-- **"No road data here"** or **"No road route found"**: OpenStreetMap has no road near the
-  place, or its roads there do not join up. Moving the task's pin onto or next to a road
-  usually helps. On foot, footpaths count too (**Settings > Travel and maps**).
+- **"No road data here"** or **"No road route found"**: the map has no road within 50 km of
+  the place, or its roads do not join up (for example across the sea). Before v0.13.3 this also
+  came for any place more than 250 m from a road: update the app. Lebanon, most of Syria and
+  some other regions are missing from the first road map of December 2026; once it is built
+  again the app gets the new map by itself, with no app update. Moving the task's pin next to a
+  road can help. On foot, footpaths count too (**Settings > Travel and maps**).
 
 The suggested order says the same in its note ("Distances are straight-line: …").
 

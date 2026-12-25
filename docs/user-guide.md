@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.13.1.
+[Back to the README](../README.md) · This guide describes version 0.13.3.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The first run](#the-first-run)
@@ -407,6 +407,11 @@ there are no roads to use, the line is straight and dashed, and the note says wh
 | No road route found | The roads there do not join the two points. |
 
 Each of these still shows the straight-line distance.
+
+**Places off the roads** (from v0.13.3). When the task, or the place you start from, is far from
+any road (up to 50 km), the route goes by road as near as it can, and the rest is a dashed
+straight line: "248 km by road, then 1 km with no road". The dashed part is not a path to
+follow: look at the land before you leave the road.
 
 **Directions.** Tap the note under the route to see the steps, each with its distance:
 "Start on Main Street", "Turn left onto Station Road", "Reach Pharmacy". Street names are

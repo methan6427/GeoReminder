@@ -12,6 +12,13 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.13.3: routes to places off the roads
+
+- **Places far from any road** get a route: by road to the nearest one that leads there, then a
+  dashed straight line, with the length of each part.
+- **Longer trips** find the way round a settlement on small streets, and look further to the
+  side when there is no route near the straight line.
+
 ### v0.13.2: notification sounds and update notifications
 
 - **Notification sounds** (Android). Two sounds of its own, or the phone's, picked in
