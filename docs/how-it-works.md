@@ -271,6 +271,9 @@ v0.11.6 brought the engine; since December 2026 the areas are sent over the air:
 - **Palestinian villages stay reachable.** Where a safety distance would reach within
   300 m of a Palestinian town or village, it is cut back there, so the roads into the
   village stay open.
+- **A checkpoint is not a settlement.** The main roads through the Za'atara and Huwwara
+  checkpoints stay open, although settlements stand within 500 m of them. The settlements
+  themselves, and 100 m around them, stay closed there too.
 - **How it is built.** The workflow
   [`avoid-areas.yml`](../.github/workflows/avoid-areas.yml) runs every Monday: it reads
   the Geofabrik extract of the region and the Wikidata list
