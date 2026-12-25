@@ -8,8 +8,8 @@ name: World roads
 # 1. list: the leaf regions of Geofabrik's index, dealt into slices.
 # 2. cut: each slice downloads its regions one at a time, keeps the roads and cuts them
 #    into pieces, one per square (a few slices at a time, so Geofabrik is not flooded).
-# 3. again: the regions a slice could not download are tried once more, on a new machine
-#    (a machine Geofabrik does not answer fails every region it was given).
+# 3. again: the regions left out are tried on up to six more machines, one after the
+#    other (some GitHub machines cannot reach Geofabrik at all).
 # 4. build: one job builds every square from all the pieces, a road shared by regions
 #    kept once, packs them into a few bundles of at most 1 GiB, and publishes the
 #    bundles and squares.json (where each square is in them) on this repository's
@@ -135,33 +135,19 @@ jobs:
           flutter pub get
           dart compile exe tool/build_road_squares.dart -o ../squares
 
+      - name: Check out the scripts
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: self
+          persist-credentials: false
+
       - name: Cut this slice's regions
         env:
           SLICE: ${{ matrix.slice }}
         run: |
-          s="$(cat count)"
-          awk -v k="$SLICE" -v n="$s" '(NR - 1) % n == k' regions.tsv > mine.tsv
+          awk -v k="$SLICE" -v n="$(cat count)" '(NR - 1) % n == k' regions.tsv > mine.tsv
           cat mine.tsv
-          mkdir -p "pieces/$SLICE"
-          : > missing.txt
-          while IFS=$'\t' read -r id url; do
-            echo "::group::$id"
-            # One download at a time, retried for minutes, a pause between regions.
-            if curl -fsSL --retry 6 --retry-delay 60 --retry-all-errors -o in.osm.pbf "$url" \
-              && osmium tags-filter in.osm.pbf w/highway r/type=restriction -o roads.osm.pbf --overwrite \
-              && osmium cat roads.osm.pbf -f opl,add_metadata=false -o roads.opl --overwrite \
-              && ./squares split roads.opl "pieces/$SLICE"; then
-              ls -l in.osm.pbf roads.osm.pbf
-            else
-              echo "::warning::$id was not cut"
-              echo "$id" >> missing.txt
-            fi
-            rm -f in.osm.pbf roads.osm.pbf roads.opl
-            echo "::endgroup::"
-            sleep 5
-          done < mine.tsv
-          gzip -1 "pieces/$SLICE"/*.opl 2>/dev/null || true
-          du -sh pieces; ls "pieces/$SLICE" | wc -l
+          bash self/.github/scripts/cut-regions.sh mine.tsv "$SLICE"
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -170,14 +156,11 @@ jobs:
           retention-days: 3
           compression-level: 0
 
-      # Uploaded when the slice was cut to its end: the job "again" takes every region of
-      # a slice without it.
-      - name: Name this slice's list
-        run: mv missing.txt "missing-${{ matrix.slice }}.txt"
+      # After the pieces: a region counts as cut only once its pieces are kept.
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: missing-${{ matrix.slice }}
-          path: missing-${{ matrix.slice }}.txt
+          name: done-${{ matrix.slice }}
+          path: done-${{ matrix.slice }}.txt
           retention-days: 3
 
   again:
@@ -185,18 +168,47 @@ jobs:
     if: ${{ !cancelled() && needs.list.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        turn: [1, 2, 3, 4, 5, 6]
     steps:
-      - name: Room on the disk
-        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup && df -h /
-
-      - name: Install osmium
-        run: sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
-
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: regions
 
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: done-*
+          path: lists
+          merge-multiple: true
+
+      - name: Find the regions left out
+        id: left
+        run: |
+          mkdir -p lists
+          cat lists/*.txt 2>/dev/null | sort -u > done.txt || true
+          awk -F'\t' 'FILENAME == "done.txt" { done[$1]; next } !($1 in done)' done.txt regions.tsv > mine.tsv
+          echo "Regions left: $(wc -l < mine.tsv)"; cat mine.tsv
+          [ -s mine.tsv ] || exit 0
+          url="$(head -1 mine.tsv | cut -f2)"
+          if curl -fsSIL --connect-timeout 30 --retry 2 --retry-delay 10 --retry-all-errors "$url" > /dev/null; then
+            echo "left=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::This machine cannot reach Geofabrik, the next one takes over"
+          fi
+
+      - name: Room on the disk
+        if: steps.left.outputs.left == 'yes'
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup && df -h /
+
+      - name: Install osmium
+        if: steps.left.outputs.left == 'yes'
+        run: sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
+
       - name: Check out the square builder
+        if: steps.left.outputs.left == 'yes'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: methan6427/GeoReminder-flutter
@@ -205,69 +217,49 @@ jobs:
           path: app
           persist-credentials: false
 
-      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+      - if: steps.left.outputs.left == 'yes'
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
 
       - name: Compile the square builder
+        if: steps.left.outputs.left == 'yes'
         working-directory: app
         run: |
           flutter pub get
           dart compile exe tool/build_road_squares.dart -o ../squares
 
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+      - name: Check out the scripts
+        if: steps.left.outputs.left == 'yes'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          pattern: missing-*
-          path: lists
-          merge-multiple: true
+          path: self
+          persist-credentials: false
 
       - name: Cut the regions left out
-        run: |
-          s="$(cat count)"
-          : > mine.tsv
-          for k in $(seq 0 $((s - 1))); do
-            if [ -f "lists/missing-$k.txt" ]; then
-              awk -F'\t' 'NR == FNR { left[$1]; next } $1 in left' "lists/missing-$k.txt" regions.tsv
-            else
-              awk -v k="$k" -v n="$s" '(NR - 1) % n == k' regions.tsv
-            fi >> mine.tsv
-          done
-          cat mine.tsv
-          mkdir -p "pieces/again"
-          : > missing.txt
-          while IFS=$'\t' read -r id url; do
-            echo "::group::$id"
-            # One download at a time, retried for minutes, a pause between regions.
-            if curl -fsSL --retry 6 --retry-delay 60 --retry-all-errors -o in.osm.pbf "$url" \
-              && osmium tags-filter in.osm.pbf w/highway r/type=restriction -o roads.osm.pbf --overwrite \
-              && osmium cat roads.osm.pbf -f opl,add_metadata=false -o roads.opl --overwrite \
-              && ./squares split roads.opl "pieces/again"; then
-              ls -l in.osm.pbf roads.osm.pbf
-            else
-              echo "::warning::$id was not cut"
-              echo "$id" >> missing.txt
-            fi
-            rm -f in.osm.pbf roads.osm.pbf roads.opl
-            echo "::endgroup::"
-            sleep 5
-          done < mine.tsv
-          gzip -1 "pieces/again"/*.opl 2>/dev/null || true
-          du -sh pieces
-          echo "Regions still not cut: $(wc -l < missing.txt)"; cat missing.txt
-          cp missing.txt pieces/again/missing.txt
+        if: steps.left.outputs.left == 'yes'
+        run: bash self/.github/scripts/cut-regions.sh mine.tsv "again-${{ matrix.turn }}"
 
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - if: steps.left.outputs.left == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: pieces-again
+          name: pieces-again-${{ matrix.turn }}
           path: pieces
           retention-days: 3
           compression-level: 0
 
+      - if: steps.left.outputs.left == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: done-again-${{ matrix.turn }}
+          path: done-again-${{ matrix.turn }}.txt
+          retention-days: 3
+
   build:
     needs: [list, again]
-    if: ${{ !cancelled() && needs.again.result == 'success' }}
+    if: ${{ !cancelled() && needs.list.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     permissions:
@@ -281,6 +273,16 @@ jobs:
         with:
           pattern: pieces-*
           path: pieces
+          merge-multiple: true
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: regions
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: done-*
+          path: lists
           merge-multiple: true
 
       - name: Check out the square builder
@@ -307,7 +309,10 @@ jobs:
           dart compile exe tool/build_road_squares.dart -o ../squares
           cd ..
           du -sh pieces
-          cp pieces/again/missing.txt missing.txt
+          mkdir -p lists
+          cat lists/*.txt 2>/dev/null | sort -u > done.txt || true
+          awk -F'\t' 'FILENAME == "done.txt" { done[$1]; next } !($1 in done) { print $1 }' \
+            done.txt regions.tsv > missing.txt
           echo "Regions not cut: $(wc -l < missing.txt)"; cat missing.txt
           /usr/bin/time -v ./squares build pieces out --built "$BUILT" 2>&1 \
             | grep -E "squares,|Elapsed|Maximum resident|rror"
