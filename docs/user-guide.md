@@ -76,15 +76,16 @@ The bar at the bottom has four tabs:
 | **Trips** | Your trips, in three tabs: Active, Upcoming and History. **Join** at the top joins a shared trip. |
 | **Map** | Every active trip's tasks as pins on a map, each trip in its own colour. |
 | **Calendar** | A month with your trips on their days, repeats included. |
-| **Settings** | A short list: Frequent places, Import a trip, **Travel and maps** (by car or on foot, map downloads), **Reminders and voice** (Reminder setup, Speak reminders, Trip Mode voice, the car), **Theme and language**, App updates, **About and help** (About GeoReminder, Terms of use, Privacy, Report a bug) and Delete all my data. The ones in bold open a page of their own. Every choice is kept after closing the app. |
+| **Settings** | A short list: Frequent places, Import a trip, **Travel and maps** (by car or on foot, map downloads), **Reminders and voice** (Reminder setup, the notification sound, Speak reminders, Trip Mode voice, the car), **Theme and language**, App updates, **About and help** (About GeoReminder, Terms of use, Privacy, Report a bug) and Delete all my data. The ones in bold open a page of their own. Every choice is kept after closing the app. |
 
 **App updates** (Android). When the app opens it asks once whether a newer version exists
 and, if so, says so at the bottom of the screen with an **Update** button. **Settings > App
 updates** shows the installed version, checks again, shows what is new, and downloads and
 installs the update with **Download and install**; Android asks you to confirm. The download
 shows its progress and goes on if you leave or close the app, and notifications say when it
-is ready to install and when the update is done. Your trips and settings are kept. Turn off **Check for updates when the app opens** to check only by
-hand. Full steps: [Install > Updating](install.md#updating).
+is ready to install and when the update is done. Your trips and settings are kept. From v0.13.2 a
+notification also says when a new version is out, at most once for each version. Turn off
+**Check for updates** to check only by hand. Full steps: [Install > Updating](install.md#updating).
 
 **Light or dark.** The app follows your phone's light or dark theme. To keep it in one look,
 open **Settings > Theme and language** and pick **Light** or **Dark**; **Same as phone** goes
@@ -494,6 +495,10 @@ speaker nothing is said. Turn it off to hear arrivals on the phone's speaker too
 is never said; the notification shows either way. A
 car connected only by USB is not counted as Bluetooth audio. iPhones don't tell an app
 where its sound goes, so the switch is not shown there.
+
+**Notification sound** (Android, from v0.13.2). **Settings > Reminders and voice > Notification
+sound** picks **Short modern notification** (the default), **Firm tactile click** or **The
+phone's own sound**, for arrival reminders, trip days and app updates. Tapping one plays it.
 
 ## Trip-day reminders
 

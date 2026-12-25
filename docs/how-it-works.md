@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.13.1**.
+is in a private repository; this page describes it as of **v0.13.2**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -141,6 +141,9 @@ stateDiagram-v2
   back, and only the ones that changed are cancelled or added. They use Android's inexact
   alarms, so no extra permission is needed; the price is that one can come a few minutes
   late on an idle phone.
+- **Notification sound** (Android, from v0.13.2). Android fixes the sound of a notification
+  channel when the channel is made, so each sound has its own channel. Picking another sound
+  makes the new channel, removes the old one and schedules the trip-day reminders again.
 
 ## The waiting rule
 
@@ -542,7 +545,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2421 tests at v0.13.1, with golden images of the main screens and
+   the full test suite (2436 tests at v0.13.2, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
@@ -617,5 +620,9 @@ the APK to Android's `PackageInstaller`, only while the app is on screen, becaus
 does not let an app in the background open the confirm screen. Android asks the user to
 confirm and checks that the new APK is signed with the same key. When the new version
 starts, a receiver for `MY_PACKAGE_REPLACED` posts "updated to version …" and deletes the
-download; any leftover is deleted the next time the app opens. A build for Google Play will leave this out,
+download; any leftover is deleted the next time the app opens.
+
+Since v0.13.2 a periodic `JobScheduler` job makes the same request about once a day while the
+app is closed, and posts one notification for each new version, not between 22:00 and 8:00.
+The **Check for updates** switch cancels the job. A build for Google Play will leave this out,
 because Play updates the app itself.

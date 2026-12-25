@@ -12,6 +12,14 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.13.2: notification sounds and update notifications
+
+- **Notification sounds** (Android). Two sounds of its own, or the phone's, picked in
+  **Settings > Reminders and voice**.
+- **A notification for a new version** (Android), about once a day with the app closed and
+  once for each version. The **Check for updates** switch turns it off.
+- **Installing an update** shows a progress bar from the tap on Install.
+
 ### v0.13.1: join by QR code
 
 - **QR code for sharing.** The share page shows the trip code as a QR code in the colours of
