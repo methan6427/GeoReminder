@@ -13,6 +13,11 @@ would leave the community closed in by the zone, the settlement's whole safety d
 is shortened instead. East Jerusalem is left out: its settlement compounds sit inside
 Palestinian neighbourhoods, and a safety distance there would close them off.
 
+A checkpoint is not a settlement. The main roads through the checkpoints in
+OPEN_CHECKPOINTS stay usable although a settlement's safety distance reaches them: the
+zone is cut open along those roads, up to OPEN_METRES from the checkpoint. The settlement
+itself, and CLOSED_METRES around it, is never opened.
+
 usage: python build_avoid_areas.py <region.osm.pbf> <wikidata.json> <out dir> [--buffer 500]
 
 <wikidata.json> is the answer of avoid-settlements.rq from query.wikidata.org. Writes
@@ -29,7 +34,7 @@ import sys
 import osmium
 import shapely
 from shapely import wkb
-from shapely.geometry import Point
+from shapely.geometry import LineString, Point
 
 WEST, SOUTH, EAST, NORTH = 34.85, 31.30, 35.62, 32.60
 CIRCLE_METRES = 250
@@ -40,6 +45,17 @@ KEEP_METRES = 300
 ZONE_SIMPLIFY_METRES = 20
 MAX_AREA_KM2 = 8.0
 SIMPLIFY_METRES = 10
+# Checkpoints on main roads Palestinians use that a safety distance reaches (lat, lng).
+OPEN_CHECKPOINTS = {
+    "Za'atara": (32.1161, 35.2564),
+    'Huwwara': (32.1780, 35.2734),
+}
+OPEN_METRES = 1500
+OPEN_NEAR_METRES = 150
+OPEN_HALF_WIDTH_METRES = 45
+CLOSED_METRES = 100
+# Secondary roads stay out: near these checkpoints they lead to settlements.
+MAIN_ROADS = {'trunk', 'primary', 'trunk_link', 'primary_link'}
 TOWN_PLACES = {'city', 'town', 'village', 'hamlet'}
 
 M_LAT = 110574.0
@@ -80,6 +96,7 @@ class Reader(osmium.SimpleHandler):
         super().__init__()
         self.places = []
         self.areas = []
+        self.main_roads = []
         self.jerusalem = None
         self.factory = osmium.geom.WKBFactory()
 
@@ -95,6 +112,19 @@ class Reader(osmium.SimpleHandler):
             'name_en': n.tags.get('name:en'),
             'arabic': bool(re.search('[\u0600-\u06ff]', n.tags.get('name', ''))),
         })
+
+    def way(self, w):
+        if w.tags.get('highway') not in MAIN_ROADS:
+            return
+        pts = [to_metres(n.lon, n.lat) for n in w.nodes if n.location.valid()]
+        if len(pts) < 2:
+            return
+        line = LineString(pts)
+        for name, (lat, lng) in OPEN_CHECKPOINTS.items():
+            if line.distance(Point(to_metres(lng, lat))) <= OPEN_METRES:
+                self.main_roads.append({
+                    'checkpoint': name, 'line': line,
+                    'road': w.tags.get('ref') or w.tags.get('name:en') or f'w{w.id}'})
 
     def area(self, a):
         tags = a.tags
@@ -138,6 +168,27 @@ def rings(shape, simplify_metres):
             ring.append([round(lat, 5), round(lng, 5)])
         out.append(ring)
     return out
+
+
+def open_roads(main_roads, report):
+    """The strips along the main roads through OPEN_CHECKPOINTS, on a flat map."""
+    strips = []
+    for name, (lat, lng) in OPEN_CHECKPOINTS.items():
+        at = Point(to_metres(lng, lat))
+        reach = at.buffer(OPEN_METRES)
+        roads = [r for r in main_roads if r['checkpoint'] == name]
+        # Only the roads that join up with the one at the checkpoint, a metre of slack.
+        clipped = shapely.union_all([r['line'].intersection(reach).buffer(1) for r in roads])
+        parts = list(clipped.geoms) if clipped.geom_type == 'MultiPolygon' else [clipped]
+        joined = [p for p in parts if not p.is_empty and p.distance(at) <= OPEN_NEAR_METRES]
+        if not joined:
+            sys.exit(f'no main road at the checkpoint {name}: not publishing')
+        joined = shapely.union_all(joined)
+        strips.append(joined.buffer(OPEN_HALF_WIDTH_METRES - 1))
+        report['open_checkpoints'].append({
+            'checkpoint': name, 'lat': lat, 'lng': lng,
+            'roads': sorted({r['road'] for r in roads if r['line'].intersects(joined)})})
+    return shapely.union_all(strips)
 
 
 def main(args):
@@ -198,7 +249,7 @@ def main(args):
 
     anchors = {}
     report = {'buffer_metres': buffer, 'settlements': [], 'left_out': [],
-              'towns_inside_safety_distance': []}
+              'towns_inside_safety_distance': [], 'open_checkpoints': []}
     for q, s in sorted(settlements.items(), key=lambda kv: kv[1]['label']):
         node = node_by_q.get(q)
         lng, lat = (node['lng'], node['lat']) if node else (s['lng'], s['lat'])
@@ -261,7 +312,7 @@ def main(args):
         if not grown:
             break
 
-    areas = []
+    settled = {}
     for q, (entry, pt) in anchors.items():
         got = parts[q]
         if got:
@@ -273,6 +324,13 @@ def main(args):
         else:
             shape = pt.buffer(CIRCLE_METRES, quad_segs=4)
             entry['how'] = f'circle of {CIRCLE_METRES} m'
+        settled[q] = shape
+    closed = shapely.union_all(list(settled.values())).buffer(CLOSED_METRES)
+    opened = open_roads(reader.main_roads, report).difference(closed)
+
+    areas = []
+    for q, (entry, pt) in anchors.items():
+        shape = settled[q]
         entry['km2'] = round(shape.area / 1e6, 3)
         # A Palestinian community near it keeps its roads: the safety zone is cut back
         # KEEP_METRES around the community's point. Where that would leave the community
@@ -298,6 +356,10 @@ def main(args):
                     d = shape.distance(community_pts[i])
                     own = min(own, max(0, int(d - KEEP_METRES) // 10 * 10))
         entry['buffer_metres'] = own
+        whole = zone if zone is not None else shape.buffer(own, quad_segs=4)
+        if whole.intersects(opened):
+            zone = whole.difference(opened)
+            entry['opened'] = 'main roads through a checkpoint'
         report['settlements'].append(entry)
         if zone is not None:
             for ring in rings(unflat(zone), ZONE_SIMPLIFY_METRES):
