@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "mawlid",
+  "name": {
+    "en": "Mawlid",
+    "ar": "المولد النبوي"
+  },
+  "greeting": {
+    "en": "Blessed Mawlid",
+    "ar": "المولد النبوي الشريف"
+  },
+  "colors": {
+    "header": "#0B3D2C",
+    "greeting": "#F2CE7E",
+    "title": "#FFFFFF"
+  },
+  "art": {
+    "header": "header.png",
+    "edge": "edge.png",
+    "icon": "icon.png"
+  }
+}

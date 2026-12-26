@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "ramadan",
+  "name": {
+    "en": "Ramadan",
+    "ar": "رمضان"
+  },
+  "greeting": {
+    "en": "Ramadan Kareem",
+    "ar": "رمضان كريم"
+  },
+  "colors": {
+    "header": "#10213F",
+    "greeting": "#E9C46A",
+    "title": "#FFFFFF"
+  },
+  "art": {
+    "header": "header.png",
+    "edge": "edge.png",
+    "icon": "icon.png"
+  }
+}

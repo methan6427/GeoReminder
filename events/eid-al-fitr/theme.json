@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "eid-al-fitr",
+  "name": {
+    "en": "Eid al-Fitr",
+    "ar": "عيد الفطر"
+  },
+  "greeting": {
+    "en": "Eid Mubarak",
+    "ar": "عيد فطر سعيد"
+  },
+  "colors": {
+    "header": "#07474C",
+    "greeting": "#FFE3B8",
+    "title": "#FFFFFF"
+  },
+  "art": {
+    "header": "header.png",
+    "edge": "edge.png",
+    "icon": "icon.png"
+  }
+}
