@@ -12,6 +12,14 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.13.7: a look for the holidays
+
+- **Six holidays** (Ramadan, Eid al-Fitr, Eid al-Adha, Mawlid, Christmas and Easter) each have
+  their own picture and greeting at the top of My trips, on their days only.
+- **The days of your country.** The days can differ from one country to another. The phone finds
+  its country itself; your location is not sent.
+- **New days and looks without a new version**, so the app can follow the day that is announced.
+
 ### v0.13.6: reliable news about updates
 
 - **Coming back to the app** now looks for a newer version too, not only opening it anew, and a

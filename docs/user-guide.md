@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.13.6.
+[Back to the README](../README.md) · This guide describes version 0.13.7.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The first run](#the-first-run)
@@ -152,6 +152,19 @@ scrolls.
 
 An empty list says so: "No active trips", "No upcoming trips". **New trip** on Upcoming
 starts the trip tomorrow, so it is listed where you made it; on Active it starts today.
+
+### Holidays on My trips
+
+From v0.13.7 the top of My trips gets its own picture and greeting on the days of Ramadan, Eid
+al-Fitr, Eid al-Adha, Mawlid, Christmas and Easter. A trip's page then has a thin pattern above
+the next stop, and Trip Mode shows the greeting once every stop is done. It comes on the first
+day and goes after the last one by itself; there is nothing to turn on or off, and the rest of
+the app stays as it is.
+
+The first day of Ramadan or Eid can differ from one country to another. When it does, and
+location is allowed, you see the days of the country you are in, once they were announced and
+entered. Without location, the usual days are used. Close to a border the phone can take the
+neighbouring country for yours.
 
 ### A trip's status
 
