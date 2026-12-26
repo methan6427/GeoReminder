@@ -12,6 +12,16 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.13.5: easier map and lists
+
+- **A tap no longer moves the place** you are choosing. Drag the map to move it; a double tap
+  zooms in around the pin.
+- **Icons for frequent places.** Pick one of 22, in **Settings > Frequent places** or right under
+  **Save as frequent place** when you add a task.
+- **Swipe between Active, Upcoming and History** on My trips. The tabs stay at the top.
+- **More room on the Map tab.** The panel of a chosen task is lower, and a tap beside the pins
+  lets go of the task.
+
 ### v0.13.4: new road maps within a day
 
 - **Road map updates** reach the phone within a day, and right after this update. Before, it
