@@ -15,7 +15,7 @@ with the Play Store has it). The phone's geofencing, which the reminders rely on
 Google Play services.
 
 1. On your phone, open the [latest release](https://github.com/methan6427/GeoReminder/releases/latest).
-2. Under **Assets**, tap `georeminder-v<version>.apk` (for example `georeminder-v0.13.5.apk`).
+2. Under **Assets**, tap `georeminder-v<version>.apk` (for example `georeminder-v0.13.6.apk`).
 3. Open the downloaded file, from the browser's download message or from the **Files** app.
 4. Android asks whether to allow installs from this source the first time. Tap **Settings**,
    turn on **Allow from this source** for your browser or file manager, then go back.
@@ -49,8 +49,9 @@ After that, updates need no uninstall.
 
 1. When the app opens and a newer version exists, it says so at the bottom of the screen.
    Tap **Update**, or open **Settings > App updates** at any time. From v0.13.2 a
-   notification says so too while the app is closed: it looks about once a day and tells you
-   once for each version, never between 22:00 and 8:00. Tap it to open App updates.
+   notification says so too while the app is closed: it looks a few times a day (about once a
+   day before v0.13.6) and tells you once for each version, never between 22:00 and 8:00. Tap
+   it to open App updates. This needs notifications to be allowed for GeoReminder.
 2. The screen shows the installed version, the new one and its notes. Tap
    **Download and install**.
 3. The first time, Android asks you to allow GeoReminder to install apps. The app explains
@@ -98,8 +99,8 @@ An iPhone download will be added here when it is ready. See the [roadmap](roadma
 Each release lists the file's SHA-256 checksum at the bottom of its notes. To check it on a
 computer:
 
-- Windows (PowerShell): `Get-FileHash georeminder-v0.13.5.apk -Algorithm SHA256`
-- macOS or Linux: `shasum -a 256 georeminder-v0.13.5.apk`
+- Windows (PowerShell): `Get-FileHash georeminder-v0.13.6.apk -Algorithm SHA256`
+- macOS or Linux: `shasum -a 256 georeminder-v0.13.6.apk`
 
 The result must match the checksum in the release notes. From v0.12.14 the app makes this
 check itself for updates it downloads.
