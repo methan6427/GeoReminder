@@ -331,8 +331,8 @@ These are the messages in **Settings > App updates** (Android, v0.10.5 and newer
   and Android wants several times that free while it installs, on top of the space it
   keeps in reserve. Free some space (for example delete videos or unused apps) and try
   again.
-- **"Could not reach the update server…":** no connection, or GitHub took too long. GitHub
-  also allows only 60 checks an hour from one network address; try again later.
+- **"Could not reach the update server…":** no connection, or GitHub took too long. Before
+  v0.13.8, GitHub also allowed only 60 checks an hour from one network address; try again later.
 - **"Waiting for a connection":** the phone lost its connection. The download goes on by
   itself when the connection is back; nothing to do.
 - **"The download did not finish.":** Android gave up on the download, for example after a
