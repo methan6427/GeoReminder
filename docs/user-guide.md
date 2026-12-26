@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.13.4.
+[Back to the README](../README.md) · This guide describes version 0.13.5.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The first run](#the-first-run)
@@ -147,6 +147,9 @@ example "2 of 5". Active and Upcoming cards have a circle in the trip's colour, 
 colour as its pins on the map. A
 new trip gets the colour the fewest active trips use; with more than eight, colours repeat.
 
+Tap a tab or swipe to the side to change the list. The tabs stay at the top while a list
+scrolls.
+
 An empty list says so: "No active trips", "No upcoming trips". **New trip** on Upcoming
 starts the trip tomorrow, so it is listed where you made it; on Active it starts today.
 
@@ -265,7 +268,8 @@ duration.
 
 The place picker opens from the task form.
 
-- The **pin stays in the middle**. Drag the map, or tap a spot, to move the place under it.
+- The **pin stays in the middle**. Drag the map to move the place under it. A tap does
+  nothing, so the place you found stays where it is; a double tap zooms in around the pin.
 - **While you type** (v0.12.9 and newer), your saved places that match the words show at
   once, by name or address, also offline. From three letters, places from the map show
   under them once you stop typing for a moment. Tap one to move the pin there and fill in
@@ -274,7 +278,8 @@ The place picker opens from the task form.
   Results near the pin come first; choosing one moves the pin there and fills in the
   address.
 - Your **frequent places** appear as chips under the search field. Tap one to use it.
-- **Save as frequent place** saves the place you are on for next time.
+- **Save as frequent place** saves the place you are on for next time. The icons show under the
+  checkbox: the one you tap is saved at once and shows on the place's chip.
 - A new place starts where the phone is (its last known position, then the first fresh
   one, unless you already moved the pin). Without a position it starts at the trip's place,
   or at Birzeit University. Changing a saved place keeps it under the pin.
@@ -288,8 +293,10 @@ The place picker opens from the task form.
 
 **Settings > Frequent places** lists the places you go to often: home, work, your pharmacy.
 
-- **Add place** opens the map to add one. You can rename or delete places here (deleting asks
-  first).
+- **Add place** opens the map to add one, with a name and one of 22 icons.
+- Edit a place to change its name, its icon or both. You can also delete places here (deleting
+  asks first).
+- Places saved before v0.13.5 keep the icon they had until you pick another.
 - Two frequent places can't have the same name ("Home", "home" and " HOME " count as the same).
 - A task keeps its own copy of the place. Renaming or deleting a frequent place later does not
   change tasks that already use it.
@@ -329,7 +336,7 @@ its pins are filled with it. The icon on a pin says the task's state:
 - With **All trips** shown, the card under the map says how many trips there are and how many tasks
   are left, until you tap a pin.
 - Tap a pin to see the task below the map, with its trip's name, **Complete** and
-  **Navigate**. Navigate opens a navigation screen inside the app: the map follows you
+  **Navigate**. Tap the map beside the pins to let go of the task. Navigate opens a navigation screen inside the app: the map follows you
   along the road route like a car's maps app, zoomed in to street level, turned so the road
   you are on points up and with you low on the map so more of the road ahead shows. While
   you move, your dot is an arrow pointing up; stopped, the map keeps the way it was turned.
