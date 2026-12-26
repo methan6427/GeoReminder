@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.13.5**.
+is in a private repository; this page describes it as of **v0.13.6**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -563,7 +563,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2477 tests at v0.13.5, with golden images of the main screens and
+   the full test suite (2484 tests at v0.13.6, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
@@ -640,7 +640,13 @@ confirm and checks that the new APK is signed with the same key. When the new ve
 starts, a receiver for `MY_PACKAGE_REPLACED` posts "updated to version …" and deletes the
 download; any leftover is deleted the next time the app opens.
 
-Since v0.13.2 a periodic `JobScheduler` job makes the same request about once a day while the
-app is closed, and posts one notification for each new version, not between 22:00 and 8:00.
+Since v0.13.6 the app also asks when it comes back to the front, if the last answer is over an
+hour old or the last check failed, and says the same version at most once in 24 hours while it
+stays in memory.
+
+Since v0.13.2 a periodic `JobScheduler` job makes the same request while the app is closed, and
+posts one notification for each new version, not between 22:00 and 8:00. Since v0.13.6 its
+period is 6 hours (24 before); a check that fails, or that falls while the app is on screen, is
+retried, and a version counts as said only when notifications are allowed for the app.
 The **Check for updates** switch cancels the job. A build for Google Play will leave this out,
 because Play updates the app itself.

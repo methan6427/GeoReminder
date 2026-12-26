@@ -12,6 +12,14 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.13.6: reliable news about updates
+
+- **Coming back to the app** now looks for a newer version too, not only opening it anew, and a
+  check that failed is made again.
+- **The update notification comes sooner** (Android): the app looks a few times a day while it
+  is closed, and tries again later when a check could not be made.
+- **Notifications turned off** no longer lose the news: it comes after you turn them on.
+
 ### v0.13.5: easier map and lists
 
 - **A tap no longer moves the place** you are choosing. Drag the map to move it; a double tap
