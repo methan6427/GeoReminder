@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "christmas",
+  "name": {
+    "en": "Christmas",
+    "ar": "عيد الميلاد"
+  },
+  "greeting": {
+    "en": "Merry Christmas",
+    "ar": "ميلاد مجيد"
+  },
+  "colors": {
+    "header": "#5A1020",
+    "greeting": "#F5CB78",
+    "title": "#FFFFFF"
+  },
+  "art": {
+    "header": "header.png",
+    "edge": "edge.png",
+    "icon": "icon.png"
+  }
+}

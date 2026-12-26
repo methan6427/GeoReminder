@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "easter",
+  "name": {
+    "en": "Easter",
+    "ar": "عيد الفصح"
+  },
+  "greeting": {
+    "en": "Happy Easter",
+    "ar": "فصح مجيد"
+  },
+  "colors": {
+    "header": "#43306B",
+    "greeting": "#FFDD8C",
+    "title": "#FFFFFF"
+  },
+  "art": {
+    "header": "header.png",
+    "edge": "edge.png",
+    "icon": "icon.png"
+  }
+}

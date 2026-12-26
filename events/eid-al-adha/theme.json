@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "eid-al-adha",
+  "name": {
+    "en": "Eid al-Adha",
+    "ar": "عيد الأضحى"
+  },
+  "greeting": {
+    "en": "Eid al-Adha Mubarak",
+    "ar": "عيد أضحى مبارك"
+  },
+  "colors": {
+    "header": "#4A2A16",
+    "greeting": "#F0C795",
+    "title": "#FFFFFF"
+  },
+  "art": {
+    "header": "header.png",
+    "edge": "edge.png",
+    "icon": "icon.png"
+  }
+}
