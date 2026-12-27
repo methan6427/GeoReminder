@@ -1,7 +1,7 @@
 # Holiday looks
 
 The app shows the look of a holiday on its days: a picture and a greeting at the top of
-My trips. It reads these files from this folder, at most twice a day, so a look can be
+My trips. It reads these files from this folder, usually twice a day at most, so a look can be
 changed without a new version of the app.
 
 - `events.json`: the holidays, whether each is `on`, its `revision`, and its usual days (`from`
@@ -11,6 +11,10 @@ changed without a new version of the app.
 - `<holiday>/header.png` (1344 x 576), `edge.png` (1344 x 30): 300 KB at most each.
 - `<holiday>/logo.png` (1024 x 1024, 300 KB at most, optional): the logo in the middle of the
   share code on the days of the holiday, from v0.13.9. Without it the everyday logo is used.
+
+From v0.13.11 a holiday also changes the icon on the home screen. Android only allows icons that
+are inside the app, so from that version a holiday whose icon is not inside the app does not show
+at all: a new holiday needs a new version of the app.
 
 To stop a holiday, set its `on` to `false`. Taking it out of the list is not enough: from v0.13.9
 a phone then uses the copy inside the app.
@@ -27,7 +31,7 @@ and add the new days.
 
 ## Which days a holiday shows
 
-The days come from the GeoReminder server, looked at once an hour at most, and can differ from
-one country to another. The phone works out by itself which country it is in, and does not send
-its location for this. The days in `events.json` count only when the server has none for that
-holiday, or was never reached.
+The days come from the GeoReminder server, looked at every time the app opens (once an hour at
+most before v0.13.11), and can differ from one country to another. The phone works out by itself
+which country it is in, and does not send its location for this. The days in `events.json` count
+only when the server has none for that holiday, or was never reached.
