@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.13.9.
+[Back to the README](../README.md) · This guide describes version 0.13.10.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The first run](#the-first-run)
@@ -85,8 +85,8 @@ updates** shows the installed version, checks again, shows what is new, and down
 installs the update with **Download and install**; Android asks you to confirm. The download
 shows its progress and goes on if you leave or close the app, and notifications say when it
 is ready to install and when the update is done. Your trips and settings are kept. A
-notification also says when a new version is out, once for each version. Turn off
-**Check for updates** to check only by hand. Full steps: [Install > Updating](install.md#updating).
+notification also says when a new version is out, once for each version. Full
+steps: [Install > Updating](install.md#updating).
 
 **Light or dark.** The app follows your phone's light or dark theme. To keep it in one look,
 open **Settings > Theme and language** and pick **Light** or **Dark**; **Same as phone** goes

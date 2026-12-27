@@ -12,6 +12,12 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.13.10: a newer version is always said
+
+- **No silent app any more.** An old **Check for updates** switch, once off, stopped the pop-up,
+  the notification and the line in Settings. The switch is gone, and what was saved is ignored.
+- **A failed check is tried again** after a few seconds, whatever the reason was.
+
 ### v0.13.9: New Year, and a logo for each holiday
 
 - **New Year 2027**: fireworks and a greeting at the top of My trips from 31 December to
