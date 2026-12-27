@@ -1,7 +1,19 @@
 {
   "format": 1,
-  "checkedDates": "2026-12-26",
+  "checkedDates": "2026-12-27",
   "events": [
+    {
+      "id": "new-year",
+      "on": true,
+      "revision": 1,
+      "theme": "new-year/theme.json",
+      "dates": [
+        {
+          "from": "2026-12-31",
+          "to": "2027-01-02"
+        }
+      ]
+    },
     {
       "id": "ramadan",
       "on": true,

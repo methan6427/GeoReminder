@@ -12,6 +12,14 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.13.9: New Year, and a logo for each holiday
+
+- **New Year 2027**: fireworks and a greeting at the top of My trips from 31 December to
+  2 January.
+- **A logo for each holiday** in the middle of the QR code when you share a trip on its days.
+- **A missed reminder fixed**: a reminder could be lost when the app and the background reminder
+  saved the same file at the same moment.
+
 ### v0.13.8: a newer version is said at once
 
 - **A pop-up when there is an update** (Android), every time you open the app or come back to it,

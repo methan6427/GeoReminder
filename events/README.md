@@ -9,10 +9,21 @@ changed without a new version of the app.
 - `<holiday>/theme.json`: the greeting in English and Arabic (40 letters at most) and the
   colours. A text colour must have a contrast of 4.5:1 or more with the header colour.
 - `<holiday>/header.png` (1344 x 576), `edge.png` (1344 x 30): 300 KB at most each.
+- `<holiday>/logo.png` (1024 x 1024, 300 KB at most, optional): the logo in the middle of the
+  share code on the days of the holiday, from v0.13.9. Without it the everyday logo is used.
+
+To stop a holiday, set its `on` to `false`. Taking it out of the list is not enough: from v0.13.9
+a phone then uses the copy inside the app.
 
 After any change inside a holiday's folder, raise its `revision` in `events.json` in the same
 commit. The app refuses the whole change when one file has a mistake, and keeps the last good
 copy.
+
+## New Year, once a year
+
+The year is written in the New Year look. Before the next one, change it in both greetings of
+`new-year/theme.json`, in `new-year/header.png` and in `new-year/logo.png`, raise the `revision`,
+and add the new days.
 
 ## Which days a holiday shows
 

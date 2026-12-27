@@ -17,6 +17,7 @@
   "art": {
     "header": "header.png",
     "edge": "edge.png",
-    "icon": "icon.png"
+    "icon": "icon.png",
+    "logo": "logo.png"
   }
 }

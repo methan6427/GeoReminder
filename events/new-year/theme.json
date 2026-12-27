@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "id": "new-year",
+  "name": {
+    "en": "New Year",
+    "ar": "رأس السنة"
+  },
+  "greeting": {
+    "en": "Happy New Year 2027",
+    "ar": "سنة جديدة سعيدة 2027"
+  },
+  "colors": {
+    "header": "#1B2F86",
+    "greeting": "#FFD978",
+    "title": "#FFFFFF"
+  },
+  "art": {
+    "header": "header.png",
+    "edge": "edge.png",
+    "icon": "icon.png",
+    "logo": "logo.png"
+  }
+}

@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.13.8.
+[Back to the README](../README.md) · This guide describes version 0.13.9.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The first run](#the-first-run)
@@ -161,6 +161,10 @@ al-Fitr, Eid al-Adha, Mawlid, Christmas and Easter. A trip's page then has a thi
 the next stop, and Trip Mode shows the greeting once every stop is done. It comes on the first
 day and goes after the last one by itself; there is nothing to turn on or off, and the rest of
 the app stays as it is.
+
+From v0.13.9 there is also a look for New Year, from 31 December to 2 January, and the logo in the
+middle of the QR code you share is the one of the holiday on its days. The app's icon on your
+phone stays the same.
 
 The first day of Ramadan or Eid can differ from one country to another. When it does, and
 location is allowed, you see the days of the country you are in, once they were announced and
