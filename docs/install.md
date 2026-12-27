@@ -15,7 +15,7 @@ with the Play Store has it). The phone's geofencing, which the reminders rely on
 Google Play services.
 
 1. On your phone, open the [latest release](https://github.com/methan6427/GeoReminder/releases/latest).
-2. Under **Assets**, tap `georeminder-v<version>.apk` (for example `georeminder-v0.13.9.apk`).
+2. Under **Assets**, tap `georeminder-v<version>.apk` (for example `georeminder-v0.13.10.apk`).
 3. Open the downloaded file, from the browser's download message or from the **Files** app.
 4. Android asks whether to allow installs from this source the first time. Tap **Settings**,
    turn on **Allow from this source** for your browser or file manager, then go back.
@@ -70,8 +70,9 @@ After that, updates need no uninstall.
    updated to version …**; tap it to open the app. Your trips, tasks, places and settings are
    kept, and reminders are set up again by themselves.
 
-To stop these checks, turn off **Check for updates** on the App updates screen (called
-**Check for updates when the app opens** before v0.13.2). You can still check by hand there.
+From v0.13.10 the app always says when there is a newer version. Older versions had a **Check for
+updates** switch on the App updates screen; if it was off, the app stayed silent. If yours never
+said that there is an update, open **Settings > App updates** once and install the newest version.
 
 **By hand.** Download the new APK from
 [Releases](https://github.com/methan6427/GeoReminder/releases/latest), open it and tap
@@ -100,8 +101,8 @@ An iPhone download will be added here when it is ready. See the [roadmap](roadma
 Each release lists the file's SHA-256 checksum at the bottom of its notes. To check it on a
 computer:
 
-- Windows (PowerShell): `Get-FileHash georeminder-v0.13.9.apk -Algorithm SHA256`
-- macOS or Linux: `shasum -a 256 georeminder-v0.13.9.apk`
+- Windows (PowerShell): `Get-FileHash georeminder-v0.13.10.apk -Algorithm SHA256`
+- macOS or Linux: `shasum -a 256 georeminder-v0.13.10.apk`
 
 The result must match the checksum in the release notes. From v0.12.14 the app makes this
 check itself for updates it downloads.
