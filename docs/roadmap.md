@@ -12,6 +12,14 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.13.11: the logo of the holiday everywhere
+
+- **The icon on the home screen changes with the holiday** (Android), and so do the start screen
+  and the logo on the welcome. They go back after the last day.
+- **Always together**: a holiday whose icon is not inside the app does not show at all.
+- **Faster**: a holiday turned on or off by us follows within seconds of the next opening, not
+  after hours.
+
 ### v0.13.10: a newer version is always said
 
 - **No silent app any more.** An old **Check for updates** switch, once off, stopped the pop-up,

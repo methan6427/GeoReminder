@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.13.10.
+[Back to the README](../README.md) · This guide describes version 0.13.11.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The first run](#the-first-run)
@@ -162,9 +162,13 @@ the next stop, and Trip Mode shows the greeting once every stop is done. It come
 day and goes after the last one by itself; there is nothing to turn on or off, and the rest of
 the app stays as it is.
 
-From v0.13.9 there is also a look for New Year, this time from 27 December to 3 January, and the logo in the
-middle of the QR code you share is the one of the holiday on its days. The app's icon on your
-phone stays the same.
+From v0.13.9 the app also has a look for New Year, for the years it is turned on, and the logo in
+the middle of the QR code you share is the one of the holiday on its days.
+
+From v0.13.11 (Android) the icon on your home screen, the start screen (Android 12 and later) and
+the logo on the welcome change together with the look, and go back after the last day. The icon
+changes when you leave the app, never while you use it. With some home screen apps the icon you
+placed may move or be removed when it changes; it is always in the list of all apps.
 
 The first day of Ramadan or Eid can differ from one country to another. When it does, and
 location is allowed, you see the days of the country you are in, once they were announced and
