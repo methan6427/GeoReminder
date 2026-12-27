@@ -162,7 +162,7 @@ the next stop, and Trip Mode shows the greeting once every stop is done. It come
 day and goes after the last one by itself; there is nothing to turn on or off, and the rest of
 the app stays as it is.
 
-From v0.13.9 there is also a look for New Year, from 31 December to 2 January, and the logo in the
+From v0.13.9 there is also a look for New Year, this time from 27 December to 3 January, and the logo in the
 middle of the QR code you share is the one of the holiday on its days. The app's icon on your
 phone stays the same.
 
