@@ -12,6 +12,15 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.13.8: a newer version is said at once
+
+- **A pop-up when there is an update** (Android), every time you open the app or come back to it,
+  until you tap Update or Later. It never covers Trip Mode.
+- **A notification too**, once for each version. With the app closed it now looks about every
+  15 minutes, at any hour.
+- **No silence on a busy mobile network**: when GitHub refuses to answer because too many phones
+  share an address, the app reads the version another way.
+
 ### v0.13.7: a look for the holidays
 
 - **Six holidays** (Ramadan, Eid al-Fitr, Eid al-Adha, Mawlid, Christmas and Easter) each have

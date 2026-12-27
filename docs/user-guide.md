@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.13.7.
+[Back to the README](../README.md) · This guide describes version 0.13.8.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The first run](#the-first-run)
@@ -78,13 +78,14 @@ The bar at the bottom has four tabs:
 | **Calendar** | A month with your trips on their days, repeats included. |
 | **Settings** | A short list: Frequent places, Import a trip, **Travel and maps** (by car or on foot, map downloads), **Reminders and voice** (Reminder setup, the notification sound, Speak reminders, Trip Mode voice, the car), **Theme and language**, App updates, **About and help** (About GeoReminder, Terms of use, Privacy, Report a bug) and Delete all my data. The ones in bold open a page of their own. Every choice is kept after closing the app. |
 
-**App updates** (Android). When the app opens, and from v0.13.6 also when you come back to it,
-it asks whether a newer version exists and, if so, says so at the bottom of the screen with an **Update** button. **Settings > App
+**App updates** (Android). Every time you open the app or come back to it, it asks whether a
+newer version exists. If so, a pop-up says so and stays until you tap **Update** or **Later**
+(before v0.13.8, a short message at the bottom of the screen). **Settings > App
 updates** shows the installed version, checks again, shows what is new, and downloads and
 installs the update with **Download and install**; Android asks you to confirm. The download
 shows its progress and goes on if you leave or close the app, and notifications say when it
-is ready to install and when the update is done. Your trips and settings are kept. From v0.13.2 a
-notification also says when a new version is out, at most once for each version. Turn off
+is ready to install and when the update is done. Your trips and settings are kept. A
+notification also says when a new version is out, once for each version. Turn off
 **Check for updates** to check only by hand. Full steps: [Install > Updating](install.md#updating).
 
 **Light or dark.** The app follows your phone's light or dark theme. To keep it in one look,
