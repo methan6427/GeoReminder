@@ -4,7 +4,7 @@
   "events": [
     {
       "id": "new-year",
-      "on": false,
+      "on": true,
       "revision": 1,
       "theme": "new-year/theme.json",
       "dates": [
