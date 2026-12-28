@@ -14,7 +14,10 @@ changed without a new version of the app.
 
 From v0.13.11 a holiday also changes the icon on the home screen. Android only allows icons that
 are inside the app, so from that version a holiday whose icon is not inside the app does not show
-at all: a new holiday needs a new version of the app.
+at all: a new holiday needs a new version of the app. From v0.13.12 the same is true for the
+drawn logo of the start screen, and the look, the icon and the start screen change together,
+once the user has left the app. In the released v0.13.11 and v0.13.12 a fault kept the icon from
+changing, so all of this works from v0.13.13.
 
 To stop a holiday, set its `on` to `false`. Taking it out of the list is not enough: from v0.13.9
 a phone then uses the copy inside the app.

@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.13.11.
+[Back to the README](../README.md) · This guide describes version 0.13.13.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The first run](#the-first-run)
@@ -85,7 +85,8 @@ updates** shows the installed version, checks again, shows what is new, and down
 installs the update with **Download and install**; Android asks you to confirm. The download
 shows its progress and goes on if you leave or close the app, and notifications say when it
 is ready to install and when the update is done. Your trips and settings are kept. A
-notification also says when a new version is out, once for each version. Full
+notification also says when a new version is out, once for each version, and from v0.13.13 also
+while the phone sleeps, if the app's battery use is unrestricted. Full
 steps: [Install > Updating](install.md#updating).
 
 **Light or dark.** The app follows your phone's light or dark theme. To keep it in one look,
@@ -169,6 +170,14 @@ From v0.13.11 (Android) the icon on your home screen, the start screen (Android 
 the logo on the welcome change together with the look, and go back after the last day. The icon
 changes when you leave the app, never while you use it. With some home screen apps the icon you
 placed may move or be removed when it changes; it is always in the list of all apps.
+
+From v0.13.12 the start screen draws the logo, on the days of a holiday the one of that holiday.
+Before Android 12 the logo stands still. The look, the icon and the start screen change at the
+same moment: after you leave the app. So the first time you open the app on a holiday it can
+still look ordinary, and the next time you open it all three are there. They go back in the
+same way after the last day.
+
+In v0.13.11 and v0.13.12 a fault kept the icon from changing, so these changes work from v0.13.13.
 
 The first day of Ramadan or Eid can differ from one country to another. When it does, and
 location is allowed, you see the days of the country you are in, once they were announced and
