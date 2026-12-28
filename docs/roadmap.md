@@ -12,6 +12,14 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.13.13: the holiday icon works, and updates are said while the phone sleeps
+
+- **The icon, the look and the start screen of a holiday really change** (Android). A fault kept
+  the icon of v0.13.11 and v0.13.12 from ever changing in the released app, and in v0.13.12 the
+  look and the start screen with it.
+- **The notification of a new version also comes while the phone sleeps** with the app closed, if
+  the app's battery use is unrestricted. Android still picks the exact moment.
+
 ### v0.13.12: the start screen draws the logo
 
 - **The logo is drawn when the app starts** (Android 12 and later): the lower line, the arc over

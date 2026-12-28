@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.13.12.
+[Back to the README](../README.md) · This guide describes version 0.13.13.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The first run](#the-first-run)
@@ -85,7 +85,8 @@ updates** shows the installed version, checks again, shows what is new, and down
 installs the update with **Download and install**; Android asks you to confirm. The download
 shows its progress and goes on if you leave or close the app, and notifications say when it
 is ready to install and when the update is done. Your trips and settings are kept. A
-notification also says when a new version is out, once for each version. Full
+notification also says when a new version is out, once for each version, and from v0.13.13 also
+while the phone sleeps, if the app's battery use is unrestricted. Full
 steps: [Install > Updating](install.md#updating).
 
 **Light or dark.** The app follows your phone's light or dark theme. To keep it in one look,
@@ -175,6 +176,8 @@ Before Android 12 the logo stands still. The look, the icon and the start screen
 same moment: after you leave the app. So the first time you open the app on a holiday it can
 still look ordinary, and the next time you open it all three are there. They go back in the
 same way after the last day.
+
+In v0.13.11 and v0.13.12 a fault kept the icon from changing, so these changes work from v0.13.13.
 
 The first day of Ramadan or Eid can differ from one country to another. When it does, and
 location is allowed, you see the days of the country you are in, once they were announced and

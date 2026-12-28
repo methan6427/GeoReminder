@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.13.12**.
+is in a private repository; this page describes it as of **v0.13.13**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -563,7 +563,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2646 tests at v0.13.12, with golden images of the main screens and
+   the full test suite (2648 tests at v0.13.13, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
@@ -648,6 +648,9 @@ Since v0.13.2 a periodic `JobScheduler` job makes the same request while the app
 posts one notification for each new version, not between 22:00 and 8:00. Since v0.13.6 its
 period is 6 hours (24 before); a check that fails, or that falls while the app is on screen, is
 retried, and a version counts as said only when notifications are allowed for the app.
+From v0.13.8 the period is 15 minutes. From v0.13.13 an inexact alarm that is allowed while the
+phone sleeps makes the same check, because Android holds jobs back then. In deep sleep the app has
+a connection only when its battery use is unrestricted.
 Before v0.13.10 a **Check for updates** switch could cancel the job, and also the notice in the
 app; from v0.13.10 there is no switch and a new version is always said. A build for Google Play will leave this out,
 because Play updates the app itself.

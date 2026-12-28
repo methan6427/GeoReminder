@@ -15,7 +15,7 @@ with the Play Store has it). The phone's geofencing, which the reminders rely on
 Google Play services.
 
 1. On your phone, open the [latest release](https://github.com/methan6427/GeoReminder/releases/latest).
-2. Under **Assets**, tap `georeminder-v<version>.apk` (for example `georeminder-v0.13.12.apk`).
+2. Under **Assets**, tap `georeminder-v<version>.apk` (for example `georeminder-v0.13.13.apk`).
 3. Open the downloaded file, from the browser's download message or from the **Files** app.
 4. Android asks whether to allow installs from this source the first time. Tap **Settings**,
    turn on **Allow from this source** for your browser or file manager, then go back.
@@ -51,7 +51,8 @@ After that, updates need no uninstall.
    Tap **Update**, or **Later** to be told again the next time you open the app. You can also
    open **Settings > App updates** at any time. A notification says so too, once for each
    version. With the app closed it looks about every 15 minutes, though Android can make that
-   later. Tap it to open App updates. This needs notifications to be allowed for GeoReminder.
+   later. From v0.13.13 it also looks while the phone sleeps, if the app's battery use is
+   unrestricted. After you force-stop the app it does not look until you open it. Tap it to open App updates. This needs notifications to be allowed for GeoReminder.
    Versions before v0.13.8 look less often: open **Settings > App updates** there.
 2. The screen shows the installed version, the new one and its notes. Tap
    **Download and install**.
@@ -101,8 +102,8 @@ An iPhone download will be added here when it is ready. See the [roadmap](roadma
 Each release lists the file's SHA-256 checksum at the bottom of its notes. To check it on a
 computer:
 
-- Windows (PowerShell): `Get-FileHash georeminder-v0.13.12.apk -Algorithm SHA256`
-- macOS or Linux: `shasum -a 256 georeminder-v0.13.12.apk`
+- Windows (PowerShell): `Get-FileHash georeminder-v0.13.13.apk -Algorithm SHA256`
+- macOS or Linux: `shasum -a 256 georeminder-v0.13.13.apk`
 
 The result must match the checksum in the release notes. From v0.12.14 the app makes this
 check itself for updates it downloads.
