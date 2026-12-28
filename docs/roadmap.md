@@ -12,6 +12,14 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.13.12: the start screen draws the logo
+
+- **The logo is drawn when the app starts** (Android 12 and later): the lower line, the arc over
+  the top, the four stops one by one, then the pin with a small bounce.
+- **Every holiday has its own**, with its logo and colour. Before Android 12 it stands still.
+- **Look, icon and start screen change at the same moment**, once you leave the app, or not at
+  all.
+
 ### v0.13.11: the logo of the holiday everywhere
 
 - **The icon on the home screen changes with the holiday** (Android), and so do the start screen
