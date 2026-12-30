@@ -51,6 +51,7 @@ Everything is kept in the app's private storage on the phone. Other apps can't r
 | Your light/dark choice, your language choice, the Trip Mode voice you picked and its language, by car or on foot, whether the app checks for updates, the notification sound you picked, and whether the first-launch setup was already offered | `settings.json` |
 | Roads from OpenStreetMap around your trips, for routes and the suggested order. They hold only public map data, nothing about you or your trips | the app's `roads` folder, compressed, under 50 MB; older roads are removed first |
 | The newest 10 errors the app could not handle (from v0.12.11), a reminder that failed while the app was closed included (from v0.12.14): what kind of error, its first line and a few lines of where in the app it happened, with quoted text, numbers, ids and emails taken out, so no places, trips or names are kept | `errors.json`; emptied once the errors are sent |
+| Why the map last did not load (from v0.13.14): what kind of connection problem, never which part of the map | `map_errors.json`; emptied once it is sent with a bug report |
 | A downloaded update (Android), only until Android has installed it | the app's `updates` folder; deleted after the install, and the next time the app opens |
 
 Only that one last position is kept, and it is replaced each time. There is no history of
@@ -208,6 +209,9 @@ problem. Nothing is sent until you tap **Send**.
 - **Errors (from v0.12.11):** if the app ran into errors, the next time it opens it asks
   once whether to send them. **Review and send** opens Report a bug with the errors shown
   above your text; you can remove them, and they are sent as part of the report text only
+  when you tap **Send**.
+- **Why the map did not load (from v0.13.14):** if the map failed to load, Report a bug shows
+  the reason above your text, without any place in it. You can remove it, and it is sent only
   when you tap **Send**.
 - **Limits:** a phone can send at most 5 reports and 25 files a day. From v0.12.11 the
   server also takes no new files once 800 MB are stored in all, so the free storage it

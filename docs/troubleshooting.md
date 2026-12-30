@@ -178,6 +178,11 @@ The map pictures come from OpenStreetMap over the internet. Without a connection
 grey and the app shows "You're offline". Everything else works offline: you can still move
 the pin and save a place in the place picker, and reminders still come.
 
+On slow mobile data the map fills from the middle of the screen outwards and can take a while.
+Versions before v0.13.14 could leave it empty there: update the app. If it stays empty, use
+**Settings > About and help > Report a bug**: the app adds why the map did not load, and you
+can read that and take it out before you send.
+
 ## Address search finds nothing
 
 - Places suggested while you type need three letters and a short pause. The full search

@@ -12,6 +12,15 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.13.14: the map loads on slow mobile data
+
+- **The map no longer stays empty on slow mobile data.** All maps share at most 6 connections to
+  the map server, where Trip Mode could open over a hundred that blocked each other. What is in
+  the middle of the screen loads first.
+- **From Wi-Fi to mobile data** the map goes on loading over a new connection.
+- **Report a bug** can say why the map did not load. The reason holds no place, and you can take
+  it out before you send.
+
 ### v0.13.13: the holiday icon works, and updates are said while the phone sleeps
 
 - **The icon, the look and the start screen of a holiday really change** (Android). A fault kept
