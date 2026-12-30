@@ -33,8 +33,8 @@
   only when you write one in **Settings > About and help > Report a bug** and tap **Send** (from v0.12.4).
   From v0.12.11, errors the app runs into are kept on the phone, and the next time it opens
   it offers to send them as a bug report. Nothing is sent unless you send it.
-- From v0.12.5 the app counts how many phones have it: a random number, the app version and
-  the phone model, with no account and nothing about you or your trips. **Settings > Delete
+- From v0.12.5 the app counts how many phones have it: a number made for this app, the app
+  version and the phone model, with no account and nothing about you or your trips. **Settings > Delete
   all my data** removes it from the server.
 
 ## What is stored, and where
@@ -228,17 +228,21 @@ problem. Nothing is sent until you tap **Send**.
 From v0.12.5 the app counts how many phones have it, so the team knows how many people use
 it and which versions to keep working.
 
-- **What is sent:** a random number made on the phone the first time the app opens after
-  the welcome, the app version, the phone's Android version, maker and model, and where the
+- **What is sent:** a number made for this app on the phone, the app version, the phone's
+  Android version, maker and model, and where the
   app came from (the APK from this repository, or Google Play). Not your location, trips,
   tasks, places or nickname, and no sign-in. The number is not linked to sharing or to bug
   reports.
+- **The number:** from v0.13.15, on Android, it is made from the ID Android gives this app, in a
+  way that can't be turned back, so nobody can read your phone's own ID from it. It stays the
+  same if you clear the app's data or install the app again, so your phone is counted once. A
+  factory reset gives a new one. Before v0.13.15, and on an iPhone, it is a random number.
 - **When:** when the app opens, at most once a day, and after an update. If it can't be
   sent, nothing is shown and it is sent next time. Development builds are never counted.
 - **Where it goes:** the GeoReminder server (Supabase). Only the GeoReminder team can read
   it; the app itself can only add or remove its own number.
 - **How long it is kept:** a phone that has not opened the app for 400 days is removed.
 - **Removing it:** **Settings > Delete all my data** removes this phone from the server. If
-  you keep using the app after that, it is counted again under a new random number. From
+  you keep using the app after that, it is counted again from that day. From
   v0.12.6 there is no separate switch for the count; a phone that turned it off in v0.12.5
   stays off.
