@@ -12,6 +12,13 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.13.15: each phone is counted once
+
+- **Clearing the app's data no longer counts the same phone again** (Android). The number the app
+  sends for the install count stays the same on one phone, and nobody can read the phone's own ID
+  from it. Phones counted already keep their first day.
+- **Emulators are not counted.**
+
 ### v0.13.14: the map loads on slow mobile data
 
 - **The map no longer stays empty on slow mobile data.** All maps share at most 6 connections to

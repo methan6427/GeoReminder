@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.13.14**.
+is in a private repository; this page describes it as of **v0.13.15**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -569,7 +569,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2662 tests at v0.13.14, with golden images of the main screens and
+   the full test suite (2667 tests at v0.13.15, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
@@ -613,11 +613,15 @@ send them; Review and send opens Report a bug with the text filled in, and the f
 emptied once the report is sent. Delete all my data deletes it. Since v0.12.14 it also holds
 a reminder that failed while the app was closed.
 
-**Install count (v0.12.5).** After the welcome, the app makes a random install id and keeps
-it in `install.json`. When it opens, at most once a UTC day and after an update, it calls
+**Install count (v0.12.5).** After the welcome, the app takes its install id and keeps it in
+`install.json`. Since v0.13.15, on Android, the id is a one-way hash (SHA-256) of the id Android
+gives this app, so it stays the same after the app's data is cleared and the phone is counted
+once. The Android id itself never leaves the phone. A phone counted before under a random id is
+moved to the new one by `move_install`, with its first day kept. An iPhone keeps a random id.
+When the app opens, at most once a UTC day and after an update, it calls
 the server function `register_install` with the id, the app version, the phone description
-and the channel (GitHub, Google Play or iPhone), with no sign-in. The function adds the id
-the first time and otherwise moves its last-seen time on, counting each new day once; new
+and the channel (GitHub, Google Play or iPhone), with no sign-in. Emulators are
+not counted. The function adds the id the first time and otherwise moves its last-seen time on, counting each new day once; new
 ids are capped at 100 an hour and 500 a day for the whole project, since the public key is
 in every APK.
 No client can read the table: only the developers' portal, on its server, reads it. Delete
