@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.13.13**.
+is in a private repository; this page describes it as of **v0.13.14**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -482,6 +482,12 @@ same form as in `trips.json`. The app writes one trip per file and reads files w
 - Since v0.12.11, when squares fail to download, the map shows a notice in English or
   Arabic, keeps the squares it has, retries every 20 seconds and clears the notice once a
   square loads. The Map tab and place picker offline banners also clear once squares load.
+- Since v0.13.14 all maps in the app share at most 6 connections to the map server. Before,
+  each map opened its own, over a hundred at once in Trip Mode, and on slow mobile data they
+  blocked each other. The square nearest to the middle of the screen loads first, a waiting
+  square that left the map is not fetched, and a connection on which nothing comes any more, as
+  after going from Wi-Fi to mobile data, is replaced. Squares are never downloaded ahead along
+  a route: the OpenStreetMap tile policy does not allow it.
 - Address search uses Nominatim, following its usage policy: it runs only when the user
   presses search, at most one request per second, with an identifying User-Agent, and
   repeated searches are answered from memory.
@@ -563,7 +569,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2648 tests at v0.13.13, with golden images of the main screens and
+   the full test suite (2662 tests at v0.13.14, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.
