@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.13.15**.
+is in a private repository; this page describes it as of **v0.13.16**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -213,9 +213,9 @@ downloads only the bytes of the squares it needs.
 
 **Which squares.** The app reads `squares.json` first, then:
 
-- around the user, in the background as they move: the main roads within 250 km and every
-  road within 50 km, nearest first, up to 50 MB (the square the user is in is always kept
-  whole);
+- around the user, in the background as they move: every road within 250 km, nearest
+  first, up to 100 MB (the square the user is in is always kept whole). Before v0.13.16 it was
+  the main roads within 250 km and every road within 50 km, up to 50 MB;
 - for a route or a trip's distances: every road near each place, and the main roads along
   the way between places far apart (within a fifth of each leg's length of its straight
   line). Since v0.13.3, when there is no route that way, the main roads up to 120 km to each
@@ -488,6 +488,11 @@ same form as in `trips.json`. The app writes one trip per file and reads files w
   square that left the map is not fetched, and a connection on which nothing comes any more, as
   after going from Wi-Fi to mobile data, is replaced. Squares are never downloaded ahead along
   a route: the OpenStreetMap tile policy does not allow it.
+- Since v0.13.16, when a square fails or takes longer than a second, the app draws the map itself
+  from the road data on the phone: the roads by their kind and the street names, in the light
+  and the dark look, under the usual squares. It covers the 250 km around the user, on every map
+  in the app. It has no buildings, shops, town names or water. Two seconds after the
+  connection comes back the squares still missing are asked for again.
 - Address search uses Nominatim, following its usage policy: it runs only when the user
   presses search, at most one request per second, with an identifying User-Agent, and
   repeated searches are answered from memory.
@@ -569,7 +574,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2667 tests at v0.13.15, with golden images of the main screens and
+   the full test suite (2694 tests at v0.13.16, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.

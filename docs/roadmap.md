@@ -12,6 +12,16 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.13.16: a map with no connection
+
+- **The map is no longer empty with no connection.** The app draws the roads and street names
+  from the road data on the phone, in Trip Mode, on the Map tab and in the place picker. When the
+  connection comes back, the usual map does too.
+- **Every road within 250 km of you is kept on the phone**, not only within 50 km: about 50 MB, up
+  to 100 MB.
+- **Trip Mode shows the note of the task** in small text beside the distance. A long note
+  scrolls in its place.
+
 ### v0.13.15: each phone is counted once
 
 - **Clearing the app's data no longer counts the same phone again** (Android). The number the app

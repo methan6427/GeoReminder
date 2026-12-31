@@ -174,9 +174,14 @@ Trip Mode still works without your position; it just can't show the distance.
 
 ## The map is blank or grey
 
-The map pictures come from OpenStreetMap over the internet. Without a connection the map is
-grey and the app shows "You're offline". Everything else works offline: you can still move
-the pin and save a place in the place picker, and reminders still come.
+The map pictures come from OpenStreetMap over the internet. Without a connection the app
+shows "You're offline" and draws the roads and street names from the road data on the phone
+(v0.13.16 and newer). Everything else works offline: you can still move the pin and save a place
+in the place picker, and reminders still come.
+
+If the map is still empty offline, the roads are not on the phone yet. Open the app on Wi-Fi for
+a few minutes; **Settings > Travel and maps** shows their size. Further than 250 km from where you
+last had a connection the map can stay empty.
 
 On slow mobile data the map fills from the middle of the screen outwards and can take a while.
 Versions before v0.13.14 could leave it empty there: update the app. If it stays empty, use

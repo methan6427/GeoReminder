@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.13.15.
+[Back to the README](../README.md) · This guide describes version 0.13.16.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The first run](#the-first-run)
@@ -317,8 +317,9 @@ The place picker opens from the task form.
 - **Locate me** (the button at the top right of the map) moves the pin to where you are. Before the
   first fix it says "Finding your location…"; with location off or not allowed it says so
   and points to **Settings > Reminders and voice**. It works offline too.
-- Without internet the map may stay blank and search won't work, but you can still move the
-  pin and save the place. A "You're offline" banner says so.
+- Without internet the map shows the roads and street names saved on the phone, and search may
+  not find addresses. You can still move the pin and save the place. A "You're offline" banner
+  says so.
 
 ## Frequent places
 
@@ -409,8 +410,8 @@ the suggested order, the route line on the Map tab, and Trip Mode.
 degree (about 100 km) and hosted free on this repository's GitHub releases. The app
 downloads only the squares it needs and keeps them on the phone, where they work offline:
 
-- **Around you**, by themselves: the main roads within 250 km and every road nearby (up to
-  50 MB). **Settings > Travel and maps > Maps around you** shows their size; **Delete** removes them,
+- **Around you**, by themselves: every road within 250 km (about 50 MB, up to
+  100 MB). **Settings > Travel and maps > Maps around you** shows their size; **Delete** removes them,
   and they download again the next time the app knows where you are.
 - **For a route**, the first time it is in a new area: the note says "Downloading roads and
   finding the route…" meanwhile.
@@ -578,7 +579,8 @@ planned trip, or resumes a paused one.
 
 - **The next turn** is at the top, with how far it is ("120 m", "Turn left onto Main Street").
 - **The next stop** is in the panel at the bottom: the next task you can do now, in the
-  suggested order, with its distance ("1.2 km") and its reminder radius.
+  suggested order, with its distance ("1.2 km") and its reminder radius. The task's note
+  stands beside the distance in small text; drag a long note up or down to read all of it.
 - **Route.** Between them, a map shows the road route to the stop with its length ("1.4 km by
   road"). Tap that note for all the steps. See [Road routes and directions](#road-routes-and-directions).
   - The map follows you like a car's maps app: zoomed in to street level, turned so the
@@ -588,8 +590,9 @@ planned trip, or resumes a paused one.
   - Dragging or zooming the map stops following and shows a re-centre button. Three
     seconds after your last finger lifts, the map is back on your arrow by itself, close in
     and turned the way you go; the re-centre button comes back at once.
-  - Offline, the map keeps showing the parts already seen. Trip Mode loads a little more
-    around the edges, so the roads a turn or two away stay when the connection drops.
+  - Offline, the map keeps showing the parts already seen. Everywhere else within 250 km it
+    draws the roads and street names from the road data on the phone, without buildings, shops
+    or town names. The usual map comes back with the connection.
   - The next turn shows only after you have passed the current one.
   - While the phone looks for your position it says "Finding your location". Without location
     it says "Location unavailable" and still works.
