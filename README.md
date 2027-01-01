@@ -37,7 +37,8 @@
   within a few seconds, with who completed it. No account, email or password: you only pick a
   nickname.
 - **Private by design.** Trips, tasks and places are stored on your phone. Only a trip you
-  choose to share is uploaded, and your location is never uploaded.
+  choose to share is uploaded, and your location is never
+  uploaded unless you turn on **Show me** in a shared trip.
 
 GeoReminder shows distances only. It never estimates a time, an arrival time or a trip
 duration.
@@ -66,7 +67,7 @@ From v0.10.5 on, the app can also update itself from **Settings > App updates**.
 
 ## Status
 
-GeoReminder is under active development. The current version (**v0.13.15**) works fully on one
+GeoReminder is under active development. The current version (**v0.13.17**) works fully on one
 phone (trips, tasks, map, reminders, Trip Mode) and shares a trip with other phones by a join
 code. On a shared trip, completions show on every phone live, and a task completed with no
 connection is sent when the phone is back online. Each done task shows who completed it.

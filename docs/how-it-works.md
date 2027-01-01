@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.13.16**.
+is in a private repository; this page describes it as of **v0.13.17**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -540,7 +540,8 @@ migrations with automated SQL tests in the backend repository.
   sent): if that resolves, the phone is online and the app says sharing is starting
   instead of "You're offline". To keep the project awake, a scheduled job in this
   repository reads the database once a day, on GitHub's own machines.
-- **Editing:** a shared trip is read-only on every phone, so the copies can't drift apart.
+- **Editing:** the tasks of a shared trip can't be changed on any phone, so the copies can't drift
+  apart. From v0.13.17 tasks can be added: by the owner, and by the others when the owner allows it.
   Stopping sharing deletes the trip on the server; the owner's phone keeps it as a normal trip.
 - **Deleting all data:** `delete_my_data` (security definer, for the caller only) deletes
   the caller's own shared trips, removes them from other trips, clears their name from the
@@ -567,14 +568,18 @@ migrations with automated SQL tests in the backend repository.
   nicknames are never uploaded with the trip and stay after sharing stops.
 - **Sharing stopped:** when the server answers that the trip no longer exists, a member's
   phone turns it into a normal local trip and keeps its completions.
-- Positions are never uploaded, shared trips included.
+- **Who is on a task (v0.13.17):** the server keeps one person per task and refuses a second one. It
+  also refuses a completion by anyone else.
+- **Show me (v0.13.17):** a position is uploaded only while the person turned it on and Trip Mode is
+  on the screen. The server keeps one row per person, replaced each time, and only people on the
+  trip can read it. It is not returned once it is 10 minutes old.
 
 ## How releases are built
 
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2694 tests at v0.13.16, with golden images of the main screens and
+   the full test suite (2769 tests at v0.13.17, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.

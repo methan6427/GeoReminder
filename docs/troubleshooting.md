@@ -295,8 +295,9 @@ what was done, and you can edit it. Ask the owner for a new code to share again.
 
 ## I can't edit a shared trip
 
-A shared trip is read-only, so everyone's copy stays the same. The owner can **Stop
-sharing** on the code screen to edit it again.
+The tasks of a shared trip can't be changed or deleted, so everyone's copy stays the same. The
+owner can **Stop sharing** on the code screen to edit it again. New tasks can be added from
+v0.13.17: by the owner, and by the others when **Members can add tasks** is on.
 
 ## A trip file won't import
 

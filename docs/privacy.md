@@ -17,8 +17,8 @@
   account, email or password.
 - Sharing uploads only the trip you share: its title, its tasks and the nicknames of the
   people on it.
-- Your location is used on the phone only. It is never uploaded or shared, shared trips
-  included, and no history of it is kept. Roads are downloaded as map squares of one
+- Your location is used on the phone. It is never uploaded unless you turn on **Show me** in
+  Trip Mode of a shared trip (from v0.13.17), and no history of it is kept. Roads are downloaded as map squares of one
   degree (about 100 km) from this public repository on GitHub, so GitHub learns at most
   which large squares you need, not where you are in them.
 - The app also goes on the internet for map pictures and address searches from OpenStreetMap
@@ -80,8 +80,9 @@ A trip file you export goes where you save it, and only that. If you send it to 
 it holds the trip's title, tasks, places, notes, when each task was done and, for a trip
 that was shared, the nicknames of who did each task.
 
-Nothing else leaves the phone. Trips you have not shared, frequent places and your position
-are never sent anywhere, other than the box of the road download above. Reminders, Trip
+Nothing else leaves the phone. Trips you have not shared and frequent places are never sent
+anywhere. Your position is not either, other than the box of the road download above and
+**Show me** when you turn it on (see [Sharing a trip](#sharing-a-trip)). Reminders, Trip
 Mode, the suggested order and the spoken prompts all work with no connection; routes and
 road distances need the roads to be on the phone already, and are straight-line otherwise.
 
@@ -159,7 +160,17 @@ The anonymous account belongs to this install of the app.
 participant completed it, and when. A completion made offline is kept on the phone and
 uploaded when the connection is back.
 
-**What is never uploaded:** your position, your other trips, your frequent places.
+**What is uploaded when you add a task or tap "I'm on it"** (from v0.13.17): the new task and who
+added it, or which task you are on. The people on the trip see it with your nickname.
+
+**Your position, only with "Show me"** (from v0.13.17). It is off until you turn it on, and nobody
+can turn it on for you. While it is on and Trip Mode is on the screen, your place is sent to the
+sharing server and the people on the trip see it on their map. Each place replaces the one before,
+so there is no history. Turning it off or closing Trip Mode removes it. If the connection is lost,
+nobody can see it after 10 minutes, and the server erases it later.
+
+**What is never uploaded:** your other trips, your frequent places, and your position when
+**Show me** is off.
 
 **The QR code** (from v0.13.1) holds the address of a page of this repository with the join code
 behind a `#`. GeoReminder reads the code from it without opening the page. The phone's own
