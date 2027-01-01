@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.13.16.
+[Back to the README](../README.md) · This guide describes version 0.13.17.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The first run](#the-first-run)
@@ -689,10 +689,11 @@ restart.
 
 A trip can have up to **10 people**, you included. You can share up to **50 trips** at a time.
 
-**A shared trip can't be edited.** After sharing, the trip has no **Add task** and its tasks
-have no **Edit**, so everyone keeps the same tasks. Completing tasks still works for everyone
-(see [Doing a shared trip together](#doing-a-shared-trip-together)). Stop sharing to edit it
-again. Tap **Share** again at any time to see the code and the people.
+**The tasks of a shared trip can't be changed or deleted**, so everyone keeps the same tasks.
+Completing tasks works for everyone (see
+[Doing a shared trip together](#doing-a-shared-trip-together)), and from v0.13.17 new tasks can
+be [added](#adding-tasks-to-a-shared-trip). Stop sharing to edit the trip again. Tap **Share**
+again at any time to see the code and the people.
 
 ### Join someone's trip
 
@@ -743,6 +744,39 @@ reminder, Trip Mode, the Map tab).
   says it, for example "Adam completed Bank.", and shows the same line at the bottom of the
   screen. Tasks already done when Trip Mode opened are not announced again.
 
+The next three parts are new in v0.13.17. Everyone on the trip needs that version to see and use
+them.
+
+### Adding tasks to a shared trip
+
+The person who shared the trip can tap **Add task** at any time. The task arrives on the other
+phones with the name of who added it. To let the others add tasks too, turn on **Members can add
+tasks** on the **Share** screen; it is off at first.
+
+- An added task can't be changed or deleted afterwards.
+- A phone with the app closed gets the task, and its reminder, when the app is opened.
+- Adding needs an internet connection.
+
+### I'm on it
+
+Tap **I'm on it** to say a task is yours: on the task in the trip, or in Trip Mode in the box of
+the next turn. Everyone sees your name on it, and nobody else can take it or complete it. Trip
+Mode leads you to your own task, or to one that is free.
+
+Tap **I'm not on it any more** to give it back. The person who shared the trip can also take
+someone off a task.
+
+### Show me
+
+In Trip Mode of a shared trip, tap **Show me** to let the others see you on their map, with your
+name and your distance from the next task. It never shows a travel or arrival time.
+
+- It is off at first, and only you can turn it on, once for a trip.
+- It works only while Trip Mode is open on your screen. Closing Trip Mode, or tapping it again,
+  removes you from the map.
+- Only your latest place is kept, never a history. Without a connection, nobody can see it after
+  10 minutes.
+
 ### Stop sharing
 
 On the code screen, **Stop sharing** at the bottom asks first and names who will lose access.
@@ -755,13 +789,13 @@ On the code screen, **Stop sharing** at the bottom asks first and names who will
 - If stopping fails (offline, or sharing is still starting), the trip stays shared and you can try again.
 - Only the person who shared the trip can stop sharing it.
 
-### What sharing does not do yet (v0.10.8)
+### What sharing does not do yet
 
 - Changes arrive live only while the app is open. A closed phone catches up when it opens.
 - A task completed offline doesn't say it is still waiting to be sent; it just shows as done.
 - Nobody can leave a trip or remove one person. Stop sharing removes everyone.
 
-Your position is never uploaded, shared trips included. What is uploaded is listed in
+Your position is not uploaded unless you turn on [Show me](#show-me). What is uploaded is listed in
 [Permissions and privacy](privacy.md#sharing-a-trip).
 
 ## Finishing a trip and History

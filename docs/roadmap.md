@@ -12,6 +12,16 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.13.17: a shared trip, done together
+
+- **Add tasks to a shared trip.** The person who shared it can add a task at any time, and can let
+  the others add tasks too.
+- **I'm on it.** Take a task, and everyone sees your name on it. Nobody else can take or complete it,
+  and you can give it back.
+- **Show me.** In Trip Mode, show the others where you are on the map. It is off until you turn it
+  on, and only your latest place is kept.
+- **Holiday logo.** The list of open apps shows the logo of the holiday at its full size.
+
 ### v0.13.16: a map with no connection
 
 - **The map is no longer empty with no connection.** The app draws the roads and street names
