@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "id": "isra-miraj",
+  "name": {
+    "en": "Isra and Mi’raj",
+    "ar": "الإسراء والمعراج"
+  },
+  "greeting": {
+    "en": "Isra and Mi’raj",
+    "ar": "ذكرى الإسراء والمعراج"
+  },
+  "colors": {
+    "header": "#1E1447",
+    "greeting": "#F2B83E",
+    "title": "#FFFFFF"
+  },
+  "art": {
+    "header": "header.png",
+    "edge": "edge.png",
+    "icon": "icon.png",
+    "logo": "logo.png"
+  }
+}

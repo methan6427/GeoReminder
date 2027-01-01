@@ -145,8 +145,9 @@ Trip Mode offers itself when the phone connects to the car by Bluetooth. If it d
 - The button at the bottom right shows a crossed-out icon when location is off or not
   allowed. Turn on location for the phone and allow it for GeoReminder
   (Settings > Reminders and voice > Reminder setup).
-- With Google Location Accuracy off, Android asks to turn it on when the Map tab opens.
-  After **No thanks** the map has no dot; pressing the button asks again.
+- From v0.13.18 the phone's **Location Accuracy** must be on too. With it off, location counts as
+  not allowed. Turn it on in the phone's location settings (it may be inside **Location
+  services**); **Settings > Reminders and voice > Reminder setup** opens the right page.
 - Indoors the first position can take a while; the button says it is still looking.
 - If the cone points the wrong way, move the phone in a figure eight away from metal and
   magnets to calibrate the compass.
@@ -167,8 +168,9 @@ Trip Mode offers itself when the phone connects to the car by Bluetooth. If it d
 Trip Mode still works without your position; it just can't show the distance.
 
 - Allow location for GeoReminder and turn on location for the phone.
-- Google may ask to turn on **Location Accuracy** when Trip Mode opens. **No thanks** is
-  fine; the distance may just take longer to appear indoors.
+- From v0.13.18 the phone's **Location Accuracy** must be on as well. Turn it on in the phone's
+  location settings, and Trip Mode goes on by itself. Before that version Google's question about
+  it could keep coming back.
 - "Finding your location" for a long time usually means you are indoors. It updates once the
   phone gets a fix.
 

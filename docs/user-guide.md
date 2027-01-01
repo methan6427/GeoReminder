@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.13.17.
+[Back to the README](../README.md) · This guide describes version 0.13.18.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The first run](#the-first-run)
@@ -165,6 +165,9 @@ the app stays as it is.
 
 From v0.13.9 the app also has a look for New Year, for the years it is turned on, and the logo in
 the middle of the QR code you share is the one of the holiday on its days.
+
+From v0.13.18 Isra and Mi'raj has its own look too, from 5 to 8 January 2027. When two holidays
+share a day, the app shows one of them.
 
 From v0.13.11 (Android) the icon on your home screen, the start screen (Android 12 and later) and
 the logo on the welcome change together with the look, and go back after the last day. The icon
@@ -479,7 +482,8 @@ This happens once; later, **Settings > Reminders and voice > Reminder setup** ha
 
 1. **Location, all the time.** The phone first asks for "While using the app", then for "Allow
    all the time". Android and iOS only allow that order. "All the time" is what lets reminders
-   work while the app is closed.
+   work while the app is closed. From v0.13.18 the phone's **Location Accuracy** must be on too:
+   if it is off, this step says so and opens the phone's location settings.
 2. **Notifications**, with a preview of what a reminder looks like.
 3. **Battery checklist**: set the app's battery use to **Unrestricted** and, if your phone puts
    unused apps to sleep, keep GeoReminder off that list in its battery settings. **Open phone settings** goes straight to the right page.
