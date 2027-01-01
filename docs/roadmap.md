@@ -12,6 +12,13 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.13.18: Isra and Mi'raj, and location accuracy
+
+- **Isra and Mi'raj** has its own colours, icon and start screen, from 5 to 8 January 2027.
+- **Location accuracy.** Location counts as allowed only when the phone's Location Accuracy is on
+  too. If it is off, the reminder setup says so and opens the right settings page, and the map and
+  Trip Mode no longer keep asking.
+
 ### v0.13.17: a shared trip, done together
 
 - **Add tasks to a shared trip.** The person who shared it can add a task at any time, and can let

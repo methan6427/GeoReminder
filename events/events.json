@@ -79,6 +79,22 @@
       ]
     },
     {
+      "id": "isra-miraj",
+      "on": true,
+      "revision": 1,
+      "theme": "isra-miraj/theme.json",
+      "dates": [
+        {
+          "from": "2027-01-05",
+          "to": "2027-01-08"
+        },
+        {
+          "from": "2028-12-13",
+          "to": "2028-12-14"
+        }
+      ]
+    },
+    {
       "id": "christmas",
       "on": true,
       "revision": 1,
