@@ -12,6 +12,11 @@ numbered `v0.<sprint>.<fix>`. The full notes of every version, with its APK, are
 
 ## Released
 
+### v0.13.19: no wrong "You left" reminder
+
+- A task that reminds on leaving no longer says "You left" for a place you never were at. The
+  reminder comes only after you arrived there.
+
 ### v0.13.18: Isra and Mi'raj, and location accuracy
 
 - **Isra and Mi'raj** has its own colours, icon and start screen, from 5 to 8 January 2027.
