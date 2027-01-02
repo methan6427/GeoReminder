@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 A technical overview for readers who want to know what is inside the app. The source code
-is in a private repository; this page describes it as of **v0.13.18**.
+is in a private repository; this page describes it as of **v0.13.19**.
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -380,6 +380,8 @@ sequenceDiagram
 ```
 
 - Each visit reminds once. Leaving clears it, so coming back reminds again.
+- From v0.13.19 a reminder on leaving comes only after the phone was at the place. If the arrival
+  was missed, it still comes when the phone is near the place or its position is not known.
 - A paused trip gives one "Don't forget your trip" reminder per arrival, even when several of
   its places are close together.
 - Tapping the reminder opens a full-screen alert, over the lock screen on Android when the
@@ -579,7 +581,7 @@ migrations with automated SQL tests in the backend repository.
 Every release in this repository is built automatically:
 
 1. Each change to the app goes through automated checks: formatting, static analysis and
-   the full test suite (2784 tests at v0.13.18, with golden images of the main screens and
+   the full test suite (2791 tests at v0.13.19, with golden images of the main screens and
    an end-to-end test).
 2. When a version is merged, the pipeline builds the Android APK and publishes a release
    with its notes in the private source repository.

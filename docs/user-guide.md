@@ -1,6 +1,6 @@
 # User guide
 
-[Back to the README](../README.md) · This guide describes version 0.13.18.
+[Back to the README](../README.md) · This guide describes version 0.13.19.
 
 1. [The idea in one minute](#the-idea-in-one-minute)
 2. [The first run](#the-first-run)
@@ -505,7 +505,7 @@ promises when a reminder will come.
 - Arriving at a task's place shows **"You arrived at Pharmacy"** with the trip's name.
   Expanded, it says for example "Saturday errands · Task 1 of 5", with **Later** and
   **Complete**.
-- A task set to remind on leaving says **"You left Pharmacy"** when you leave.
+- A task set to remind on leaving says **"You left Pharmacy"** when you leave, once you were there.
 - **Each visit reminds once.** Staying at the place does not repeat it; leaving and coming
   back reminds again.
 - **Complete** completes the task from the notification. If the phone seems to be away from

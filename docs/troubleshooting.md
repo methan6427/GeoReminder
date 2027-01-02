@@ -86,6 +86,8 @@ differs by phone), then turn it on for GeoReminder.
   **Remind me when I** in the task.
 - **Already there.** If you were already inside the place when the trip started or its day
   began, the phone reminds the next time you arrive, not right away.
+- **"You left" for a place you never were at.** Versions before v0.13.19 could say this, for
+  example just after the task was added: update the app.
 - **One reminder per visit.** Staying at the place does not repeat the reminder. Leave and
   come back to get it again.
 
